@@ -1,0 +1,58 @@
+---
+/**
+ * Demo-Zahlung (nur Vorschau-Build, Briefing C9.2 Schritt 4): „Demo – es wird nichts bezahlt.“
+ * Mit JavaScript liest die Seite die offene Zahlung aus dem Browser. Ohne JavaScript füllt der Worker
+ * den Bereich [data-ssr="pay"] (POST /api/order).
+ */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import PayClient from '@/components/PayClient.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { phoneDisplay } from '@/lib/format';
+import { breadcrumbs } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const strings = {
+  asap: r.t('pay.asap'),
+  failed: r.t('pay.failed', { phone: phoneDisplay }),
+  statusPath: path(lang, 'orderStatus'),
+  orderPath: path(lang, 'order'),
+  wish: r.t('orderStatus.wish'),
+};
+---
+<Base lang={lang} page="demoPayment" jsonld={[breadcrumbs(trail(lang, 'demoPayment'))]} bodyClass="is-pay">
+  <PageHead lang={lang} page="demoPayment" h1Key="pay.h1">
+    <p class="demo-banner" style="margin-top:18px">
+      <span class="demo-badge">{r.t('orderStatus.demoBar.badge')}</span>
+      <span data-k="pay.note">{r.t('pay.note')}</span>
+    </p>
+  </PageHead>
+  <div class="board pay-board" data-ssr="pay" data-pay data-strings={JSON.stringify(strings)}>
+    <div data-pay-missing>
+      <p>{r.t('pay.missing')}</p>
+      <p style="margin-top:16px"><a class="btn btn-primary" href={path(lang, 'order')}>{r.t('pay.missingLink')}</a></p>
+    </div>
+    <div data-pay-open hidden>
+      <h2 class="h2-board" data-k="pay.summary">{r.t('pay.summary')}</h2>
+      <ul class="cart__list" data-pay-items style="margin-top:16px"></ul>
+      <p class="cart__total">
+        <span>{r.t('pay.total')}</span>
+        <strong class="tabular" data-pay-total></strong>
+      </p>
+      <p class="muted" style="margin-top:8px"><span>{r.t('pay.pickup')}</span>: <span data-pay-pickup></span></p>
+      <div class="form-fail" role="alert" data-pay-failed hidden style="margin-top:20px"></div>
+      <div class="btn-row" style="margin-top:28px">
+        <button type="button" class="btn btn-primary" data-pay-success>{r.t('pay.success')}</button>
+        <button type="button" class="btn btn-secondary" data-pay-fail>{r.t('pay.fail')}</button>
+        <button type="button" class="btn btn-secondary" data-pay-cancel>{r.t('pay.cancel')}</button>
+      </div>
+    </div>
+  </div>
+  <PayClient />
+</Base>

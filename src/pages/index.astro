@@ -1,0 +1,22 @@
+---
+/**
+ * / leitet per 301 auf /lb/ (dist/_redirects, Standard 7). Diese Seite ist nur der Notfall,
+ * falls die Weiterleitung nicht greift (z. B. lokale Vorschau): sofort weiter, nicht indexierbar.
+ */
+import { DEFAULT_LANG } from '@/i18n/config';
+import { abs } from '@/lib/env';
+const target = `/${DEFAULT_LANG}/`;
+---
+<!doctype html>
+<html lang="lb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={abs(target)} />
+    <title>La Belle Vallée</title>
+  </head>
+  <body>
+    <a href={target}>La Belle Vallée</a>
+  </body>
+</html>

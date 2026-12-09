@@ -1,0 +1,56 @@
+---
+/**
+ * Ein Gericht als Zeile einer Tafel (Briefing C10): Name links, Preis rechts, gepunktete Führungslinie,
+ * darunter Belag und Allergene als Ziffern. Im Live-Editor ein Datenblock „Gericht bearbeiten“.
+ */
+import type { Dish } from '@/lib/menu';
+import { description, name, priceOf } from '@/lib/menu';
+import { price } from '@/lib/format';
+import { isPreview } from '@/lib/env';
+import { renderer } from '@/lib/render';
+import { openMark } from '@/i18n';
+import type { Lang } from '@/i18n/config';
+
+interface Props {
+  dish: Dish;
+  lang: Lang;
+  headingLevel?: 3 | 4;
+  /** Startseite: alle sind Hausspezialitäten, das Merkmal wäre doppelt */
+  hideHouse?: boolean;
+}
+const { dish, lang, headingLevel = 3, hideHouse = false } = Astro.props;
+const r = renderer(lang);
+const H = `h${headingLevel}` as 'h3' | 'h4';
+const p = priceOf(dish);
+const desc = description(dish, lang);
+const features = dish.features.filter((f) => !(hideHouse && f === 'houseSpecial')).map((f) => r.t(`menu.features.${f}`));
+const allergens = dish.allergens;
+---
+<li class="dish" data-module="menu" data-id={dish.id}>
+  <div class="dish__row">
+    <H class="dish__name">{name(dish, lang)}</H>
+    <span class="dish__leader" aria-hidden="true"></span>
+    <span class="dish__price">
+      {
+        p.value != null ? (
+          <>
+            <span class="sr-only">{r.t('menu.priceLabel')}: </span>
+            {price(lang, p.value)}
+            {p.example && <small>{r.t('menu.examplePrice')}</small>}
+          </>
+        ) : (
+          '–'
+        )
+      }
+    </span>
+  </div>
+  {desc ? <p class="dish__desc">{desc}</p> : isPreview && <p class="dish__desc" set:html={r.h('menu.descriptionMissing')} />}
+  <p class="dish__meta small">
+    {features.length > 0 && <span class="dish__feat">{features.join(', ')}</span>}
+    {features.length > 0 && (allergens?.length || allergens === null) ? <span aria-hidden="true">. </span> : null}
+    {allergens && allergens.length > 0 && <span>{r.t('menu.allergensLabel')}: {allergens.join(', ')}</span>}
+    {allergens && allergens.length === 0 && <span>{r.t('menu.allergensNone')}</span>}
+    {allergens === null && isPreview && <Fragment set:html={r.h('menu.allergensMissing')} />}
+    {dish.example && isPreview && dish.exampleNote && <Fragment set:html={' ' + openMark(dish.exampleNote)} />}
+  </p>
+</li>

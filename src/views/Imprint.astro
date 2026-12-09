@@ -1,0 +1,63 @@
+---
+/**
+ * Impressum (Standard 11): Firmenname, Rechtsform, Adresse, Telefon, E-Mail, RCS, MwSt, Niederlassungsgenehmigung.
+ * Unbestätigte oder fehlende Angaben sind in der Vorschau markiert; der Live-Build bricht dann ab (src/lib/guards.ts).
+ */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { business, type Fact } from '@/data/business';
+import type { Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { isPreview, credit } from '@/lib/env';
+import { phoneIntl, telHref } from '@/lib/format';
+import { breadcrumbs } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+import { escapeHtml, openMark } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const b = business;
+function val(f: Fact<unknown>, text?: string): string {
+  const shown = text ?? (Array.isArray(f.value) ? f.value.join(', ') : f.value == null ? '' : String(f.value));
+  if (f.value == null || shown === '') return isPreview ? openMark(f.open || '[FEHLT]') : '';
+  const mark = !f.confirmed && isPreview ? ' ' + openMark(`[UNBESTÄTIGT — ${f.open ?? 'bestätigen'}]`) : '';
+  return escapeHtml(shown) + mark;
+}
+const rows: { key: Parameters<typeof r.t>[0]; html: string }[] = [
+  { key: 'imprint.provider', html: val(b.legalName) },
+  { key: 'imprint.legalForm', html: val(b.legalForm) },
+  { key: 'imprint.seat', html: val(b.street, `${b.street.value}, L-${b.postalCode.value} ${b.locality.value}`) },
+  { key: 'imprint.phone', html: `<a class="link" href="${telHref}">${escapeHtml(phoneIntl)}</a>` },
+  { key: 'imprint.email', html: b.email.value ? `<a class="link" href="mailto:${b.email.value}">${escapeHtml(b.email.value)}</a>` : val(b.email) },
+  { key: 'imprint.rcs', html: val(b.rcs) },
+  { key: 'imprint.vat', html: val(b.vat) },
+  { key: 'imprint.permit', html: val(b.businessPermit) },
+  { key: 'imprint.representedBy', html: val(b.managers) },
+];
+---
+<Base lang={lang} page="imprint" jsonld={[breadcrumbs(trail(lang, 'imprint'))]}>
+  <PageHead lang={lang} page="imprint" h1Key="imprint.h1" />
+  <div class="board legal" style="max-width:860px">
+    <dl data-module="business">
+      {
+        rows.map((row) => (
+          <>
+            <dt data-k={row.key}>{r.t(row.key)}</dt>
+            <dd set:html={row.html || '–'} />
+          </>
+        ))
+      }
+    </dl>
+    <h2 class="h3" style="margin-top:36px" data-k="imprint.hosting">{r.t('imprint.hosting')}</h2>
+    <p data-k="imprint.hostingText">{r.t('imprint.hostingText')}</p>
+    <h2 class="h3" style="margin-top:28px" data-k="imprint.design">{r.t('imprint.design')}</h2>
+    <p><a class="link" href={credit.url} rel="nofollow">{credit.name}</a></p>
+    <h2 class="h3" style="margin-top:28px" data-k="imprint.photos">{r.t('imprint.photos')}</h2>
+    <p data-k="imprint.photosText">{r.t('imprint.photosText')}</p>
+    <h2 class="h3" style="margin-top:28px" data-k="imprint.copyright">{r.t('imprint.copyright')}</h2>
+    <p data-k="imprint.copyrightText">{r.t('imprint.copyrightText')}</p>
+  </div>
+</Base>

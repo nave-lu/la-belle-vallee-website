@@ -1,0 +1,44 @@
+---
+/**
+ * Foto mit Foto-Platz (data-photo für den Admin), AVIF/WebP in mehreren Breiten, Unschärfe-Platzhalter,
+ * gemeinsames Grading über .foto (Briefing F). Platzhalter tragen in der Vorschau ein Abzeichen.
+ */
+import { Picture } from 'astro:assets';
+import { photo as resolve, lqip, photoWidths, type PhotoSlot } from '@/lib/photos';
+import { isPreview } from '@/lib/env';
+import { t } from '@/i18n';
+import type { Lang } from '@/i18n/config';
+
+interface Props {
+  slot: PhotoSlot;
+  lang: Lang;
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+  position?: string;
+}
+const { slot, lang, sizes, priority = false, class: cls, position = 'center' } = Astro.props;
+const p = resolve(slot, lang);
+const preview = p ? await lqip(p.path) : '';
+const widths = p ? photoWidths(p.img) : [];
+---
+{
+  p && (
+    <figure class:list={['foto', cls]} data-photo={slot}>
+      <span class="foto-lqip" aria-hidden="true" style={`background-image:url(${preview});background-position:${position}`} />
+      <Picture
+        src={p.img}
+        widths={widths}
+        sizes={sizes}
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        alt={p.alt}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding={priority ? 'sync' : 'async'}
+        style={`object-position:${position};position:relative`}
+      />
+      {isPreview && p.placeholder && <span class="foto-badge">{t(lang, 'photo.placeholder')}</span>}
+    </figure>
+  )
+}

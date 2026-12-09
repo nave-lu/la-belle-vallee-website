@@ -1,0 +1,26 @@
+---
+/** Feste Leiste am Handy (Briefing D3): erscheint nach dem Hero, verschwindet über der Fußzeile. */
+import Icon from './Icon.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { orderingMode } from '@/lib/env';
+import { phoneDisplay, telHref } from '@/lib/format';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+---
+<div class="mbar js-only" data-mbar aria-label={r.t('mobileBar.label')} role="region">
+  {
+    orderingMode === 'off' ? (
+      <a class="btn btn-primary" href={path(lang, 'menu')}>{r.t('nav.menu')}</a>
+    ) : (
+      <a class="btn btn-primary" href={path(lang, 'order')} data-k="mobileBar.order">{r.t('mobileBar.order')}</a>
+    )
+  }
+  <a class="btn btn-secondary btn-icon" href={telHref} aria-label={r.t('nav.callAria', { phone: phoneDisplay })}>
+    <Icon name="phone" />
+  </a>
+</div>

@@ -1,1 +1,207 @@
 # La Belle Vallée – Website
+
+Website der Pizzeria La Belle Vallée („Beim Vito“) in Fouhren: Speisekarte, Tischanfrage, Online-Bestellung zum Abholen mit dem **Ofenplan** (Warteschlange und Wartezeit live) und später der Nave-Admin.
+Sprachen: Luxemburgisch (Standard, `/lb/`), Deutsch, Französisch, Englisch. Niederländisch ist vorbereitet, aber nicht angelegt.
+
+- Auftrag und Inhalte: `BRIEFING.md`
+- Arbeitsregeln: `CLAUDE.md` (Nave-Standard)
+- Was fehlt: `OFFENE-PUNKTE.md`
+- Fachbegriffe: `WORTLISTE.md`
+- Bildnachweis: `src/assets/CREDITS.md`
+
+**Stand: Etappen 0–4** (Präsentation am 11.12.2026). Alle Seiten sind gestaltet, und der Ofenplan ist als klickbare Demo fertig. Noch nicht gebaut:
+
+| Was | Etappe |
+|---|---|
+| Echter Mailversand der Tischanfrage | 5 |
+| Admin | 6 |
+| Zahlung, Bestelldatenbank, Küchenansicht | Phase 2 |
+
+---
+
+## Starten
+
+```bash
+npm ci
+npm run dev                 # Astro-Entwicklungsserver, http://localhost:4321/lb/
+```
+
+`npm run dev` zeigt nur die Seiten. Die Formulare und die Bestellung ohne JavaScript laufen über den Worker. So startet die Website so, wie sie ausgeliefert wird:
+
+```bash
+npm run build:preview       # SITE_ENV=preview → dist/
+npm run preview             # wrangler dev auf http://127.0.0.1:8787 (Seiten + /api/*)
+```
+
+`wrangler dev` liest `dist/` beim Start ein. Nach jedem neuen Build muss es neu starten.
+
+## Prüfen
+
+```bash
+npm run check               # alles aus Standard 15, muss grün sein
+npm run check:quick         # ohne Playwright
+npm test                    # Unit-Tests: Ofenplan-Formel, Öffnungszeiten, Sprachdateien
+npm run test:e2e            # Playwright gegen eigenen wrangler dev (Port 8790)
+npm run screenshots         # screenshots/ bei 375, 768, 1280 px und der Bestellablauf (Worker auf 8787 muss laufen)
+npm run lighthouse          # Lighthouse mobil gegen 8787 (holt Lighthouse per npx, keine Abhängigkeit)
+npm run open-points         # OFFENE-PUNKTE.md aktualisieren
+```
+
+`npm run check` prüft:
+
+- `astro check` (TypeScript strict) und die Unit-Tests
+- **Live-Build:** muss abbrechen, solange Domain oder Impressum unbestätigt sind (erwartet)
+- **Vorschau-Build** ohne Warnungen
+- **SEO:** Title und Description (Länge, Doppelung), eine `h1`, Überschriftenfolge, Canonical, `hreflang` (gegenseitig, `x-default`), `noindex` der Vorschau
+- **Links:** tote Links und Anker, nichtssagende Linktexte, Alt-Texte
+- **Technik:** JSON-LD, Sitemap, `robots.txt`, Weiterleitungen, Sicherheits-Header
+- **Offene Punkte, Geheimnisse und JavaScript-Budget**
+- **Playwright:** jede Seite in jeder Sprache ohne Konsolenfehler, axe-core ohne Verstöße, Tischanfrage mit und ohne JavaScript, Ofenplan-Demo mit und ohne JavaScript, Worker-Routen, kein Admin-Code für Besucher
+
+## Deployen
+
+Push auf `main` startet `.github/workflows/deploy.yml`:
+
+1. **Vorschau:** `npm run check`, dann `wrangler deploy` auf den Worker `bellevallee-preview` (`*.workers.dev`). Er ist immer `noindex`, offene Punkte sind gelb markiert, der Ofenplan ist eine Demo.
+2. **Live:** nur, wenn die Repo-Variable `LIVE_ENABLED` auf `true` steht. Dann laufen `npm run build:live` und `wrangler deploy --env live`. Scheitert der Live-Build, wird nichts hochgeladen, und die bisherige Live-Fassung bleibt.
+3. **Jede Nacht** wird neu gebaut: Sondertage, befristete Hinweise, „Heute ausverkauft“ und der Advent-Modus veralten so nicht.
+
+Von Hand:
+
+```bash
+npm run build:preview && npx wrangler deploy
+npm run build:live    && npx wrangler deploy --env live
+```
+
+| Build | Schalter |
+|---|---|
+| Vorschau (`SITE_ENV=preview`) | `noindex`; Demo-Bestellung (`ordering.mode = demo`); Beispieldaten der Karte mit „Beispielpreis“; Platzhalter-Fotos mit Abzeichen; Sektion „Beim Vito“ mit Markierung |
+| Live (`SITE_ENV=live`) | indexierbar; Bestellseite zeigt die Karte mit „Online-Bestellung kommt bald“ (`ordering.mode = off`); kein Demo-Code, keine Beispieldaten, keine Markierungen; „Beim Vito“ ausgeblendet, bis Inhalte bestätigt sind |
+
+## Inhalte ändern
+
+Jede Tatsache steht genau einmal im Code. Jede Datendatei beginnt mit einem `_info`-Feld.
+
+| Was | Wo |
+|---|---|
+| Name, Adresse, Telefon, RCS, MwSt, Verantwortliche, Öffnungszeiten, Geo | `src/data/business.ts`. Jede Angabe als `{ value, confirmed, source }`; `confirmed: false` erscheint in der Vorschau markiert |
+| Texte aller Seiten | `src/i18n/<sprache>.ts`, ein Schlüssel pro Text. Deutsch ist die Vorlage. Fehlt ein Schlüssel in einer Sprache, schlägt `npm test` fehl |
+| Speisekarte | `src/data/menu.json` (zurzeit Beispieldaten mit `example: true`) |
+| Ofen-Einstellungen (Wartezeit-Formel) | `src/data/ofen.json` |
+| Live-Domain, Bestellmodus, Admin-Schalter | `src/data/config.json` |
+| Änderungen aus dem Admin (ab Etappe 6) | `src/data/overrides/`: `texts.json`, `lists.json`, `photos.json`, `hours.json` (inkl. Sondertage), `notice.json` (Hinweis-Leiste, Advent-Modus). Sie haben Vorrang vor den Grundtexten |
+| Weiterleitungen alter Adressen | `src/data/redirects.json` (leer: es gibt keine alte Website) |
+
+Die Wartezeit-Formel (`src/lib/ofen.ts`, `estimateQueue()`) geht so:
+
+1. Ofengänge vor Ihnen = Pizzen vor Ihnen ÷ Pizzen pro Ofengang, aufgerundet.
+2. Wartezeit = Ofengänge × Minuten pro Ofengang + Vorbereitung + Puffer.
+3. Angezeigt wird die Spanne [Wartezeit, Wartezeit + Minuten pro Ofengang], auf 5 Minuten gerundet.
+
+## Bilder ersetzen
+
+Zurzeit zeigen alle Foto-Plätze gezeichnete Platzhalter (keine Stockfotos). Die Liste mit Motiv und Quelle steht in `OFFENE-PUNKTE.md`, Abschnitt 6.
+
+1. Foto des Kunden nach dem Motiv benennen (`holzofen-glut-schieber.jpg`) und nach `src/assets/photos/` legen.
+2. In `src/lib/photos.ts` beim Foto-Platz `file` auf die neue Datei setzen und `placeholder: false`.
+3. Alt-Text in allen Sprachen prüfen: der Schlüssel steht beim Foto-Platz unter `altKey` (z. B. `home.hero.photoAlt` in `src/i18n/`).
+4. Bei neuem Hero-Foto die Open-Graph-Bilder neu erzeugen: `npm run assets`. Das Skript zeichnet auch die Platzhalter; bei echten Fotos den Teil für `og` anpassen.
+
+Grading (Briefing F) passiert per CSS (`.foto`), nicht in der Datei. Spätere Kundenfotos passen dadurch automatisch.
+
+## Admin (ab Etappe 6)
+
+- **Noch nicht gebaut.** `/admin/` zeigt „Am Opbau · En construction · Im Aufbau“, `/admin/data.json` liefert `{ "disabled": true }` (Schalter `admin.dashboard` in `src/data/config.json`).
+- Die Inhaltsstruktur steht schon: Schlüssel, Overrides, `data-k`/`data-photo`/`data-list`/`data-module`-Markierungen beim Rendern, Build-Kennung `bellevallee-build`/`bellevallee-commit` in jeder Seite.
+- In Etappe 6 kommen hierher:
+  - Anmeldung für den Kunden
+  - `npm run account:add -- <email> <name> <sprache>` und `npm run account:reset -- <email>`
+  - das Veröffentlichen über die GitHub-App „Nave Publisher“
+
+## Einen früheren Stand zurückholen
+
+Jede Änderung ist ein Commit auf `main`, auch die aus dem Admin (Etappe 6).
+
+```bash
+git log --oneline -- src/data src/i18n     # die Änderung finden
+git revert <commit>                         # zurücknehmen, als neuer Commit
+git push origin main                        # Vorschau (und Live) bauen neu
+```
+
+---
+
+## Handgriffe, die nur Nave erledigen kann
+
+Nummeriert in der Reihenfolge, in der sie gebraucht werden. Bis 1–4 erledigt sind, gibt es keine öffentliche Vorschau-URL.
+
+1. **Cloudflare-Konto auf „Workers Paid“** stellen. Der Free-Plan hat zu wenig CPU-Zeit für das Passwort-Hashing im Admin.
+2. **API-Token** in Cloudflare anlegen (Vorlage „Edit Cloudflare Workers“) und im GitHub-Repo als Secrets eintragen: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+3. **Ersten Push auf `main`**: Der Workflow legt den Worker `bellevallee-preview` an. Die Vorschau-URL steht danach im Cloudflare-Dashboard (`bellevallee-preview.<konto>.workers.dev`).
+4. **Rate-Limiting-Binding:** Die Namespaces `1001` (Vorschau) und `1002` (Live) in `wrangler.jsonc` sind frei gewählt. Falls das Konto sie schon nutzt, andere Nummern eintragen.
+5. **Live-Domain** nennen und eintragen:
+   - `src/data/config.json` → `liveOrigin`, `liveOriginConfirmed: true`
+   - `wrangler.jsonc` → `env.live.routes` (`{ "pattern": "<domain>", "custom_domain": true }`)
+   - die andere Schreibweise (mit/ohne `www`) per 301 umleiten
+6. **Impressumsangaben** bestätigen (`OFFENE-PUNKTE.md`, Abschnitt 1), dann in GitHub die Repo-Variable `LIVE_ENABLED=true` setzen.
+7. **Mailversand** (Etappe 5): EU-Dienst wählen, Absenderdomain mit SPF, DKIM, DMARC einrichten, dann:
+   ```bash
+   npx wrangler secret put MAIL_API_KEY
+   npx wrangler secret put MAIL_FROM
+   npx wrangler secret put MAIL_TO_RESERVATION
+   ```
+   Dasselbe mit `--env live`.
+8. **Admin** (Etappe 6):
+   - KV-Namespaces für Konten und Sitzungen anlegen (`npx wrangler kv namespace create bellevallee-auth`, je Vorschau und Live) und in `wrangler.jsonc` eintragen
+   - GitHub-App „Nave Publisher“ auf dem Repo installieren und ihren privaten Schlüssel als Worker-Secret setzen
+   - Übersetzungsdienst wählen (muss Luxemburgisch können), `TRANSLATE_API_KEY` setzen
+9. **Phase 2** (nach Freigabe): Mollie und Supabase (Region EU), Secrets `PAYMENT_API_KEY`, `PAYMENT_WEBHOOK_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`.
+
+## Vor dem Livegang von Hand prüfen (Nave)
+
+- Auf echtem iPhone und Android getestet, nicht nur im Emulator; Glutlicht ruckelt nicht.
+- Tischanfrage real abgeschickt: Mail angekommen, nicht im Spam, „Antworten“ geht an den Gast.
+- Rich-Results-Test von Google fehlerfrei.
+- Search Console: Domain-Property per DNS-TXT bestätigt, Sitemap eingereicht, Startseite jeder Sprache mit dem URL-Prüftool geprüft.
+- Google-Business-Profil zeigt auf die neue Website (zurzeit auf eine Fremdseite `slue.io`); Name, Adresse, Telefon dort genau wie auf der Website. Dasselbe bei editus, yellow.lu, visitluxembourg, visit-eislek, tandel.lu (`OFFENE-PUNKTE.md`, Abschnitt 5).
+- `OFFENE-PUNKTE.md` leer oder vom Kunden abgezeichnet.
+- Der Kunde weiß: Bei Google wirken Änderungen erst nach Wochen, manchmal Monaten. Eine Platzierung versprechen wir nicht.
+
+## Vier bis sechs Wochen nach dem Livegang (Nave)
+
+1. Search Console → Seiten:
+   - Alle Sprachfassungen sind indexiert.
+   - Keine Seite wird als „Duplikat“ geführt.
+   - Strukturierte Daten haben keine Fehler.
+2. Search Console → Leistung → Suchanfragen: mit den Suchbegriffen aus `BRIEFING.md`, Abschnitt H1 vergleichen, zum Beispiel „Pizzeria Fouhren“, „Holzofenpizza Vianden“, „pizza à emporter Vianden“. Wo Lücken sind, Texte nachschärfen, ohne Begriffe zu wiederholen.
+3. Google-Business-Profil: Klicks auf „Website“ und „Anrufen“ ansehen.
+
+---
+
+## Struktur
+
+```
+src/
+  data/          business.ts (Stammdaten), menu.json, ofen.json, config.json, redirects.json, overrides/
+  i18n/          config.ts (Sprachen, URLs), lb.ts de.ts fr.ts en.ts, index.ts (Typografie, Plural, Trennstellen)
+  lib/           hours-core.ts (Öffnungszeiten, auch im Browser), ofen.ts (estimateQueue), orders/ (OrderSource,
+                 PaymentProvider, Demo), jsonld.ts, seo.ts, photos.ts, menu.ts, notice.ts, oven-svg.ts
+  views/         eine Datei je Seite (Home, Menu, Order, OrderStatus, DemoPayment, Table, …)
+  components/    Header, Footer, Photo, WaitDisplay, OvenArch, TableForm, …
+  scripts/       Browser-Skripte (Statuszeile, Wartezeit, Bestellung, Statusseite, Formular)
+  pages/         [lang]/[...path].astro erzeugt alle Seiten aller Sprachen; sitemap.xml, robots.txt, admin/
+worker/          index.ts: /api/contact, /api/order, /api/order/pay, /api/order-status, Header, /admin/*
+scripts/         check.mjs, open-points.mjs, screenshots.mjs, lighthouse.mjs, assets/, fonts/, build/postbuild.mjs
+tests/           unit/ (vitest), e2e/ (Playwright)
+```
+
+## Entscheidungen, die vom Briefing oder Standard abweichen
+
+Jede ist begründet und mit Nave abzustimmen.
+
+1. **Bestell-Routen ohne Sitzung.** `/api/order`, `/api/order/pay` und `/api/order-status` sind öffentlich (Besucher bestellen ohne Konto). Sie haben Same-Origin-Prüfung; Zahlung und Status sind nur in der Vorschau aktiv. Standard 13.2 nennt als Ausnahmen nur `login`, `session`, `reset`, `contact`.
+2. **Uhrzeiten nicht tabellarisch.** Schibsted Grotesk setzt den Doppelpunkt mit `tnum` doppelt breit („18 : 00“). Tabellarische Ziffern gibt es deshalb nur für Preise und Mengen, nicht für Zeiten.
+3. **Bindestriche und Gedankenstriche in Überschriften** kommen aus Schibsted Grotesk. Bodoni Moda zeichnet sie bei großen optischen Größen als Haarlinie, die fast verschwindet (`unicode-range` in `global.css`).
+4. **Platzhalter-Illustrationen statt Stockfotos** (Begründung in `OFFENE-PUNKTE.md`, Abschnitt 6).
+5. **Vorführ-Schalter „so tun, als wäre geöffnet“** auf der Bestellseite der Vorschau. Ohne ihn lässt sich die Demo außerhalb der Öffnungszeiten (z. B. am Dienstag) nicht vorführen. Im Live-Build gibt es ihn nicht.
+6. **Zeitfalle nur mit JavaScript.** Das Ladezeitfeld füllt ein Skript. Ohne JavaScript greifen Honeypot und Ratenbegrenzung, die Zeitfalle nicht.
+7. **Live-Build blendet aus**, was im Live-Modus nicht stimmt: Sektion „Beim Vito“ (bis Inhalte bestätigt sind) und die Schritte „So bestellen Sie online“ sowie die FAQ zur Online-Bestellung, solange `ordering.mode = off`.

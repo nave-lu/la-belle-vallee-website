@@ -1,0 +1,19 @@
+---
+/**
+ * Statuszeile mit Stimme (Briefing C8.1). Wird im Browser berechnet (src/scripts/site.ts) –
+ * im HTML steht als Fallback nur der Link zur Wochentabelle, nie „jetzt geöffnet“ (Standard 2).
+ */
+import { path, type Lang } from '@/i18n/config';
+import { t } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  long?: boolean;
+  class?: string;
+}
+const { lang, long = false, class: cls } = Astro.props;
+---
+<p class:list={['status', cls]} data-status={long ? 'long' : 'short'} data-module="hours" aria-live="off">
+  <span class="status__dot" aria-hidden="true"></span>
+  <span data-status-text><a class="link" href={`${path(lang, 'home')}#zeiten`}>{t(lang, 'status.fallback')}</a></span>
+</p>

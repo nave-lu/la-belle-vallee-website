@@ -1,0 +1,32 @@
+---
+/** 404 (Briefing C8.3): leerer Pizzaschieber als Strichzeichnung, echte Links */
+import Base from '@/layouts/Base.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+---
+<Base lang={lang} page="notFound">
+  <div class="wrap nf">
+    <svg viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 74.5c0-19 16.5-33.5 46-34.5 27-1 47 5.5 57 13.5 4 3.2 4.6 8.4.8 12-9.7 9.3-31 15.5-58 15.5-28.5 0-45.8-2.5-45.8-6.5Z" />
+      <path d="M115.5 62.2 306 58.5" />
+      <path d="M115.5 69.6 306 66.2" />
+      <path d="M306 58.5c4.4-.1 6.6 1.6 6.6 3.9 0 2.2-2.2 3.8-6.6 3.8" />
+      <path d="M36 61c10-6 26-8.5 42-7.5" opacity=".55" />
+      <circle cx="196" cy="98" r="2.2" opacity=".6" />
+      <circle cx="221" cy="106" r="1.6" opacity=".45" />
+      <circle cx="176" cy="109" r="1.2" opacity=".35" />
+    </svg>
+    <h1 class="h2-dark measure-9" style="margin-top:28px" data-k="notFound.h1" set:html={r.h('notFound.h1')} />
+    <ul>
+      <li><a class="btn btn-primary" href={path(lang, 'menu')}>{r.t('notFound.menu')}</a></li>
+      <li><a class="btn btn-secondary" href={path(lang, 'order')}>{r.t('notFound.order')}</a></li>
+      <li><a class="btn btn-secondary" href={path(lang, 'home')}>{r.t('notFound.home')}</a></li>
+    </ul>
+  </div>
+</Base>

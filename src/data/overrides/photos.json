@@ -1,0 +1,4 @@
+{
+  "_info": "Fotoänderungen des Kunden aus dem Admin. Foto-Platz → { src, alt: { Sprache: Text }, hidden }. src zeigt auf src/assets/upload/<sha>.<ext>. Hat Vorrang vor src/lib/photos.ts. Schreibt nur der Admin.",
+  "photos": {}
+}

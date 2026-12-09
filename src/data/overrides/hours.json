@@ -1,0 +1,5 @@
+{
+  "_info": "Öffnungszeiten-Änderungen des Kunden aus dem Admin. week: null heißt, es gelten die Zeiten aus src/data/business.ts; sonst die ganze Woche (je Tag bis zu zwei Fenster mit kitchenCloseMin). special: Sondertage (Betriebsferien als Zeitraum, Feiertage einzeln) mit { from, to, closed, windows, text: { Sprache } }. Erscheinen automatisch in Tabelle, Statuszeile, Hinweis und JSON-LD.",
+  "week": null,
+  "special": []
+}

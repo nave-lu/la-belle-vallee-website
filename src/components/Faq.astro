@@ -1,0 +1,45 @@
+---
+/** Häufige Fragen (Briefing E4) als <details>; Liste im Admin änderbar (data-list). */
+import Icon from './Icon.astro';
+import { list } from '@/i18n';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { orderingMode } from '@/lib/env';
+import { phoneDisplay } from '@/lib/format';
+import { faqHourVars } from '@/lib/hours';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const vars = { phone: phoneDisplay, ...faqHourVars(lang) };
+const items = list(lang, 'home.faq.items')
+  .map((item, i) => ({ item, i }))
+  .filter(({ item }) => !item.needsOnlineOrdering || orderingMode !== 'off');
+---
+<div data-list="home.faq.items">
+  {
+    items.map(({ item, i }) => (
+      <details data-i={i}>
+        <summary>
+          <span data-k={`home.faq.items.${i}.q`} set:html={r.raw(item.q, vars)} />
+          <Icon name="plus" />
+        </summary>
+        <div class="answer">
+          <p data-k={`home.faq.items.${i}.a`} set:html={r.raw(item.a, vars)} />
+          {item.link === 'order' && (
+            <a class="link" href={path(lang, 'order')} data-k="home.faq.linkOrder">
+              {r.t('home.faq.linkOrder')}
+            </a>
+          )}
+          {item.link === 'table' && (
+            <a class="link" href={path(lang, 'table')} data-k="home.faq.linkTable">
+              {r.t('home.faq.linkTable')}
+            </a>
+          )}
+        </div>
+      </details>
+    ))
+  }
+</div>

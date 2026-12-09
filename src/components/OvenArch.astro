@@ -1,0 +1,48 @@
+---
+/**
+ * Ofenbogen-Zeichnung für „So bestellen Sie online“ (Briefing C6): Ziegel-Linien 2 px in Glut,
+ * zeichnet sich beim Hineinscrollen einmal nach; danach rollen drei Scheiben (Bestellungen) in den Bogen.
+ * Bei reduzierter Bewegung fertig gezeichnet.
+ */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const cx = 220;
+const cy = 190;
+const rIn = 96;
+const rOut = 146;
+const joints = [18, 38, 58, 78, 102, 122, 142, 162].map((deg) => {
+  const a = (deg * Math.PI) / 180;
+  const p = (r: number) => `${(cx - r * Math.cos(a)).toFixed(1)} ${(cy - r * Math.sin(a)).toFixed(1)}`;
+  return `M${p(rIn)} L${p(rOut)}`;
+});
+// Ziegelfugen im Mauerwerk neben dem Bogen
+const courses = [210, 236].flatMap((y, i) => [
+  `M${cx - rOut} ${y} H${cx - rIn}`,
+  `M${cx + rIn} ${y} H${cx + rOut}`,
+  `M${cx - rOut + 22 + i * 12} ${y} V${y + 26}`,
+  `M${cx + rIn + 26 - i * 10} ${y} V${y + 26}`,
+]);
+---
+<svg class="arch" viewBox="0 0 440 300" role="img" aria-labelledby="arch-title" data-arch>
+  <title id="arch-title">{title}</title>
+  <defs>
+    <radialGradient id="arch-fire" cx="50%" cy="100%" r="80%">
+      <stop offset="0" stop-color="#E8703A" stop-opacity="0.85" />
+      <stop offset="0.45" stop-color="#E8703A" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#E8703A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <path d={`M${cx - rIn} 262 V${cy} A${rIn} ${rIn} 0 0 1 ${cx + rIn} ${cy} V262 Z`} fill="url(#arch-fire)" class="ember" />
+  <path class="arch-line" pathLength="1" d={`M${cx - rOut} 262 V${cy} A${rOut} ${rOut} 0 0 1 ${cx + rOut} ${cy} V262`} />
+  <path class="arch-line" pathLength="1" d={`M${cx - rIn} 262 V${cy} A${rIn} ${rIn} 0 0 1 ${cx + rIn} ${cy} V262`} />
+  {joints.map((d) => <path class="arch-line" pathLength="1" d={d} />)}
+  {courses.map((d) => <path class="arch-line" pathLength="1" d={d} />)}
+  <path class="arch-line" pathLength="1" d="M24 262 H416" />
+  <g>
+    <circle class="disc disc-1" cx="178" cy="246" r="15" fill="#C9B8A6" />
+    <circle class="disc disc-2" cx="220" cy="246" r="15" fill="#C9B8A6" />
+    <circle class="disc disc-3" cx="262" cy="246" r="15" fill="#E8703A" />
+  </g>
+</svg>

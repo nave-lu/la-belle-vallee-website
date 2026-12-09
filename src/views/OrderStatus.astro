@@ -1,0 +1,140 @@
+---
+/**
+ * Statusseite „Ihr Platz am Ofen“ (Briefing C9.3). Zentriert, weil der Ofen in der Mitte steht.
+ * Mit JavaScript: Demo-Schlange, Aktualisierung alle 20 Sekunden (Demo-Zeit), Ansage über aria-live.
+ * Ohne JavaScript: Der Worker rendert die Seite unter /api/order-status (feste Beispielschlange, Meta-Refresh 30 s).
+ */
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
+import StatusClient from '@/components/StatusClient.astro';
+import { business } from '@/data/business';
+import { path, type Lang } from '@/i18n/config';
+import { escapeHtml } from '@/i18n';
+import { renderer } from '@/lib/render';
+import { demoEnabled } from '@/lib/env';
+import { phoneDisplay, telHref } from '@/lib/format';
+import { breadcrumbs } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+import { ovenSvg } from '@/lib/oven-svg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const b = business;
+const stages = ['paid', 'waiting', 'baking', 'ready'] as const;
+const strings = {
+  aheadZero: r.t('orderStatus.ahead.zero'),
+  aheadOne: r.t('orderStatus.ahead.one'),
+  aheadOther: r.t('orderStatus.ahead.other'),
+  baking: r.t('orderStatus.baking'),
+  ready: r.t('orderStatus.ready'),
+  waitText: r.t('orderStatus.waitText'),
+  bakingText: r.t('orderStatus.bakingText'),
+  readyText: r.t('orderStatus.readyText'),
+  late: r.t('orderStatus.late'),
+  ovenTitle: r.t('orderStatus.ovenTitle'),
+  ovenDesc: r.t('orderStatus.ovenDesc'),
+  stageDone: r.t('orderStatus.stageDone'),
+  stageNow: r.t('orderStatus.stageNow'),
+  wish: r.t('orderStatus.wish'),
+  asap: r.t('pay.asap'),
+  speed: r.t('orderStatus.demoBar.speed'),
+  realtime: r.t('orderStatus.demoBar.realtime'),
+};
+// Statische Fassung: Beispiel einer Schlange (eine im Ofen, zwei warten), ohne eigene Bestellung
+const sample = ovenSvg(
+  [
+    { id: 's1', mine: false, stage: 'baking' },
+    { id: 's2', mine: false, stage: 'waiting' },
+    { id: 's3', mine: false, stage: 'waiting' },
+  ],
+  '',
+  escapeHtml(r.t('orderStatus.ovenTitle')),
+  escapeHtml(r.t('orderStatus.sample')),
+);
+const crumbs = trail(lang, 'orderStatus');
+---
+<Base lang={lang} page="orderStatus" jsonld={[breadcrumbs(crumbs)]} bodyClass="is-status">
+  <div class="wrap status-page" data-ssr="status" data-status-page data-strings={JSON.stringify(strings)} data-glow-step="3">
+    <nav class="crumbs" aria-label={r.t('a11y.breadcrumb')}>
+      <ol>
+        {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+      </ol>
+    </nav>
+    <h1 class="h2-dark status-page__h1" data-k="orderStatus.h1">{r.t('orderStatus.h1')}</h1>
+
+    <figure class="oven-plan" data-oven>
+      <Fragment set:html={sample} />
+      <figcaption class="small muted" data-sample-caption>{r.t('orderStatus.sample')}</figcaption>
+    </figure>
+
+    <div data-noorder>
+      <p class="plan-text" data-k="orderStatus.noOrder">{r.t('orderStatus.noOrder')}</p>
+      <p style="margin-top:22px"><a class="btn btn-primary" href={path(lang, 'order')}>{r.t('orderStatus.noOrderLink')}</a></p>
+    </div>
+
+    <div data-plan hidden>
+      <p class="plan-big tabular" data-plan-big></p>
+      <p class="plan-text" data-plan-text></p>
+      <p class="sr-only" aria-live="polite" data-plan-live></p>
+
+      <ol class="stages" aria-label={r.t('orderStatus.stagesLabel')}>
+        {
+          stages.map((s) => (
+            <li data-stage={s}>
+              <span class="stages__mark" aria-hidden="true">
+                <Icon name="check" />
+              </span>
+              <span class="stages__label">{r.t(`orderStatus.stages.${s}`)}</span>
+              <span class="sr-only" data-stage-sr />
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="board plan-board">
+        <dl class="plan-board__nr">
+          <dt>{r.t('orderStatus.orderNr')}</dt>
+          <dd class="tabular" data-plan-nr></dd>
+        </dl>
+        <h2 class="h3" style="margin-top:20px">{r.t('orderStatus.items')}</h2>
+        <ul class="cart__list" data-plan-items></ul>
+        <p class="cart__total">
+          <span>{r.t('orderStatus.total')}</span>
+          <strong class="tabular" data-plan-total></strong>
+        </p>
+        <h2 class="h3" style="margin-top:24px">{r.t('orderStatus.pickupTitle')}</h2>
+        <address style="font-style:normal;margin-top:6px">
+          La Belle Vallée, {b.street.value}, L-{b.postalCode.value} {b.locality.value}
+        </address>
+        <p style="margin-top:6px">
+          <a class="link" href={`https://www.google.com/maps/dir/?api=1&destination=${b.geo.value.lat},${b.geo.value.lng}`} target="_blank" rel="noopener">
+            {r.t('orderStatus.directions')}<span class="sr-only"> {r.t('a11y.newTab')}</span>
+          </a>
+        </p>
+        <p style="margin-top:18px">
+          <a class="link" href={telHref}>{r.t('orderStatus.problem', { phone: phoneDisplay })}</a>
+        </p>
+        <p class="small muted" style="margin-top:18px">{r.t('orderStatus.refresh')}</p>
+      </div>
+    </div>
+  </div>
+
+  {
+    demoEnabled && (
+      <div class="demo-bar" data-demo-bar hidden role="region" aria-label={r.t('orderStatus.demoBar.label')}>
+        <div class="demo-bar__inner">
+          <span class="demo-badge">{r.t('orderStatus.demoBar.badge')}</span>
+          <button type="button" data-demo="next">{r.t('orderStatus.demoBar.next')}</button>
+          <button type="button" data-demo="forward">{r.t('orderStatus.demoBar.forward')}</button>
+          <button type="button" data-demo="insert">{r.t('orderStatus.demoBar.insert')}</button>
+          <button type="button" data-demo="reset">{r.t('orderStatus.demoBar.reset')}</button>
+          <button type="button" data-demo="speed" aria-pressed="true">{r.t('orderStatus.demoBar.speed')}</button>
+        </div>
+      </div>
+    )
+  }
+  {demoEnabled && <StatusClient />}
+</Base>

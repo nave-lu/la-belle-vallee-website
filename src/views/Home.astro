@@ -1,0 +1,243 @@
+---
+/** Startseite (Briefing C4, D2): Sektionen 1–10 mit unregelmäßigem Rhythmus */
+import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
+import StatusLine from '@/components/StatusLine.astro';
+import WaitDisplay from '@/components/WaitDisplay.astro';
+import DishItem from '@/components/DishItem.astro';
+import OvenArch from '@/components/OvenArch.astro';
+import Faq from '@/components/Faq.astro';
+import HoursTable from '@/components/HoursTable.astro';
+import MapSketch from '@/components/MapSketch.astro';
+import TableForm from '@/components/TableForm.astro';
+import MobileBar from '@/components/MobileBar.astro';
+import Icon from '@/components/Icon.astro';
+import { business } from '@/data/business';
+import { list, hasOpenPoint, stripOpenPoints, t, openMark } from '@/i18n';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { isPreview, orderingMode } from '@/lib/env';
+import { phoneDisplay, telHref } from '@/lib/format';
+import { hasExampleData, houseSpecials } from '@/lib/menu';
+import { photo } from '@/lib/photos';
+import { adventActive } from '@/lib/notice';
+import { buildDay } from '@/lib/build';
+import { faqHourVars } from '@/lib/hours';
+import { faqPage } from '@/lib/jsonld';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const online = orderingMode !== 'off';
+const advent = adventActive(buildDay);
+const b = business;
+const HERO_SIZES = '(min-width: 900px) 42vw, 100vw';
+
+// Beim Vito: ohne bestätigte Inhalte nur in der Vorschau (mit Markierung), live ausgeblendet
+const familyText = t(lang, 'home.family.text');
+const people = list(lang, 'home.family.people');
+const showFamily = isPreview || (!hasOpenPoint(familyText) && !people.some(hasOpenPoint));
+const familyPhoto = photo('familie', lang);
+
+const roomA = advent ? 'advent' : 'stuff.innen';
+const hasRoomA = !!photo(roomA, lang);
+const hasRoomB = !!photo('terrass', lang);
+
+const faqVars = { phone: phoneDisplay, ...faqHourVars(lang) };
+const faqItems = list(lang, 'home.faq.items')
+  .filter((i) => !i.needsOnlineOrdering || online)
+  .map((i) => ({ q: stripOpenPoints(i.q), a: stripOpenPoints(i.a.replace(/\{(\w+)\}/g, (m, k: string) => (k in faqVars ? String(faqVars[k as keyof typeof faqVars]) : m))) }));
+---
+<Base lang={lang} page="home" jsonld={[faqPage(lang, faqItems)]} preload={{ slot: 'hero.ofen', sizes: HERO_SIZES }}>
+  <!-- 1 Hero: breit und ruhig -->
+  <section class="hero" data-hero aria-labelledby="hero-h1">
+    <div class="hero__shine" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-h1" class="display measure-9" data-k="home.hero.h1" set:html={r.h('home.hero.h1')} />
+        <svg class="chalk" viewBox="0 0 120 16" aria-hidden="true">
+          <path d="M2.5 13.2c9.6-.6 17.8-1.9 27.4-2.6 8.8-.7 15.6-1.1 24.3-2.9 9.2-1.8 18.2-2.4 27.9-3.6 12.6-1.6 23.4-1.7 35.4-2.7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+        <p class="lead" data-k="home.hero.lead" set:html={r.h('home.hero.lead')} />
+        <StatusLine lang={lang} class="only-wide" />
+      </div>
+      <Photo slot="hero.ofen" lang={lang} class="hero__photo" sizes={HERO_SIZES} priority position="50% 60%" />
+      <StatusLine lang={lang} class="only-narrow" />
+    </div>
+  </section>
+
+  <!-- 2 Heute & Bestellen: eng und dicht, Mehlbrett überlappt den Hero -->
+  <section class="board today board-overlap-64" aria-labelledby="today-h">
+    <div class="today__grid">
+      <div>
+        <h2 id="today-h" class="eyebrow-h2" data-k="home.today.h2">{r.t('home.today.h2')}</h2>
+        <StatusLine lang={lang} long class="today__status" />
+        <p class="small muted today__note" data-k="home.today.note">{r.t('home.today.note')}</p>
+      </div>
+      <div>
+        <WaitDisplay lang={lang} />
+        <div class="btn-row" style="margin-top:20px">
+          {
+            online ? (
+              <a class="btn btn-primary" href={path(lang, 'order')} data-k="home.today.order">{r.t('home.today.order')}</a>
+            ) : (
+              <a class="btn btn-primary" href={telHref}>
+                <Icon name="phone" />
+                <span>{r.t('home.today.call', { phone: phoneDisplay })}</span>
+              </a>
+            )
+          }
+          {
+            online ? (
+              <a class="btn btn-secondary" href={telHref}>
+                <Icon name="phone" />
+                <span data-k="home.today.call">{r.t('home.today.call', { phone: phoneDisplay })}</span>
+              </a>
+            ) : (
+              <a class="btn btn-secondary" href={path(lang, 'menu')} data-k="home.today.menuLink">{r.t('home.today.menuLink')}</a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Holzofen: ausbrechend, Bild randlos, Text darübergelegt -->
+  <section class="oven gap-96" aria-labelledby="oven-h">
+    <div class="oven__media">
+      <Photo slot="ofen.feuer" lang={lang} sizes="100vw" position="50% 55%" />
+      <div class="oven__scrim" aria-hidden="true"></div>
+    </div>
+    <div class="oven__text">
+      <div class="wrap">
+        <h2 id="oven-h" class="h2-dark measure-9" data-k="home.oven.h2" set:html={r.h('home.oven.h2')} />
+        <p data-k="home.oven.text" set:html={r.h('home.oven.text')} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Aus der Speisekarte: eng und dicht, Mehlbrett -->
+  <section class="board menu-board board-overlap-48" aria-labelledby="menu-h">
+    <div class="menu-board__grid">
+      <div>
+        <h2 id="menu-h" class="h2-board" data-k="home.menu.h2">{r.t('home.menu.h2')}</h2>
+        <p style="margin-top:14px">
+          <a class="link" href={path(lang, 'menu')} data-k="home.menu.link">{r.t('home.menu.link')}</a>
+        </p>
+        {hasExampleData && isPreview && <p class="example-note" style="margin-top:20px">{r.t('menu.exampleNotice')}</p>}
+      </div>
+      <ul class="dishes">
+        {houseSpecials.map((d) => <DishItem dish={d} lang={lang} hideHouse />)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 So bestellen Sie online: breit und ruhig, Ofenbogen -->
+  {
+    online && (
+      <section class="wrap gap-144 howto" aria-labelledby="howto-h" data-glow-step="2">
+        <div class="howto__grid">
+          <div>
+            <h2 id="howto-h" class="h2-dark" data-k="home.howto.h2">{r.t('home.howto.h2')}</h2>
+            <ol class="steps reveal-steps" data-reveal data-list="home.howto.steps">
+              {list(lang, 'home.howto.steps').map((s, i) => (
+                <li data-i={i}>
+                  <div>
+                    <h3 class="h3" data-k={`home.howto.steps.${i}.title`}>{stripOpenPoints(s.title)}</h3>
+                    <p data-k={`home.howto.steps.${i}.text`} set:html={r.raw(s.text)} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p class="small muted" style="margin-top:22px" data-k="home.howto.note" set:html={r.h('home.howto.note')} />
+            <p style="margin-top:26px">
+              <a class="btn btn-primary" href={path(lang, 'order')} data-k="home.howto.cta">{r.t('home.howto.cta')}</a>
+            </p>
+          </div>
+          <OvenArch title={r.t('home.howto.drawingTitle')} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 6 Beim Vito: asymmetrisch -->
+  {
+    showFamily && (
+      <section class:list={['wrap', online ? 'gap-96' : 'gap-144']} aria-labelledby="family-h">
+        <div class:list={['family__grid', familyPhoto && 'has-photo']}>
+          <div class="family__text">
+            <h2 id="family-h" class="h2-dark" data-k="home.family.h2">{r.t('home.family.h2')}</h2>
+            <p class="lead" style="margin-top:16px" data-k="home.family.text" set:html={r.h('home.family.text')} />
+            <ul class="people" data-list="home.family.people">
+              {people.map((p, i) => <li data-i={i} data-k={`home.family.people.${i}`} set:html={r.raw(p)} />)}
+            </ul>
+            {!familyPhoto && isPreview && <p class="small" style="margin-top:16px" set:html={r.h('home.family.photoMissing')} />}
+          </div>
+          {familyPhoto && <Photo slot="familie" lang={lang} sizes="(min-width: 900px) 40vw, 100vw" />}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 7 Gaststube, Terrasse, Advent: ausbrechend, zwei Fotos versetzt -->
+  <section class="wrap gap-64 room" aria-labelledby="room-h">
+    <div class="room__grid">
+      <div class="room__head">
+        <h2 id="room-h" class="h2-dark" data-k="home.room.h2">{r.t('home.room.h2')}</h2>
+        {advent && <p class="advent-line" data-k="home.room.advent">{r.t('home.room.advent')}</p>}
+      </div>
+      <div class="room__item room__a">
+        {hasRoomA && <Photo slot={roomA} lang={lang} sizes="(min-width: 900px) 55vw, 100vw" />}
+        <p class="muted" style="margin-top:12px;max-width:44ch" data-k="home.room.inside">{r.t('home.room.inside')}</p>
+      </div>
+      <div class="room__item room__b">
+        {hasRoomB && <Photo slot="terrass" lang={lang} sizes="(min-width: 900px) 32vw, 100vw" />}
+        <p class="muted" style="margin-top:12px;max-width:36ch" data-k="home.room.terrace">{r.t('home.room.terrace')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Häufige Fragen: Mehlbrett, schmal, links -->
+  <section class="board faq gap-128" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="h2-board" style="margin-bottom:18px" data-k="home.faq.h2">{r.t('home.faq.h2')}</h2>
+    <Faq lang={lang} />
+  </section>
+
+  <!-- 9 Kontakt, Öffnungszeiten, Tischanfrage -->
+  <section class="wrap gap-112 contact" id="kontakt" aria-labelledby="contact-h" data-glow-step="3">
+    <h2 id="contact-h" class="h2-dark measure-9" data-k="home.contact.h2">{r.t('home.contact.h2')}</h2>
+    <div class="contact__grid">
+      <div>
+        <h3 data-k="home.contact.addressTitle">{r.t('home.contact.addressTitle')}</h3>
+        <address data-module="business">
+          La Belle Vallée<br />
+          <span>{b.street.value}</span>{isPreview && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise der Straße]')} />}<br />
+          L-{b.postalCode.value} {b.locality.value}
+        </address>
+        <p style="margin-top:8px">
+          <a class="link" href={`https://www.google.com/maps/dir/?api=1&destination=${b.geo.value.lat},${b.geo.value.lng}`} target="_blank" rel="noopener">
+            <span data-k="home.contact.directions">{r.t('home.contact.directions')}</span>
+            <span class="sr-only"> {r.t('a11y.newTab')}</span>
+          </a>
+        </p>
+        <MapSketch lang={lang} />
+        <h3 style="margin-top:28px" data-k="home.contact.phoneTitle">{r.t('home.contact.phoneTitle')}</h3>
+        <p><a class="link" href={telHref}>{phoneDisplay}</a></p>
+        <p class="muted" style="margin-top:16px" data-k="home.contact.dogs">{r.t('home.contact.dogs')}</p>
+      </div>
+      <div id="zeiten">
+        <h3 data-k="home.contact.hoursTitle">{r.t('home.contact.hoursTitle')}</h3>
+        <HoursTable lang={lang} caption={false} />
+      </div>
+      <div class="board form-board">
+        <h3 class="h2-board" style="font-size:1.5rem;color:var(--color-russ)" data-k="home.contact.formTitle">{r.t('home.contact.formTitle')}</h3>
+        <p class="muted" style="margin:8px 0 22px" data-k="table.intro">{r.t('table.intro')}</p>
+        <TableForm lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <MobileBar slot="after" lang={lang} />
+</Base>

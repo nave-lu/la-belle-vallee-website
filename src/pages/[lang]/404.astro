@@ -1,0 +1,10 @@
+---
+/** 404 je Sprache; scripts/build/postbuild.mjs legt sie als /<sprache>/404.html ab */
+import type { GetStaticPaths } from 'astro';
+import { LANGS, type Lang } from '@/i18n/config';
+import NotFound from '@/views/NotFound.astro';
+
+export const getStaticPaths = (() => LANGS.map((lang) => ({ params: { lang }, props: { lang } }))) satisfies GetStaticPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<NotFound lang={lang} />

@@ -1,0 +1,20 @@
+---
+/**
+ * Bestellbedingungen – Platzhalter (Briefing D1): erst mit ordering.mode = "live" (Phase 2).
+ * Diese Datei wird in dieser Runde weder gebaut noch verlinkt (PAGE_RULES.orderTerms.phase2).
+ */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import type { Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+---
+<Base lang={lang} page="orderTerms">
+  <PageHead lang={lang} page="orderTerms" h1Key="orderTerms.h1" />
+  <div class="board legal"><p set:html={r.h('orderTerms.text')} /></div>
+</Base>

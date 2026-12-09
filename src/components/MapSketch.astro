@@ -1,0 +1,74 @@
+---
+/**
+ * Statische Lageskizze, selbst erzeugt (Briefing D2.9): keine eingebettete Karte, keine Daten an Dritte.
+ * Orte aus Koordinaten projiziert (Fouhren aus business.ts; Vianden, Diekirch: Ortsmitten).
+ * Klick öffnet Google Maps in neuem Tab.
+ */
+import { business } from '@/data/business';
+import { renderer } from '@/lib/render';
+import type { Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const g = business.geo.value;
+const lb = lang === 'lb';
+const places = [
+  { name: lb ? 'Veianen' : 'Vianden', lat: 49.9347, lng: 6.2079, anchor: 'start' as const, dx: 12, dy: 5 },
+  { name: lb ? 'Dikrech' : 'Diekirch', lat: 49.8683, lng: 6.1586, anchor: 'start' as const, dx: 12, dy: 5 },
+];
+const W = 400;
+const H = 320;
+const lat0 = g.lat;
+const lng0 = g.lng;
+const k = 2600; // px pro Grad Breite
+const kx = k * Math.cos((lat0 * Math.PI) / 180);
+const pt = (lat: number, lng: number) => ({ x: W * 0.46 + (lng - lng0) * kx, y: H * 0.42 + (lat0 - lat) * k });
+const me = pt(lat0, lng0);
+const ps = places.map((p) => ({ ...p, ...pt(p.lat, p.lng) }));
+const km = k / 111.32; // 1 km in px
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lng}`;
+const town = lb ? business.localityLb.value : business.locality.value;
+---
+<a class="map" href={mapsHref} target="_blank" rel="noopener">
+  <span class="sr-only">{r.t('home.contact.mapLink')} {r.t('a11y.newTab')}</span>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={r.t('home.contact.mapAlt')}>
+    <defs>
+      <radialGradient id="map-glow">
+        <stop offset="0" stop-color="#E8703A" stop-opacity="0.45" />
+        <stop offset="1" stop-color="#E8703A" stop-opacity="0" />
+      </radialGradient>
+      <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M24 0H0V24" fill="none" stroke="#C9B8A6" stroke-opacity="0.07" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect width={W} height={H} fill="#2E221B" />
+    <rect width={W} height={H} fill="url(#map-grid)" />
+    <circle cx={me.x} cy={me.y} r="70" fill="url(#map-glow)" />
+    {
+      ps.map((p) => (
+        <g>
+          <circle cx={p.x} cy={p.y} r="4.5" fill="#C9B8A6" />
+          <text x={p.x + p.dx} y={p.y + p.dy} fill="#C9B8A6" font-family="Schibsted Grotesk, sans-serif" font-size="15" font-weight="500" text-anchor={p.anchor}>
+            {p.name}
+          </text>
+        </g>
+      ))
+    }
+    <circle cx={me.x} cy={me.y} r="9" fill="#E8703A" />
+    <circle cx={me.x} cy={me.y} r="15" fill="none" stroke="#E8703A" stroke-opacity="0.5" stroke-width="2" />
+    <text x={me.x - 18} y={me.y - 4} fill="#F1E7DA" font-family="Bodoni Moda, serif" font-size="19" font-weight="600" text-anchor="end">La Belle Vallée</text>
+    <text x={me.x - 18} y={me.y + 16} fill="#C9B8A6" font-family="Schibsted Grotesk, sans-serif" font-size="14" text-anchor="end">{town}</text>
+    <g transform={`translate(${W - 34} 40)`} fill="#C9B8A6">
+      <path d="M0 -16 L6 4 L0 0 L-6 4 Z" />
+      <text y="20" font-family="Schibsted Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="middle">N</text>
+    </g>
+    <g transform={`translate(20 ${H - 22})`}>
+      <path d={`M0 0 H${km.toFixed(1)}`} stroke="#C9B8A6" stroke-width="2" />
+      <path d={`M0 -4 V4 M${km.toFixed(1)} -4 V4`} stroke="#C9B8A6" stroke-width="2" />
+      <text x={(km / 2).toFixed(1)} y="-8" fill="#C9B8A6" font-family="Schibsted Grotesk, sans-serif" font-size="12" text-anchor="middle">1 km</text>
+    </g>
+  </svg>
+</a>

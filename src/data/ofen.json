@@ -1,0 +1,13 @@
+{
+  "_info": "Projektmodul „Ofen & Bestellung“ (Briefing I4): ein einziger Datensatz. Ändert der Kunde im Admin (Etappe 6). Bestimmt die Wartezeit-Anzeige auf Startseite und Bestellseite und die Statusseite. Die Werte sind Startwerte von Nave und mit dem Kunden zu bestätigen.",
+  "confirmed": false,
+  "onlineOrdering": "on",
+  "pizzasPerBatch": 6,
+  "minutesPerBatch": 5,
+  "prepMinutes": 5,
+  "bufferMinutes": 5,
+  "maxWaitMinutes": 60,
+  "acceptanceCutoffMin": 30,
+  "maxPizzasPerOrder": 12,
+  "pickupNote": { "lb": "", "de": "", "fr": "", "en": "" }
+}

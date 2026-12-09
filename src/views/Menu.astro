@@ -1,0 +1,66 @@
+---
+/** Speisekarte (Briefing D1, H5): alle Kategorien mit Ankern, Allergen-Legende, Link zur Bestellung */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import DishItem from '@/components/DishItem.astro';
+import AllergenLegend from '@/components/AllergenLegend.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { categories, hasExampleData } from '@/lib/menu';
+import { isPreview, orderingMode } from '@/lib/env';
+import { breadcrumbs, menu } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+import { openMark } from '@/i18n';
+import menuData from '@/data/menu.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+---
+<Base lang={lang} page="menu" jsonld={[menu(lang), breadcrumbs(trail(lang, 'menu'))]}>
+  <PageHead lang={lang} page="menu" h1Key="menu.h1" leadKey="menu.lead" photo="karte.pizza">
+    <nav class="cat-nav" style="margin-top:24px" aria-label={r.t('menu.categoriesNav')}>
+      {categories.map((c) => <a href={`#${c.id}`}>{c.name[lang]}</a>)}
+    </nav>
+    {
+      orderingMode !== 'off' && (
+        <p style="margin-top:24px">
+          <a class="btn btn-primary" href={path(lang, 'order')} data-k="menu.orderCta">{r.t('menu.orderCta')}</a>
+        </p>
+      )
+    }
+  </PageHead>
+
+  <div class="board" style="max-width:980px">
+    {hasExampleData && isPreview && <p class="example-note" style="margin-bottom:28px">{r.t('menu.exampleNotice')}</p>}
+    {isPreview && !menuData.categoriesConfirmed && <p class="small" style="margin-bottom:20px" set:html={openMark('[UNBESTÄTIGT — Kategorien und Karte liefert der Kunde]')} />}
+    {
+      categories.map((c) => (
+        <section class="cat" id={c.id} aria-labelledby={`${c.id}-h`}>
+          <div class="cat__head">
+            <h2 id={`${c.id}-h`} class="h2-board">{c.name[lang]}</h2>
+          </div>
+          <ul class="dishes">
+            {c.dishes.map((d) => (
+              <DishItem dish={d} lang={lang} />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <hr style="border:0;border-top:1.5px solid rgb(27 21 18 / .14);margin:40px 0 0" />
+    <AllergenLegend lang={lang} />
+  </div>
+
+  {
+    orderingMode !== 'off' && (
+      <div class="wrap gap-96">
+        <p>
+          <a class="btn btn-primary" href={path(lang, 'order')}>{r.t('menu.orderCta')}</a>
+        </p>
+      </div>
+    )
+  }
+</Base>

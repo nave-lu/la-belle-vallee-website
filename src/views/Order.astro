@@ -1,0 +1,317 @@
+---
+/**
+ * Online bestellen (Briefing C9.2, D1). Vorschau: Bestellablauf mit Ofenplan (Demo).
+ * Live-Build (ordering.mode = off): Speisekarte mit Hinweis „kommt bald“ – bleibt indexierbar.
+ * Ohne JavaScript: ein normales Formular (Mengenfelder, Abholzeit als <select>) per POST an /api/order.
+ */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import WaitDisplay from '@/components/WaitDisplay.astro';
+import DishItem from '@/components/DishItem.astro';
+import AllergenLegend from '@/components/AllergenLegend.astro';
+import Icon from '@/components/Icon.astro';
+import OrderClient from '@/components/OrderClient.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { demoEnabled, isPreview, orderingMode } from '@/lib/env';
+import { categories, description, hasExampleData, isOvenLoad, name, priceOf, soldOutOn } from '@/lib/menu';
+import { price, phoneDisplay, telHref } from '@/lib/format';
+import { buildDay } from '@/lib/build';
+import { hoursData } from '@/lib/hours';
+import { slots, WEEK_ORDER } from '@/lib/hours-core';
+import { breadcrumbs } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+import ofen from '@/data/ofen.json';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const off = orderingMode === 'off';
+const ref = WEEK_ORDER.map((d) => hoursData.week[d]).find((w) => w.length) ?? [];
+const allSlots = slots(ref, 15, ofen.acceptanceCutoffMin);
+const privacyLink = `<a class="link" href="${path(lang, 'privacy')}">${r.esc(r.t('order.details.privacyLink'))}</a>`;
+const stepKeys = ['choose', 'cart', 'details', 'pay'] as const;
+const strings = {
+  more: r.t('order.choose.more'),
+  less: r.t('order.choose.less'),
+  barZero: r.t('order.bar.zero'),
+  barOne: r.t('order.bar.one'),
+  barOther: r.t('order.bar.other'),
+  toCart: r.t('order.buttons.toCart'),
+  toDetails: r.t('order.buttons.toDetails'),
+  pay: r.t('order.buttons.pay'),
+  busy: r.t('order.buttons.busy'),
+  empty: r.t('order.cart.empty'),
+  asap: r.t('order.cart.asap'),
+  asapLocked: r.t('order.cart.asapLocked'),
+  noSlots: r.t('order.cart.noSlots'),
+  timeChoose: r.t('order.cart.timeChoose'),
+  remove: r.t('order.cart.remove'),
+  wish: r.t('order.choose.wish'),
+  errEmpty: r.t('order.errors.empty'),
+  errTooMany: r.t('order.errors.tooMany', { max: ofen.maxPizzasPerOrder, phone: phoneDisplay }),
+  errTime: r.t('order.errors.time'),
+  errSummary: r.t('order.errors.summary'),
+  stepCurrent: r.t('order.stepCurrent'),
+  stepDone: r.t('order.stepDone'),
+  payPath: path(lang, 'demoPayment'),
+};
+---
+<Base lang={lang} page="order" jsonld={[breadcrumbs(trail(lang, 'order'))]} bodyClass="is-order">
+  <PageHead lang={lang} page="order" h1Key="order.h1" photo="bestellen.tuete">
+    {
+      off ? (
+        <>
+          <p class="lead" data-k="order.soon">{r.t('order.soon', { phone: phoneDisplay })}</p>
+          <p class="btn-row" style="margin-top:22px">
+            <a class="btn btn-primary" href={telHref}>
+              <Icon name="phone" />
+              <span>{r.t('nav.callAria', { phone: phoneDisplay })}</span>
+            </a>
+          </p>
+          <p class="muted" style="margin-top:22px" data-k="order.soonMenu">{r.t('order.soonMenu')}</p>
+        </>
+      ) : (
+        <>
+          <ol class="order-steps" aria-label={r.t('order.stepsLabel')} data-steps>
+            {stepKeys.map((k, i) => (
+              <li data-step-marker={k} aria-current={i === 0 ? 'step' : undefined}>
+                <span class="order-steps__n" aria-hidden="true">{i + 1}</span>
+                <span data-k={`order.steps.${k}`}>{r.t(`order.steps.${k}`)}</span>
+                <span class="sr-only" data-step-sr>{i === 0 ? ` ${r.t('order.stepCurrent')}` : ''}</span>
+              </li>
+            ))}
+          </ol>
+          <div style="margin-top:22px">
+            <WaitDisplay lang={lang} dark />
+          </div>
+          {
+            demoEnabled && (
+              <div class="demo-strip" style="margin-top:18px">
+                <span class="demo-badge">{r.t('orderStatus.demoBar.badge')}</span>
+                <label class="demo-strip__toggle">
+                  <input type="checkbox" data-demo-open />
+                  <span>{r.t('order.demoOpen')}</span>
+                </label>
+              </div>
+            )
+          }
+        </>
+      )
+    }
+  </PageHead>
+
+  {
+    off ? (
+      <div class="board" style="max-width:980px">
+        {categories.map((c) => (
+          <section class="cat" id={c.id} aria-labelledby={`${c.id}-h`}>
+            <div class="cat__head">
+              <h2 id={`${c.id}-h`} class="h2-board">{c.name[lang]}</h2>
+            </div>
+            <ul class="dishes">
+              {c.dishes.map((d) => (
+                <DishItem dish={d} lang={lang} />
+              ))}
+            </ul>
+          </section>
+        ))}
+        <AllergenLegend lang={lang} />
+      </div>
+    ) : (
+      <form class="order-form" method="post" action="/api/order" novalidate data-order-form data-strings={JSON.stringify(strings)}>
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="ts" value="" data-ts />
+        <div class="form-summary order-summary-err" role="alert" tabindex="-1" data-order-errors hidden />
+
+        <!-- Schritt 1: Pizzen aussuchen -->
+        <section class="board order-step" data-step="choose" aria-labelledby="step-choose-h">
+          <h2 id="step-choose-h" class="h2-board">
+            <span class="order-step__n" aria-hidden="true">1</span>
+            {r.t('order.steps.choose')}
+          </h2>
+          <p class="hint" style="margin-top:8px" data-k="order.choose.wishHint">{r.t('order.choose.wishHint')}</p>
+          {hasExampleData && isPreview && <p class="example-note" style="margin-top:16px">{r.t('menu.exampleNotice')}</p>}
+          {categories.map((c) => (
+            <section class="cat" aria-labelledby={`o-${c.id}-h`}>
+              <div class="cat__head">
+                <h3 id={`o-${c.id}-h`} class="h3">{c.name[lang]}</h3>
+              </div>
+              <ul class="dishes">
+                {c.dishes.map((d) => {
+                  const p = priceOf(d);
+                  const n = name(d, lang);
+                  const desc = description(d, lang);
+                  const soldOut = soldOutOn(d, buildDay);
+                  const orderable = d.orderable && !soldOut && p.value != null;
+                  return (
+                    <li
+                      class="odish"
+                      data-dish
+                      data-module="menu"
+                      data-id={d.id}
+                      data-name={n}
+                      data-price={p.value ?? 0}
+                      data-oven={isOvenLoad(d) ? '1' : '0'}
+                      data-sold-out={d.soldOutDate ?? ''}
+                    >
+                      <div class="odish__main">
+                        <div class="dish__row">
+                          <h4 class="dish__name">{n}</h4>
+                          <span class="dish__leader" aria-hidden="true" />
+                          <span class="dish__price">
+                            {p.value != null ? price(lang, p.value) : '–'}
+                            {p.example && <small>{r.t('menu.examplePrice')}</small>}
+                          </span>
+                        </div>
+                        {desc && <p class="dish__desc">{desc}</p>}
+                        <p class="dish__meta small">
+                          {d.features.filter((f) => f !== 'houseSpecial').map((f) => r.t(`menu.features.${f}`)).join(', ')}
+                          {d.allergens && d.allergens.length > 0 && <span> {r.t('menu.allergensLabel')}: {d.allergens.join(', ')}</span>}
+                          {d.allergens === null && isPreview && <Fragment set:html={' ' + r.h('menu.allergensMissing')} />}
+                          {soldOut && <strong> {r.t('order.choose.soldOut')}</strong>}
+                          {!d.orderable && <span> {r.t('order.choose.notOrderable')}</span>}
+                        </p>
+                      </div>
+                      {orderable && (
+                        <div class="qty">
+                          <button type="button" class="qty__btn js-only" data-dec aria-label={r.t('order.choose.less', { name: n })}>
+                            <Icon name="minus" />
+                          </button>
+                          <input
+                            class="qty__input tabular"
+                            type="number"
+                            name={`qty_${d.id}`}
+                            id={`qty_${d.id}`}
+                            min="0"
+                            max={ofen.maxPizzasPerOrder}
+                            value="0"
+                            inputmode="numeric"
+                            aria-label={r.t('order.choose.qty', { name: n })}
+                          />
+                          <button type="button" class="qty__btn js-only" data-inc aria-label={r.t('order.choose.more', { name: n })}>
+                            <Icon name="plus" />
+                          </button>
+                        </div>
+                      )}
+                      {orderable && (
+                        <details class="odish__wish" data-wish>
+                          <summary>{r.t('order.choose.wish')}</summary>
+                          <label class="sr-only" for={`wish_${d.id}`}>
+                            {r.t('order.choose.wishFor', { name: n })}
+                          </label>
+                          <input class="input" type="text" id={`wish_${d.id}`} name={`wish_${d.id}`} maxlength="120" autocomplete="off" />
+                        </details>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+          <p class="small" style="margin-top:24px">
+            <a class="link" href={`${path(lang, 'menu')}#allergene`} data-k="order.choose.allergensLink">
+              {r.t('order.choose.allergensLink')}
+            </a>
+          </p>
+        </section>
+
+        <!-- Schritt 2: Warenkorb und Abholzeit -->
+        <section class="board order-step" data-step="cart" aria-labelledby="step-cart-h">
+          <h2 id="step-cart-h" class="h2-board">
+            <span class="order-step__n" aria-hidden="true">2</span>
+            {r.t('order.steps.cart')}
+          </h2>
+          <div class="cart js-only" data-cart>
+            <p class="muted" data-cart-empty>{r.t('order.cart.empty')}</p>
+            <ul class="cart__list" data-cart-list />
+            <p class="cart__total" data-cart-total-row hidden>
+              <span>{r.t('order.cart.total')}</span>
+              <strong class="tabular" data-cart-total />
+            </p>
+          </div>
+          <div style="margin-top:24px">
+            <WaitDisplay lang={lang} />
+          </div>
+          <fieldset class="field" style="margin-top:24px" data-field="pickup">
+            <legend class="label" style="margin-bottom:8px" data-k="order.cart.pickup">{r.t('order.cart.pickup')}</legend>
+            <div class="segment">
+              <label>
+                <input type="radio" name="pickup" value="asap" checked data-asap />
+                <span data-asap-label>{r.t('order.cart.asap', { min: '…' })}</span>
+              </label>
+              <label>
+                <input type="radio" name="pickup" value="later" data-later />
+                <span>{r.t('order.cart.later')}</span>
+              </label>
+            </div>
+            <p class="hint" data-asap-locked hidden>{r.t('order.cart.asapLocked')}</p>
+          </fieldset>
+          <div class="field" data-field="time" data-time-field>
+            <label class="label" for="pickup-time">{r.t('order.cart.time')}</label>
+            <select class="select" id="pickup-time" name="time" aria-describedby="pickup-time-err" style="max-width:16rem">
+              <option value="">{r.t('order.cart.timeChoose')}</option>
+              {allSlots.map((tm) => <option value={tm}>{tm}</option>)}
+            </select>
+            <p class="error" id="pickup-time-err">{r.t('order.errors.time')}</p>
+          </div>
+        </section>
+
+        <!-- Schritt 3: Ihre Angaben -->
+        <section class="board order-step" data-step="details" aria-labelledby="step-details-h">
+          <h2 id="step-details-h" class="h2-board">
+            <span class="order-step__n" aria-hidden="true">3</span>
+            {r.t('order.steps.details')}
+          </h2>
+          <div class="fields" style="margin-top:20px;max-width:560px">
+            <div class="field" data-field="firstName">
+              <label class="label" for="o-first">{r.t('order.details.firstName')}</label>
+              <input class="input" type="text" id="o-first" name="firstName" required autocomplete="given-name" aria-describedby="o-first-hint o-first-err" />
+              <p class="hint" id="o-first-hint">{r.t('order.details.firstNameHint')}</p>
+              <p class="error" id="o-first-err">{r.t('order.errors.firstName')}</p>
+            </div>
+            <div class="field" data-field="phone">
+              <label class="label" for="o-phone">{r.t('order.details.phone')}</label>
+              <input class="input" type="tel" id="o-phone" name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="o-phone-hint o-phone-err" />
+              <p class="hint" id="o-phone-hint">{r.t('order.details.phoneHint')}</p>
+              <p class="error" id="o-phone-err">{r.t('order.errors.phone')}</p>
+            </div>
+            <div class="field" data-field="email">
+              <label class="label" for="o-email">{r.t('order.details.email')}</label>
+              <input class="input" type="email" id="o-email" name="email" required autocomplete="email" aria-describedby="o-email-hint o-email-err" />
+              <p class="hint" id="o-email-hint">{r.t('order.details.emailHint')}</p>
+              <p class="error" id="o-email-err">{r.t('order.errors.email')}</p>
+            </div>
+            <div class="field" data-field="consent">
+              <div class="check">
+                <input type="checkbox" id="o-consent" name="consent" value="1" required aria-describedby="o-consent-err" />
+                <label for="o-consent" set:html={r.h('order.details.consent', undefined, { privacy: privacyLink })} />
+              </div>
+              <p class="error" id="o-consent-err">{r.t('order.errors.consent')}</p>
+            </div>
+            {isPreview && <p class="small" set:html={r.h('order.details.terms')} />}
+          </div>
+        </section>
+
+        <!-- Aktionen: am Handy klebt die Leiste unten (Briefing C9.2) -->
+        <div class="obar" data-obar data-glow-step="3">
+          <div class="obar__inner">
+            <p class="obar__sum tabular" data-bar-sum aria-live="polite">{r.t('order.bar.zero')}</p>
+            <p class="obar__hint" data-max-hint role="status" hidden>{r.t('order.cart.max', { max: ofen.maxPizzasPerOrder, phone: phoneDisplay })}</p>
+            <div class="obar__btns">
+              <button type="button" class="btn btn-secondary js-only" data-back hidden>
+                {r.t('order.buttons.back')}
+              </button>
+              <button type="submit" class="btn btn-primary" data-next>
+                {r.t('order.buttons.pay')}
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    )
+  }
+  {!off && <OrderClient />}
+</Base>

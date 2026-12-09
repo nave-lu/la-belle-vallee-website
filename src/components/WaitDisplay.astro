@@ -1,0 +1,33 @@
+---
+/**
+ * Wartezeit-Anzeige des Ofenplans (Briefing C9.1): Startseite Sektion 2, Kopf der Bestellseite, Warenkorb.
+ * Live-Build (ordering.mode = off): nur der Hinweis „kommt bald“. Vorschau: Demo-Schlange im Browser.
+ * Im Live-Editor ein Datenblock „Ofen einstellen“ (data-module="ofen").
+ */
+import { orderingMode, demoEnabled } from '@/lib/env';
+import { phoneDisplay } from '@/lib/format';
+import { renderer } from '@/lib/render';
+import type { Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+  dark?: boolean;
+}
+const { lang, dark = false } = Astro.props;
+const r = renderer(lang);
+---
+{
+  orderingMode === 'off' ? (
+    <p class:list={['wait', dark && 'on-dark']} data-state="off" data-module="ofen">
+      <span class="wait__line" data-k="home.today.soon">{r.t('home.today.soon', { phone: phoneDisplay })}</span>
+    </p>
+  ) : (
+    <div class:list={['wait', dark && 'on-dark']} data-wait data-module="ofen" aria-live="polite">
+      <p class="wait__line">
+        <span data-wait-line>{r.t('wait.noscript')}</span>
+        {demoEnabled && <span class="demo-chip">{r.t('wait.demo')}</span>}
+      </p>
+      <p class="wait__ahead" data-wait-ahead hidden />
+    </div>
+  )
+}

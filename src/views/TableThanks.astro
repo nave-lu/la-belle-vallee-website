@@ -1,0 +1,41 @@
+---
+/** Danke nach der Tischanfrage (noindex). Telefon des Gastes nur aus dem Browser-Sitzungsspeicher, nie in der URL. */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { isPreview } from '@/lib/env';
+import { phoneDisplay } from '@/lib/format';
+import { breadcrumbs } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+---
+<Base lang={lang} page="tableThanks" jsonld={[breadcrumbs(trail(lang, 'tableThanks'))]}>
+  <PageHead lang={lang} page="tableThanks" h1Key="tableThanks.h1">
+    <p class="lead" data-thanks data-template={r.t('tableThanks.text', { phone: phoneDisplay })} data-k="tableThanks.textNoPhone">
+      {r.t('tableThanks.textNoPhone', { phone: phoneDisplay })}
+    </p>
+    {isPreview && <p class="demo-banner" style="margin-top:18px"><span class="demo-badge">{r.t('orderStatus.demoBar.badge')}</span><span>{r.t('tableThanks.demo')}</span></p>}
+    <p class="btn-row" style="margin-top:28px">
+      <a class="btn btn-primary" href={path(lang, 'home')}>{r.t('tableThanks.home')}</a>
+      <a class="btn btn-secondary" href={path(lang, 'menu')}>{r.t('tableThanks.menu')}</a>
+    </p>
+  </PageHead>
+  <script>
+    const el = document.querySelector<HTMLElement>('[data-thanks]');
+    try {
+      const tel = sessionStorage.getItem('lbv-table-phone');
+      if (el && tel) {
+        el.textContent = (el.dataset.template || '').replace('{guestPhone}', tel);
+        sessionStorage.removeItem('lbv-table-phone');
+      }
+    } catch {
+      /* ignorieren */
+    }
+  </script>
+</Base>

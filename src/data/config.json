@@ -1,0 +1,16 @@
+{
+  "_info": "Technische Schalter der Website. Pflege: Nave (Code), nicht der Kunde. liveOrigin ist die Live-Domain in genau einer Schreibweise: Canonical, hreflang, Sitemap und JSON-LD zeigen schon in der Vorschau dorthin. Solange sie fehlt, steht dort eine .invalid-Adresse und der Live-Build bricht ab. ordering.mode je Build: demo (Ofenplan mit Demo-Schlange, nur Vorschau), off (Bestellseite zeigt nur die Speisekarte mit Hinweis „kommt bald“), live (Phase 2, echte Abwicklung). admin.dashboard: solange false, zeigt /admin/ die Seite „Im Aufbau“.",
+  "liveOrigin": "https://bellevallee.invalid",
+  "liveOriginConfirmed": false,
+  "ordering": {
+    "mode": { "preview": "demo", "live": "off" }
+  },
+  "admin": { "dashboard": false },
+  "credit": {
+    "_info": "Zeile „Website: Nave“ in der Fußzeile, rel=nofollow. [UNBESTÄTIGT — Nave entscheidet]",
+    "show": true,
+    "confirmed": false,
+    "name": "Nave",
+    "url": "https://nave.lu/"
+  }
+}

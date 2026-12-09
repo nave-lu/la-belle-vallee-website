@@ -1,0 +1,7 @@
+{
+  "_info": "Textänderungen des Kunden aus dem Admin. Sprache → Schlüssel → { text, auto }. auto: true heißt maschinell übersetzt und noch nicht geprüft. Hat Vorrang vor den Grundtexten in src/i18n/<sprache>.ts. Schreibt nur der Admin (Veröffentlichen), nicht von Hand.",
+  "lb": {},
+  "de": {},
+  "fr": {},
+  "en": {}
+}

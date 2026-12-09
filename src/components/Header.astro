@@ -1,0 +1,66 @@
+---
+/** Kopf (Briefing D3): Wortmarke links; rechts Karte, Bestellen, Tisch, Sprache, Anrufen. Handy: Menü-Panel auf Ruß. */
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { path, type Lang, type PageKey } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { phoneDisplay, telHref } from '@/lib/format';
+import { hoursShort } from '@/lib/hours';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | 'notFound';
+  alternates: Record<Lang, string>;
+}
+const { lang, page, alternates } = Astro.props;
+const r = renderer(lang);
+const links: { page: PageKey; key: 'nav.menu' | 'nav.order' | 'nav.table' }[] = [
+  { page: 'menu', key: 'nav.menu' },
+  { page: 'order', key: 'nav.order' },
+  { page: 'table', key: 'nav.table' },
+];
+const current = (p: PageKey) => (page === p ? 'page' : undefined);
+---
+<header class="site-head">
+  <div class="wrap site-head__bar">
+    <a class="wordmark" href={path(lang, 'home')} aria-label={r.t('nav.home')} aria-current={page === 'home' ? 'page' : undefined}>La Belle Vallée</a>
+    <nav class="nav-links" aria-label={r.t('nav.label')}>
+      {links.map((l) => <a href={path(lang, l.page)} aria-current={current(l.page)} data-k={l.key}>{r.t(l.key)}</a>)}
+      <LangSwitch lang={lang} alternates={alternates} />
+      <a class="btn btn-secondary" href={telHref} aria-label={r.t('nav.callAria', { phone: phoneDisplay })}>
+        <Icon name="phone" />
+        <span>{phoneDisplay}</span>
+      </a>
+    </nav>
+    <div class="head-tools menu-tools">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open>
+        <Icon name="menu" />
+        <span data-k="nav.open">{r.t('nav.open')}</span>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={r.t('nav.label')} data-mnav>
+    <div class="mnav__top">
+      <a class="wordmark" href={path(lang, 'home')} aria-label={r.t('nav.home')}>La Belle Vallée</a>
+      <button class="menu-btn" type="button" data-menu-close aria-label={r.t('nav.close')}>
+        <Icon name="close" />
+      </button>
+    </div>
+    <nav aria-label={r.t('nav.label')}>
+      <div class="mnav__links">
+        {links.map((l) => <a href={path(lang, l.page)} aria-current={current(l.page)}>{r.t(l.key)}</a>)}
+      </div>
+    </nav>
+    <p style="margin-top:20px">
+      <a class="btn btn-primary" href={telHref}>
+        <Icon name="phone" />
+        <span>{r.t('nav.callAria', { phone: phoneDisplay })}</span>
+      </a>
+    </p>
+    <p class="mnav__hours small">
+      <strong>{r.t('nav.hours')}:</strong>
+      {hoursShort(lang)}
+    </p>
+    <LangSwitch lang={lang} alternates={alternates} variant="pills" />
+  </div>
+</header>

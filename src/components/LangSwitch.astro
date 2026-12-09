@@ -1,0 +1,59 @@
+---
+/** Sprachumschalter: echte Links mit hreflang, bleibt auf derselben Seite (Standard 7) */
+import Icon from './Icon.astro';
+import { LANGS, LANG_META, type Lang } from '@/i18n/config';
+import { t } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  variant?: 'menu' | 'pills' | 'list';
+}
+const { lang, alternates, variant = 'menu' } = Astro.props;
+---
+{
+  variant === 'menu' && (
+    <details class="lang" data-lang-menu>
+      <summary>
+        <span class="sr-only">{t(lang, 'nav.language')}: </span>
+        <span>{LANG_META[lang].short}</span>
+        <span class="sr-only"> ({LANG_META[lang].name})</span>
+        <Icon name="chevron" />
+      </summary>
+      <ul>
+        {LANGS.map((l) => (
+          <li>
+            <a href={alternates[l]} hreflang={LANG_META[l].html} lang={LANG_META[l].html} aria-current={l === lang ? 'true' : undefined}>
+              <span>{LANG_META[l].name}</span>
+              <span aria-hidden="true">{LANG_META[l].short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+{
+  variant === 'pills' && (
+    <div class="mnav__langs">
+      {LANGS.map((l) => (
+        <a href={alternates[l]} hreflang={LANG_META[l].html} lang={LANG_META[l].html} aria-current={l === lang ? 'true' : undefined}>
+          {LANG_META[l].name}
+        </a>
+      ))}
+    </div>
+  )
+}
+{
+  variant === 'list' && (
+    <ul>
+      {LANGS.map((l) => (
+        <li>
+          <a href={alternates[l]} hreflang={LANG_META[l].html} lang={LANG_META[l].html} aria-current={l === lang ? 'true' : undefined}>
+            {LANG_META[l].name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

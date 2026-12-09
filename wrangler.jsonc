@@ -1,0 +1,33 @@
+// Cloudflare Workers (Standard 1): statische Seiten aus dist/ und die API-Routen aus einem Worker.
+// Zwei Umgebungen aus demselben Stand:
+//   Vorschau (Standard):  npx wrangler deploy            → bellevallee-preview.<konto>.workers.dev (noindex)
+//   Live:                 npx wrangler deploy --env live → nur die Live-Domain (workers_dev/preview_urls aus)
+// Secrets (nie im Code): wrangler secret put MAIL_API_KEY [--env live] usw., siehe README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bellevallee-preview",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin/*"]
+  },
+  "vars": { "SITE_ENV": "preview" },
+  "observability": { "enabled": true },
+  // Ratenbegrenzung für /api/contact: 5 Anfragen pro Minute und IP (Standard 10)
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Etappe 6 (Admin): KV-Namespaces für Konten, Sitzungen und Reset-Links kommen hier dazu – Nave legt sie an.
+  "env": {
+    "live": {
+      "name": "bellevallee-live",
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": { "SITE_ENV": "live" },
+      "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
+      // "routes": [{ "pattern": "<live-domain>", "custom_domain": true }]  [FEHLT — Nave nennt die Live-Domain]
+    }
+  }
+}

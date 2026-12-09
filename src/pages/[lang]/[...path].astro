@@ -1,0 +1,37 @@
+---
+/**
+ * Alle Seiten in allen Sprachen aus einer Tabelle (src/i18n/config.ts → PAGE_SLUGS, PAGE_RULES).
+ * Bestellbedingungen (Phase 2) werden nicht gebaut; die Demo-Zahlung nur im Vorschau-Build.
+ */
+import type { GetStaticPaths } from 'astro';
+import { LANGS, PAGE_RULES, PAGE_SLUGS, type Lang, type PageKey } from '@/i18n/config';
+import { isLive, isPreview } from '@/lib/env';
+import { assertLiveReady } from '@/lib/guards';
+import Home from '@/views/Home.astro';
+import Menu from '@/views/Menu.astro';
+import Order from '@/views/Order.astro';
+import OrderStatus from '@/views/OrderStatus.astro';
+import DemoPayment from '@/views/DemoPayment.astro';
+import Table from '@/views/Table.astro';
+import TableThanks from '@/views/TableThanks.astro';
+import Imprint from '@/views/Imprint.astro';
+import Privacy from '@/views/Privacy.astro';
+
+export const getStaticPaths = (() => {
+  if (isLive) assertLiveReady();
+  return LANGS.flatMap((lang) =>
+    (Object.keys(PAGE_SLUGS) as PageKey[])
+      .filter((page) => !PAGE_RULES[page].phase2 && (!PAGE_RULES[page].previewOnly || isPreview))
+      .map((page) => ({ params: { lang, path: PAGE_SLUGS[page][lang] || undefined }, props: { lang, page } })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const views = { home: Home, menu: Menu, order: Order, orderStatus: OrderStatus, demoPayment: DemoPayment, table: Table, tableThanks: TableThanks, imprint: Imprint, privacy: Privacy } as const;
+const View = views[page as keyof typeof views];
+---
+<View lang={lang} />

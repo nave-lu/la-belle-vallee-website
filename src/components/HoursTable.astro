@@ -1,0 +1,66 @@
+---
+/** Öffnungszeiten-Tabelle mit Sondertagen, aus der einen Quelle (src/lib/hours.ts). Heute markiert der Browser. */
+import { isPreview } from '@/lib/env';
+import { hoursConfirmed, kitchenCloseMin, upcomingSpecials, weekRows, windowsText } from '@/lib/hours';
+import { buildDay } from '@/lib/build';
+import { longDate } from '@/lib/format';
+import { renderer } from '@/lib/render';
+import { openMark } from '@/i18n';
+import type { Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+  caption?: boolean;
+}
+const { lang, caption = true } = Astro.props;
+const r = renderer(lang);
+const rows = weekRows(lang);
+const specials = upcomingSpecials(buildDay);
+---
+<div data-module="hours">
+  <table class="hours-table">
+    <caption class:list={[!caption && 'sr-only']}>
+      <span data-k="hours.caption">{r.t('hours.caption')}</span>
+      {isPreview && !hoursConfirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — beim Kunden bestätigen]')} />}
+    </caption>
+    <thead class="sr-only">
+      <tr><th scope="col">{r.t('hours.day')}</th><th scope="col">{r.t('hours.times')}</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr data-day={row.day} data-today-label={r.t('hours.today')}>
+            <th scope="row">{row.name}</th>
+            <td class:list={[!row.windows.length && 'rest']}>
+              {row.windows.length
+                ? row.windows.map((w, i) => (
+                    <>
+                      {i > 0 && ` ${r.t('hours.and')} `}
+                      <span class="nowrap">{`${w.from}–${w.to}`}</span>
+                    </>
+                  ))
+                : r.t('hours.restDay')}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {
+    specials.length > 0 && (
+      <div style="margin-top:16px">
+        <p class="small" style="font-weight:700">{r.t('hours.special')}</p>
+        <ul class="small">
+          {specials.map((s) => (
+            <li>
+              {longDate(lang, s.from)}
+              {s.to && s.to !== s.from && ` – ${longDate(lang, s.to)}`}: {s.closed || !s.windows?.length ? r.t('hours.closed') : windowsText(lang, s.windows)}
+              {s.text?.[lang] && ` (${s.text[lang]})`}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  <p class="small muted" style="margin-top:12px" data-k="hours.kitchen">{r.t('hours.kitchen', { min: kitchenCloseMin })}</p>
+</div>

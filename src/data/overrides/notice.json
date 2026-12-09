@@ -1,0 +1,15 @@
+{
+  "_info": "Grundmodul „Hinweis“ aus dem Admin. banner: Hinweis-Leiste oben, Text je Sprache, an/aus, optional befristet (to: Datum, gilt bis Mitternacht Luxemburger Zeit). advent: Saison-Schalter (Briefing C8.4, I2), Standard 1. Advent bis 6. Januar; auto: true rechnet den Zeitraum jedes Jahr selbst aus, sonst gelten from/to.",
+  "banner": {
+    "active": false,
+    "from": null,
+    "to": null,
+    "text": { "lb": "", "de": "", "fr": "", "en": "" }
+  },
+  "advent": {
+    "enabled": true,
+    "auto": true,
+    "from": null,
+    "to": null
+  }
+}

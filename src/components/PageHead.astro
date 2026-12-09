@@ -1,0 +1,43 @@
+---
+/** Kopf der Unterseiten: Brotkrumen, H1, Einleitung, optional Foto rechts randlos */
+import Photo from './Photo.astro';
+import { renderer } from '@/lib/render';
+import { trail } from '@/lib/seo';
+import type { Lang, PageKey } from '@/i18n/config';
+import type { PhotoSlot } from '@/lib/photos';
+import { photo as resolvePhoto } from '@/lib/photos';
+import type { TKey } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  h1Key: TKey;
+  leadKey?: TKey;
+  photo?: PhotoSlot;
+}
+const { lang, page, h1Key, leadKey, photo } = Astro.props;
+const r = renderer(lang);
+const crumbs = trail(lang, page);
+const hasPhoto = !!photo && !!resolvePhoto(photo, lang);
+---
+<div class="wrap page-head">
+  <div class:list={['page-head__grid', hasPhoto && 'has-photo']}>
+    <div>
+      {
+        crumbs.length > 0 && (
+          <nav class="crumbs" aria-label={r.t('a11y.breadcrumb')}>
+            <ol>
+              {crumbs.map((c, i) => (
+                <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <h1 class="h2-dark measure-9" data-k={h1Key} set:html={r.h(h1Key)} />
+      {leadKey && <p class="lead" data-k={leadKey} set:html={r.h(leadKey)} />}
+      <slot />
+    </div>
+    {hasPhoto && photo && <Photo slot={photo} lang={lang} sizes="(min-width: 900px) 42vw, 100vw" priority />}
+  </div>
+</div>

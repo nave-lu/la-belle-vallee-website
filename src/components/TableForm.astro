@@ -1,0 +1,140 @@
+---
+/**
+ * Tischanfrage (Briefing G1, Standard 10). Ohne JavaScript ein normales Formular an /api/contact.
+ * Mit JavaScript: Prüfung am Feld, Uhrzeiten nur für den gewählten Tag, Versand per fetch,
+ * bei Fehlern bleiben die Eingaben stehen und Telefon steht als Ausweg da.
+ */
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { phoneDisplay } from '@/lib/format';
+import { buildDay } from '@/lib/build';
+import { addDays, slots, WEEK_ORDER } from '@/lib/hours-core';
+import { hoursData } from '@/lib/hours';
+import { isPreview } from '@/lib/env';
+
+interface Props {
+  lang: Lang;
+  id?: string;
+}
+const { lang, id = 'tisch' } = Astro.props;
+const r = renderer(lang);
+const f = (k: string) => `${id}-${k}`;
+// Alle Zeiten beider Fenster (ohne JavaScript), letzte Zeit 45 Minuten vor Schluss
+const ref = WEEK_ORDER.map((d) => hoursData.week[d]).find((w) => w.length >= 2) ?? [];
+const groups = ref.map((w, i) => ({ label: i === 0 ? r.t('table.form.timeLunch') : r.t('table.form.timeDinner'), times: slots([w], 15, 45) }));
+const privacyLink = `<a class="link" href="${path(lang, 'privacy')}">${r.esc(r.t('table.form.privacyLink'))}</a>`;
+const strings = {
+  dateError: r.t('table.form.dateError'),
+  timeError: r.t('table.form.timeError'),
+  timeChoose: r.t('table.form.timeChoose'),
+  personsError: r.t('table.form.personsError'),
+  nameError: r.t('table.form.nameError'),
+  phoneError: r.t('table.form.phoneError'),
+  emailError: r.t('table.form.emailError'),
+  consentError: r.t('table.form.consentError'),
+  summary: r.t('table.form.errorSummary'),
+  sending: r.t('table.form.sending'),
+  submit: r.t('table.form.submit'),
+  lunch: r.t('table.form.timeLunch'),
+  dinner: r.t('table.form.timeDinner'),
+  thanks: path(lang, 'tableThanks'),
+};
+---
+<form
+  class="table-form"
+  id={id}
+  method="post"
+  action="/api/contact"
+  novalidate
+  data-table-form
+  data-strings={JSON.stringify(strings)}
+  data-hours={JSON.stringify(hoursData)}
+>
+  <input type="hidden" name="type" value="reservation" />
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="ts" value="" data-ts />
+  <div class="form-summary" role="alert" tabindex="-1" data-summary hidden></div>
+
+  <div class="fields-2">
+    <div class="field" data-field="date">
+      <label class="label" for={f('date')} data-k="table.form.date">{r.t('table.form.date')}</label>
+      <input class="input" type="date" id={f('date')} name="date" required min={buildDay} max={addDays(buildDay, 60)} aria-describedby={f('date-err')} />
+      <p class="error" id={f('date-err')} data-k="table.form.dateError">{r.t('table.form.dateError')}</p>
+    </div>
+    <div class="field" data-field="time">
+      <label class="label" for={f('time')} data-k="table.form.time">{r.t('table.form.time')}</label>
+      <select class="select" id={f('time')} name="time" required aria-describedby={f('time-err')}>
+        <option value="">{r.t('table.form.timeChoose')}</option>
+        {
+          groups.map((g) => (
+            <optgroup label={g.label}>
+              {g.times.map((tm) => (
+                <option value={tm}>{tm}</option>
+              ))}
+            </optgroup>
+          ))
+        }
+      </select>
+      <p class="error" id={f('time-err')}>{r.t('table.form.timeError')}</p>
+    </div>
+  </div>
+
+  <div class="field" data-field="persons" style="margin-top:18px">
+    <label class="label" for={f('persons')} data-k="table.form.persons">{r.t('table.form.persons')}</label>
+    <input class="input tabular" type="number" id={f('persons')} name="persons" required min="1" max="30" value="2" inputmode="numeric" style="max-width:9rem" aria-describedby={`${f('persons-hint')} ${f('persons-err')}`} />
+    <p class="hint" id={f('persons-hint')} data-persons-hint hidden data-k="table.form.personsHint">{r.t('table.form.personsHint', { phone: phoneDisplay })}</p>
+    <p class="error" id={f('persons-err')}>{r.t('table.form.personsError')}</p>
+  </div>
+
+  <div class="field" data-field="name">
+    <label class="label" for={f('name')} data-k="table.form.name">{r.t('table.form.name')}</label>
+    <input class="input" type="text" id={f('name')} name="name" required autocomplete="name" aria-describedby={f('name-err')} />
+    <p class="error" id={f('name-err')}>{r.t('table.form.nameError')}</p>
+  </div>
+
+  <div class="field" data-field="phone">
+    <label class="label" for={f('phone')} data-k="table.form.phone">{r.t('table.form.phone')}</label>
+    <input class="input" type="tel" id={f('phone')} name="phone" required autocomplete="tel" inputmode="tel" aria-describedby={`${f('phone-hint')} ${f('phone-err')}`} />
+    <p class="hint" id={f('phone-hint')} data-k="table.form.phoneHint">{r.t('table.form.phoneHint')}</p>
+    <p class="error" id={f('phone-err')}>{r.t('table.form.phoneError')}</p>
+  </div>
+
+  <div class="field" data-field="email">
+    <label class="label" for={f('email')}>
+      <span data-k="table.form.email">{r.t('table.form.email')}</span><span class="opt">{r.t('a11y.optional')}</span>
+    </label>
+    <input class="input" type="email" id={f('email')} name="email" autocomplete="email" aria-describedby={f('email-err')} />
+    <p class="error" id={f('email-err')}>{r.t('table.form.emailError')}</p>
+  </div>
+
+  <div class="field" data-field="note">
+    <label class="label" for={f('note')}>
+      <span data-k="table.form.note">{r.t('table.form.note')}</span><span class="opt">{r.t('a11y.optional')}</span>
+    </label>
+    <textarea class="textarea" id={f('note')} name="note" rows="3" maxlength="600" aria-describedby={f('note-hint')}></textarea>
+    <p class="hint" id={f('note-hint')} data-k="table.form.noteHint">{r.t('table.form.noteHint')}</p>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for={f('website')}>{r.t('table.form.honeypot')}</label>
+    <input type="text" id={f('website')} name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field" data-field="consent">
+    <div class="check">
+      <input type="checkbox" id={f('consent')} name="consent" value="1" required aria-describedby={f('consent-err')} />
+      <label for={f('consent')} data-k="table.form.consent" set:html={r.h('table.form.consent', undefined, { privacy: privacyLink })} />
+    </div>
+    <p class="error" id={f('consent-err')}>{r.t('table.form.consentError')}</p>
+  </div>
+
+  <div class="form-fail" role="alert" data-fail hidden data-k="table.form.failed">{r.t('table.form.failed', { phone: phoneDisplay })}</div>
+
+  <p style="margin-top:24px">
+    <button class="btn btn-primary" type="submit" data-submit data-k="table.form.submit">{r.t('table.form.submit')}</button>
+  </p>
+  {isPreview && <p class="small muted" style="margin-top:12px">{r.t('tableThanks.demo')}</p>}
+</form>
+<script>
+  import '@/scripts/table-form';
+</script>

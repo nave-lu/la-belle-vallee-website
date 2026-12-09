@@ -1,0 +1,4 @@
+{
+  "_info": "Weiterleitungen alter Adressen (301, ein Schritt, ohne Kette). Es gibt keine alte Website des Kunden (Briefing H7), die Liste ist deshalb leer. Format: { \"from\": \"/alter-pfad\", \"to\": \"/lb/neuer-pfad/\" }. Die Startseite / → /lb/ ergänzt der Build selbst. Wird in npm run check geprüft.",
+  "redirects": []
+}

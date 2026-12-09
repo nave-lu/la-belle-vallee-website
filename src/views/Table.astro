@@ -1,0 +1,37 @@
+---
+/** Tisch anfragen (Briefing G1, D1) */
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import TableForm from '@/components/TableForm.astro';
+import HoursTable from '@/components/HoursTable.astro';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+import { breadcrumbs } from '@/lib/jsonld';
+import { trail } from '@/lib/seo';
+import { phoneDisplay, telHref } from '@/lib/format';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+---
+<Base lang={lang} page="table" jsonld={[breadcrumbs(trail(lang, 'table'))]}>
+  <PageHead lang={lang} page="table" h1Key="table.h1" leadKey="table.intro">
+    <p style="margin-top:16px">
+      <a class="link" href={path(lang, 'menu')} data-k="table.menuLink">{r.t('table.menuLink')}</a>
+    </p>
+  </PageHead>
+  <div class="wrap table-layout">
+    <div class="board form-board table-layout__form">
+      <TableForm lang={lang} />
+    </div>
+    <aside class="table-layout__aside" aria-labelledby="t-hours">
+      <h2 id="t-hours" class="h3" style="color:var(--color-asche);margin-bottom:8px">{r.t('nav.hours')}</h2>
+      <HoursTable lang={lang} caption={false} />
+      <p style="margin-top:24px">
+        <a class="link" href={telHref}>{r.t('nav.callAria', { phone: phoneDisplay })}</a>
+      </p>
+    </aside>
+  </div>
+</Base>

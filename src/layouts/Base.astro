@@ -1,0 +1,162 @@
+---
+/**
+ * Grundgerüst jeder Seite: Kopf mit Title/Description, Canonical (auf die Live-Domain, ohne Parameter),
+ * hreflang inklusive x-default, Open Graph, JSON-LD, Build-Kennung, Vorschau-noindex (Standard 8, 13.2).
+ */
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { DEFAULT_LANG, LANGS, LANG_META, PAGE_RULES, intlLocale, path, type Lang, type PageKey } from '@/i18n/config';
+import { abs, demoEnabled, isPreview, orderingMode, SITE_ENV } from '@/lib/env';
+import { hoursData, dayName } from '@/lib/hours';
+import { WEEK_ORDER } from '@/lib/hours-core';
+import { phoneDisplay } from '@/lib/format';
+import ofen from '@/data/ofen.json';
+import { buildCommit, buildTime, buildDay } from '@/lib/build';
+import { seo } from '@/lib/seo';
+import { graph, restaurant } from '@/lib/jsonld';
+import { adventActive, banner, bannerActive } from '@/lib/notice';
+import { renderer } from '@/lib/render';
+import { t } from '@/i18n';
+import { getImage } from 'astro:assets';
+import { photo, photoWidths, type PhotoSlot } from '@/lib/photos';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | 'notFound';
+  /** zusätzliche JSON-LD-Knoten (Menu, FAQPage, BreadcrumbList) */
+  jsonld?: Record<string, unknown>[];
+  /** Meta-Refresh ohne JavaScript (Statusseite) */
+  refresh?: number;
+  bodyClass?: string;
+  /** LCP-Bild vorladen (Standard 6: Hero vorgeladen), gleiche URLs wie <Photo priority> */
+  preload?: { slot: PhotoSlot; sizes: string };
+}
+const { lang, page, jsonld = [], refresh, bodyClass, preload } = Astro.props;
+const lcp = preload ? photo(preload.slot, lang) : null;
+const lcpImg = lcp ? await getImage({ src: lcp.img, widths: photoWidths(lcp.img), format: 'avif' }) : null;
+const r = renderer(lang);
+const meta = seo(lang, page);
+const isNotFound = page === 'notFound';
+const indexable = !isPreview && !isNotFound && PAGE_RULES[page as PageKey].indexable;
+const alternates = Object.fromEntries(
+  LANGS.map((l) => [l, isNotFound ? path(l, 'home') : path(l, page as PageKey)]),
+) as Record<Lang, string>;
+const canonical = isNotFound ? null : abs(path(lang, page as PageKey));
+const ogImage = abs(`/og/og-${lang}.jpg`);
+const advent = adventActive(buildDay);
+const showBanner = bannerActive(buildDay) && banner.text[lang];
+const ld = graph([restaurant(lang, buildDay), ...jsonld]);
+// Daten für Statuszeile, Wartezeit und Tabelle im Browser (eine Quelle, Standard 2)
+const raw = (k: Parameters<typeof t>[1]) => t(lang, k, undefined, { hyphens: false });
+const clientData = {
+  lang,
+  intl: intlLocale(lang),
+  tz: hoursData.tz,
+  hours: hoursData,
+  days: Object.fromEntries(WEEK_ORDER.map((d) => [d, dayName(lang, d)])),
+  phone: phoneDisplay,
+  orderingMode,
+  demo: demoEnabled,
+  ofen: {
+    onlineOrdering: ofen.onlineOrdering,
+    pizzasPerBatch: ofen.pizzasPerBatch,
+    minutesPerBatch: ofen.minutesPerBatch,
+    prepMinutes: ofen.prepMinutes,
+    bufferMinutes: ofen.bufferMinutes,
+    maxWaitMinutes: ofen.maxWaitMinutes,
+    acceptanceCutoffMin: ofen.acceptanceCutoffMin,
+    maxPizzasPerOrder: ofen.maxPizzasPerOrder,
+  },
+  s: {
+    open: raw('status.open'),
+    later: raw('status.later'),
+    restDay: raw('status.restDay'),
+    closedNext: raw('status.closedNext'),
+    tomorrow: raw('status.tomorrow'),
+    closedToday: raw('status.closedToday'),
+    todayLine: raw('status.todayLine'),
+    and: raw('hours.and'),
+    waitLine: raw('wait.line'),
+    aheadZero: raw('wait.ahead.zero'),
+    aheadOne: raw('wait.ahead.one'),
+    aheadOther: raw('wait.ahead.other'),
+    full: raw('wait.full'),
+    closed: raw('wait.closed'),
+    preorder: raw('wait.preorder'),
+    paused: raw('wait.paused'),
+    unavailable: raw('wait.unavailable'),
+    today: raw('hours.today'),
+  },
+};
+---
+<!doctype html>
+<html lang={LANG_META[lang].html} class="no-js" data-env={SITE_ENV} data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      !isNotFound &&
+        LANGS.map((l) => <link rel="alternate" hreflang={LANG_META[l].html} href={abs(alternates[l])} />)
+    }
+    {!isNotFound && <link rel="alternate" hreflang="x-default" href={abs(alternates[DEFAULT_LANG])} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="La Belle Vallée" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t(lang, 'meta.ogAlt')} />
+    <meta property="og:locale" content={LANG_META[lang].og} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANG_META[l].og} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1B1512" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {lcpImg && preload && <link rel="preload" as="image" type="image/avif" imagesrcset={lcpImg.srcSet.attribute} imagesizes={preload.sizes} fetchpriority="high" />}
+    <link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="bellevallee-build" content={buildTime} />
+    <meta name="bellevallee-commit" content={buildCommit} />
+    {refresh && <noscript><meta http-equiv="refresh" content={String(refresh)} /></noscript>}
+    <script type="application/ld+json" set:html={ld} />
+    <script is:inline>document.documentElement.classList.replace('no-js','js');try{localStorage.getItem('lbv-hide-open')==='1'&&document.documentElement.setAttribute('data-hide-open','')}catch(e){}</script>
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main" data-k="a11y.skip">{r.t('a11y.skip')}</a>
+    <div class="glow" aria-hidden="true"></div>
+    {advent && <div class="glow-advent" aria-hidden="true"></div>}
+    {
+      showBanner && (
+        <div class="notice" role="note" data-module="notice" data-to={banner.to ?? ''}>
+          <div class="wrap">{banner.text[lang]}</div>
+        </div>
+      )
+    }
+    <Header lang={lang} page={page} alternates={alternates} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} alternates={alternates} />
+    <slot name="after" />
+    {
+      isPreview && (
+        <button class="preview-pill" type="button" data-preview-toggle aria-pressed="true" title={t(lang, 'meta.openPointsToggle')}>
+          <span aria-hidden="true">●</span>
+          <span>{t(lang, 'meta.previewNote')}</span>
+        </button>
+      )
+    }
+    <script type="application/json" id="lbv-data" set:html={JSON.stringify(clientData).replace(/</g, '\\u003c')} />
+    <script>
+      import '@/scripts/site';
+    </script>
+  </body>
+</html>
