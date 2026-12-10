@@ -19,6 +19,7 @@ const en: Dict = {
     breadcrumb: 'You are here',
   },
   nav: {
+    tagline: 'Pizzeria in Fouhren',
     label: 'Main navigation',
     home: 'La Belle Vallée – home page',
     menu: 'Menu',
@@ -32,6 +33,8 @@ const en: Dict = {
     hours: 'Opening hours',
   },
   footer: {
+    tagline: 'Pizzeria-restaurant with a wood-fired oven in Fouhren, near Vianden.',
+    navTitle: 'Pages',
     addressTitle: 'Address',
     phoneTitle: 'Phone',
     hoursTitle: 'Opening hours',
@@ -95,7 +98,7 @@ const en: Dict = {
     hero: {
       h1: 'Pizza from the wood-fired oven, in Fouhren.',
       lead: 'Every pizza goes into our hand-built wood-fired oven. Eat in the dining room or on the terrace – or order online and see when your pizza will be ready.',
-      photoAlt: 'The mouth of the wood-fired oven with glowing embers, a pizza on the peel in front',
+      photoAlt: 'A pizza margherita on a wooden board in front of the burning wood-fired oven',
     },
     today: {
       h2: 'Today',
@@ -104,6 +107,15 @@ const en: Dict = {
       note: 'Card and cash · Takeaway',
       soon: 'Online ordering is coming soon. Until then: call us on {phone}.',
       menuLink: 'See the menu',
+    },
+    offer: {
+      h2: 'What we serve',
+      pizza: { title: 'Wood-fired pizza', text: 'Margherita, Capricciosa, Scampi, Vegetarienne and more – special requests whenever the kitchen can.' },
+      pasta: { title: 'Pasta and lasagne', text: 'Lasagne and more pasta – every dish with its allergens on the menu.' },
+      pastaAlt: 'A plate of lasagne with basil, the baking dish behind it',
+      room: { title: 'Eat in our dining room', text: 'With the wood-fired oven in the middle of the room and a small terrace for summer. Dogs are welcome.' },
+      roomAlt: 'Bottles of Primitivo and little trulli houses from Apulia on the bar shelf',
+      takeaway: { title: 'Takeaway', text: 'Order online and see when your pizza will be ready – or call {phone}.', textOff: 'Order by phone on {phone} and pick up your pizza from us.' },
     },
     oven: {
       h2: '*Four* minutes in the wood-fired oven.',
@@ -134,10 +146,10 @@ const en: Dict = {
     },
     room: {
       h2: 'Dining room and terrace',
-      inside: 'Rustic and cosy, with wood and warm light.',
+      inside: 'A natural stone wall, light wooden chairs and the wood-fired oven with its open fire right in the room.',
       terrace: 'In summer you can sit outside on our small terrace.',
       advent: 'The dining room is decorated for the season – come and see.',
-      insideAlt: 'The dining room in the evening, wooden tables in warm light',
+      insideAlt: 'The dining room at La Belle Vallée: stone wall, light wooden chairs and the lit wood-fired oven at the back',
       terraceAlt: 'The small terrace in front of the restaurant',
       adventAlt: 'The dining room decorated for Christmas',
     },
@@ -191,6 +203,7 @@ const en: Dict = {
       ] as FaqItem[],
       linkOrder: 'Order pizza online',
       linkTable: 'Book a table',
+      more: 'Your question isn’t here? Call us on {phone}.',
     },
     contact: {
       h2: 'Contact and opening hours',
@@ -226,7 +239,7 @@ const en: Dict = {
     allergensIntro: 'The numbers after each dish stand for these allergens:',
     soldOut: 'sold out today',
     priceLabel: 'Price',
-    photoAlt: 'A pizza seen from above on a wooden board',
+    photoAlt: 'A pizza with tomatoes and rosemary on a wooden board',
     features: {
       vegetarian: 'vegetarian',
       vegan: 'vegan',
@@ -328,7 +341,7 @@ const en: Dict = {
       consent: 'Please give your consent so we can accept your order.',
       wishTooLong: 'Special requests can be at most 120 characters long.',
     },
-    photoAlt: 'Hands passing a pizza box across the counter',
+    photoAlt: 'A pizza margherita with basil, a pizza cutter beside it',
   },
   pay: {
     seo: {
@@ -475,7 +488,7 @@ const en: Dict = {
     hostingText: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (data centres in the EU)',
     design: 'Design and development',
     photos: 'Photo credits',
-    photosText: 'Photos: La Belle Vallée. Until the restaurant’s own photos arrive, the preview shows drawn placeholders.',
+    photosText: 'Photos of the dining room and bar: © La Belle Vallée Sàrl. The other photos are stock photos from Unsplash (Unsplash License) and will be replaced by the restaurant’s own.',
     copyright: 'Copyright',
     copyrightText: 'All content on this website is protected by copyright. Reproduction without prior permission is prohibited.',
   },
@@ -597,9 +610,14 @@ const en: Dict = {
     building: 'Under construction',
     back: 'Back to the website',
   },
+  seal: {
+    rating: '{rating} out of 5 on Google',
+    count: '{count} reviews',
+  },
   photo: {
     missing: 'Photo coming',
-    placeholder: 'Placeholder – the client will supply the real photo',
+    stock: 'Stock photo – to be replaced by the restaurant’s own',
+    client: 'Restaurant photo (visitluxembourg) – approval pending',
   },
 };
 

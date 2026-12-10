@@ -1,0 +1,47 @@
+---
+/**
+ * Google-Bewertung als kleines Siegel mit Link (Redesign 10.12.2026, Freigabe Nave).
+ * Zahl und Anzahl aus business.googleRating (eine Quelle). Keine Bewertungstexte, kein AggregateRating im JSON-LD.
+ * Sterne als gezeichnetes SVG, teilweise gefüllt nach Wert; die Bedeutung steht zusätzlich im Text.
+ */
+import { business } from '@/data/business';
+import { renderer } from '@/lib/render';
+import type { Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+  tone?: 'light' | 'dark';
+}
+const { lang, class: cls, tone = 'light' } = Astro.props;
+const r = renderer(lang);
+const g = business.googleRating.value;
+const intlLang = Intl.NumberFormat.supportedLocalesOf([lang]).length ? lang : 'de';
+const rating = new Intl.NumberFormat(intlLang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(g.rating);
+const count = new Intl.NumberFormat(intlLang).format(g.count);
+const profile = business.googleProfile.value;
+const href = profile ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('La Belle Vallée Fouhren')}`;
+// Füllung nach Sterngeometrie: volle Sterne plus Anteil des nächsten (Stern 20 breit, Abstand 22)
+const full = Math.floor(g.rating);
+const fillX = Math.min(108, full * 22 + (g.rating - full) * 20);
+const star = 'M10 1.6l2.47 5.3 5.8.7-4.28 3.98 1.1 5.73L10 14.48l-5.1 2.83 1.1-5.73L1.73 7.6l5.8-.7z';
+const uid = `seal-${tone}`;
+---
+<a class:list={['seal', `seal--${tone}`, cls]} href={href} target="_blank" rel="noopener" data-module="business">
+  <svg class="seal__stars" viewBox="0 0 108 20" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id={`${uid}-c`}>
+        {[0, 1, 2, 3, 4].map((i) => <path d={star} transform={`translate(${i * 22} 0)`} />)}
+      </clipPath>
+    </defs>
+    <g clip-path={`url(#${uid}-c)`}>
+      <rect width="108" height="20" class="seal__empty" />
+      <rect width={fillX.toFixed(1)} height="20" class="seal__full" />
+    </g>
+  </svg>
+  <span class="seal__text">
+    <strong data-k="seal.rating">{r.t('seal.rating', { rating })}</strong>
+    <span data-k="seal.count">{r.t('seal.count', { count })}</span>
+  </span>
+  <span class="sr-only">{r.t('a11y.newTab')}</span>
+</a>

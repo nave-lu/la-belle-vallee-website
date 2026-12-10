@@ -34,17 +34,18 @@ export function windowsText(lang: Lang, windows: Window[], sep: '–' | 'span' =
   return parts.join(` ${t(lang, 'hours.and')} `);
 }
 
-/** Kurzform für die Fußzeile: „Mi–Mo 12:00–14:00 und 18:00–23:00 · Di Ruhetag“ */
-export function hoursShort(lang: Lang): string {
-  const groups = groupWeek(hoursData.week);
-  const out: string[] = [];
-  for (const g of groups) {
-    const days = g.days;
+/** Kurzform für Fußzeile und Menü, eine Zeile je Gruppe: [„Mi–Mo 12:00–14:00 und 18:00–23:00“, „Di Ruhetag“] */
+export function hoursShortLines(lang: Lang): string[] {
+  return groupWeek(hoursData.week).map((g) => {
     // zusammenhängende Spanne in Wochenreihenfolge, zyklisch (Mi–Mo)
-    const label = daySpanLabel(lang, days);
-    out.push(g.windows.length ? `${label} ${windowsText(lang, g.windows)}` : `${label} ${t(lang, 'hours.restDay')}`);
-  }
-  return out.join(' · ');
+    const label = daySpanLabel(lang, g.days);
+    return g.windows.length ? `${label} ${windowsText(lang, g.windows)}` : `${label} ${t(lang, 'hours.restDay')}`;
+  });
+}
+
+/** Kurzform in einer Zeile (Text ohne Markup) */
+export function hoursShort(lang: Lang): string {
+  return hoursShortLines(lang).join('. ');
 }
 
 function daySpanLabel(lang: Lang, days: DayKey[]): string {

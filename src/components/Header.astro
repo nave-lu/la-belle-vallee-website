@@ -1,11 +1,14 @@
 ---
-/** Kopf (Briefing D3): Wortmarke links; rechts Karte, Bestellen, Tisch, Sprache, Anrufen. Handy: Menü-Panel auf Ruß. */
+/**
+ * Kopf (Briefing D3): Wortmarke mit Zeile „Pizzeria in Fouhren“ links; rechts Karte, Bestellen, Tisch, Sprache, Anrufen.
+ * Handy: Menü-Panel auf Putz. Die Zeile unter der Wortmarke sagt sofort, was das ist (Redesign 10.12.2026).
+ */
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 import { path, type Lang, type PageKey } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { phoneDisplay, telHref } from '@/lib/format';
-import { hoursShort } from '@/lib/hours';
+import { hoursShortLines } from '@/lib/hours';
 
 interface Props {
   lang: Lang;
@@ -23,7 +26,10 @@ const current = (p: PageKey) => (page === p ? 'page' : undefined);
 ---
 <header class="site-head">
   <div class="wrap site-head__bar">
-    <a class="wordmark" href={path(lang, 'home')} aria-label={r.t('nav.home')} aria-current={page === 'home' ? 'page' : undefined}>La Belle Vallée</a>
+    <a class="wordmark" href={path(lang, 'home')} aria-current={page === 'home' ? 'page' : undefined}>
+      <span class="wordmark__name">La Belle Vallée</span>
+      <span class="wordmark__tag" data-k="nav.tagline">{r.t('nav.tagline')}</span>
+    </a>
     <nav class="nav-links" aria-label={r.t('nav.label')}>
       {links.map((l) => <a href={path(lang, l.page)} aria-current={current(l.page)} data-k={l.key}>{r.t(l.key)}</a>)}
       <LangSwitch lang={lang} alternates={alternates} />
@@ -41,7 +47,10 @@ const current = (p: PageKey) => (page === p ? 'page' : undefined);
   </div>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={r.t('nav.label')} data-mnav>
     <div class="mnav__top">
-      <a class="wordmark" href={path(lang, 'home')} aria-label={r.t('nav.home')}>La Belle Vallée</a>
+      <a class="wordmark" href={path(lang, 'home')}>
+        <span class="wordmark__name">La Belle Vallée</span>
+        <span class="wordmark__tag">{r.t('nav.tagline')}</span>
+      </a>
       <button class="menu-btn" type="button" data-menu-close aria-label={r.t('nav.close')}>
         <Icon name="close" />
       </button>
@@ -59,7 +68,7 @@ const current = (p: PageKey) => (page === p ? 'page' : undefined);
     </p>
     <p class="mnav__hours small">
       <strong>{r.t('nav.hours')}:</strong>
-      {hoursShort(lang)}
+      {hoursShortLines(lang).map((l, i) => (i ? <><br />{l}</> : l))}
     </p>
     <LangSwitch lang={lang} alternates={alternates} variant="pills" />
   </div>

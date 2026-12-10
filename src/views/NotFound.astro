@@ -11,6 +11,7 @@ const { lang } = Astro.props;
 const r = renderer(lang);
 ---
 <Base lang={lang} page="notFound">
+  <section class="slate nf-slate">
   <div class="wrap nf">
     <svg viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 74.5c0-19 16.5-33.5 46-34.5 27-1 47 5.5 57 13.5 4 3.2 4.6 8.4.8 12-9.7 9.3-31 15.5-58 15.5-28.5 0-45.8-2.5-45.8-6.5Z" />
@@ -22,11 +23,12 @@ const r = renderer(lang);
       <circle cx="221" cy="106" r="1.6" opacity=".45" />
       <circle cx="176" cy="109" r="1.2" opacity=".35" />
     </svg>
-    <h1 class="h2-dark measure-9" style="margin-top:28px" data-k="notFound.h1" set:html={r.h('notFound.h1')} />
+    <h1 class="h2-dark measure-9 nf__h1" data-k="notFound.h1" set:html={r.h('notFound.h1')} />
     <ul>
       <li><a class="btn btn-primary" href={path(lang, 'menu')}>{r.t('notFound.menu')}</a></li>
       <li><a class="btn btn-secondary" href={path(lang, 'order')}>{r.t('notFound.order')}</a></li>
       <li><a class="btn btn-secondary" href={path(lang, 'home')}>{r.t('notFound.home')}</a></li>
     </ul>
   </div>
+  </section>
 </Base>

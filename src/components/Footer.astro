@@ -1,11 +1,15 @@
 ---
-/** Fußzeile (Briefing D2.10): Wortmarke, Adresse, Telefon, Kurzform der Öffnungszeiten aus derselben Quelle. */
+/**
+ * Fußzeile (Briefing D2.10) auf Schiefer: Wortmarke mit Zeile, Google-Siegel, Adresse, Telefon,
+ * Öffnungszeiten (Kurzform aus derselben Quelle), Seiten, Sprachen, Rechtliches, Login (nofollow), Nave.
+ */
 import LangSwitch from './LangSwitch.astro';
+import GoogleSeal from './GoogleSeal.astro';
 import { business } from '@/data/business';
 import { path, withBase, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { phoneDisplay, telHref } from '@/lib/format';
-import { hoursShort } from '@/lib/hours';
+import { hoursShortLines } from '@/lib/hours';
 import { credit, isPreview } from '@/lib/env';
 import { openMark } from '@/i18n';
 
@@ -17,47 +21,63 @@ const { lang, alternates } = Astro.props;
 const r = renderer(lang);
 const b = business;
 const showCredit = credit.show && (isPreview || credit.confirmed);
+const pages = [
+  { page: 'menu', key: 'nav.menu' },
+  { page: 'order', key: 'nav.order' },
+  { page: 'table', key: 'nav.table' },
+] as const;
 ---
-<footer class="site-foot" data-footer>
+<footer class="site-foot slate" data-footer>
   <div class="wrap">
-    <div class="site-foot__grid">
-      <div>
-        <p class="wordmark" style="padding:0">La Belle Vallée</p>
-        <address class="muted" style="margin-top:12px" data-module="business">
+    <div class="site-foot__top">
+      <div class="site-foot__brand">
+        <p class="site-foot__mark">La Belle Vallée</p>
+        <p class="site-foot__tag" data-k="footer.tagline">{r.t('footer.tagline')}</p>
+        <GoogleSeal lang={lang} tone="dark" class="site-foot__seal" />
+      </div>
+      <div class="site-foot__contact">
+        <h2 data-k="footer.addressTitle">{r.t('footer.addressTitle')}</h2>
+        <address data-module="business">
+          La Belle Vallée<br />
           {b.street.value}{isPreview && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise]')} />}<br />
           L-{b.postalCode.value} {b.locality.value}
         </address>
-        <p style="margin-top:6px">
-          <a class="link" href={telHref}>{phoneDisplay}</a>
+        <p class="site-foot__phone">
+          <a href={telHref}>{phoneDisplay}</a>
         </p>
       </div>
       <div>
         <h2 data-k="footer.hoursTitle">{r.t('footer.hoursTitle')}</h2>
-        <p class="small" data-module="hours">{hoursShort(lang)}</p>
+        <p data-module="hours">{hoursShortLines(lang).map((l, i) => (i ? <><br />{l}</> : l))}</p>
       </div>
-      <div>
-        <h2 data-k="footer.languageTitle">{r.t('footer.languageTitle')}</h2>
-        <LangSwitch lang={lang} alternates={alternates} variant="list" />
-      </div>
-      <div>
-        <h2 data-k="footer.legalTitle">{r.t('footer.legalTitle')}</h2>
+      <nav aria-labelledby="foot-nav-h">
+        <h2 id="foot-nav-h" data-k="footer.navTitle">{r.t('footer.navTitle')}</h2>
         <ul>
-          <li><a href={path(lang, 'imprint')} data-k="footer.imprint">{r.t('footer.imprint')}</a></li>
-          <li><a href={path(lang, 'privacy')} data-k="footer.privacy" set:html={r.h('footer.privacy')} /></li>
+          {pages.map((p) => <li><a href={path(lang, p.page)}>{r.t(p.key)}</a></li>)}
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="site-foot__base">
-      <span>© {new Date().getFullYear()} La Belle Vallée</span>
-      <a href={withBase('/admin/')} rel="nofollow" data-login data-k="footer.login">{r.t('footer.login')}</a>
-      {
-        showCredit && (
-          <span>
-            <a href={credit.url} rel="nofollow">{r.t('footer.credit', { name: credit.name })}</a>
-            {isPreview && !credit.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Nave entscheidet]')} />}
-          </span>
-        )
-      }
+      <div class="site-foot__langs">
+        <h2 class="sr-only" data-k="footer.languageTitle">{r.t('footer.languageTitle')}</h2>
+        <LangSwitch lang={lang} alternates={alternates} variant="list" />
+      </div>
+      <ul class="site-foot__legal">
+        <li><a href={path(lang, 'imprint')} data-k="footer.imprint">{r.t('footer.imprint')}</a></li>
+        <li><a href={path(lang, 'privacy')} data-k="footer.privacy" set:html={r.h('footer.privacy')} /></li>
+        <li><a href={withBase('/admin/')} rel="nofollow" data-login data-k="footer.login">{r.t('footer.login')}</a></li>
+      </ul>
+      <p class="site-foot__small">
+        <span>© {new Date().getFullYear()} La Belle Vallée</span>
+        {
+          showCredit && (
+            <span>
+              <a href={credit.url} rel="nofollow">{r.t('footer.credit', { name: credit.name })}</a>
+              {isPreview && !credit.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Nave entscheidet]')} />}
+            </span>
+          )
+        }
+      </p>
     </div>
   </div>
 </footer>

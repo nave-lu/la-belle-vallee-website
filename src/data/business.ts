@@ -98,6 +98,16 @@ export const business = {
   social: f<string[]>([], true, 'Suche 08.12.2026: keine gefunden'),
   /** URL des Google-Business-Profils; erst nach Bestätigung durch den Kunden in sameAs (Briefing H4) */
   googleProfile: f<string | null>(null, false, 'Google-Business-Profil (Name dort: „Restaurant-Pizzeria La Belle Vallée Sàrl")', 'Profil-URL vom Kunden bestätigen lassen, dann in sameAs'),
+  /**
+   * Google-Bewertung als kleines Siegel mit Link (Startseite, Fußzeile). Nie Bewertungstexte zitieren,
+   * kein AggregateRating im JSON-LD (Standard 8). Die Zahl ändert sich: vor dem Livegang aktualisieren.
+   */
+  googleRating: f(
+    { rating: 4.1, count: 145, asOf: '2026-12-08' },
+    false,
+    'Google Maps, Stand 08.12.2026 (Recherche Nave)',
+    'Bewertung und Anzahl vor dem Livegang auf Google nachsehen und hier eintragen; Link auf das bestätigte Profil umstellen',
+  ),
   portals: f(
     [
       'Google-Business-Profil („Restaurant-Pizzeria La Belle Vallée Sàrl", Website-Link auf Fremdseite slue.io)',

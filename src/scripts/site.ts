@@ -1,6 +1,6 @@
 /**
  * Kleines Skript für alle Seiten (Besucher laden keinen Admin-Code, Standard 13.2):
- * Statuszeile, Menü am Handy, Sprachmenü, Glutlicht-Fallback, Glutschein im Hero, Einblendung „So bestellen“,
+ * Statuszeile, Menü am Handy, Sprachmenü, Häufige Fragen (Aufklappen), Einblendung „So bestellen“,
  * feste Leiste am Handy, Vorschau-Schalter für offene Punkte.
  */
 import { DOW_KEYS, statusAt, windowsOn, zoned } from '@/lib/hours-core';
@@ -113,47 +113,36 @@ for (const det of document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu
   });
 }
 
-/* ---------------- Glutlicht: Fallback ohne Scroll-Driven Animations (Briefing C6) ---------------- */
-if (!CSS.supports('animation-timeline: scroll()') && 'IntersectionObserver' in window) {
-  const steps = [...document.querySelectorAll<HTMLElement>('[data-glow-step]')];
-  if (steps.length) {
-    const seen = new Set<HTMLElement>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting || e.boundingClientRect.top < 0) seen.add(e.target as HTMLElement);
-          else seen.delete(e.target as HTMLElement);
-        }
-        const level = Math.max(1, ...[...seen].map((el) => Number(el.dataset.glowStep) || 1));
-        if (level > 1) root.dataset.glow = String(level);
-        else delete root.dataset.glow;
-      },
-      { rootMargin: '0px 0px -40% 0px' },
+/* ---------------- Häufige Fragen: Antworten klappen in der Höhe auf und zu ----------------
+ * Ohne JavaScript bleibt <details> wie es ist. Mit JavaScript wird die Höhe animiert (nur dieses Element,
+ * kurz, ease-out); bei reduzierter Bewegung öffnet und schließt es sofort. */
+const faqEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
+for (const det of document.querySelectorAll<HTMLDetailsElement>('.faq details')) {
+  const sum = det.querySelector('summary');
+  const body = det.querySelector<HTMLElement>('.answer');
+  if (!sum || !body) continue;
+  let anim: Animation | null = null;
+  sum.addEventListener('click', (e) => {
+    if (mq('(prefers-reduced-motion: reduce)') || !body.animate) return;
+    e.preventDefault();
+    anim?.cancel();
+    const opening = !det.open;
+    if (opening) det.open = true;
+    const full = body.scrollHeight;
+    det.dataset.anim = opening ? 'open' : 'close';
+    anim = body.animate(
+      [
+        { height: opening ? '0px' : `${full}px`, opacity: opening ? 0 : 1 },
+        { height: opening ? `${full}px` : '0px', opacity: opening ? 1 : 0 },
+      ],
+      { duration: opening ? 420 : 280, easing: faqEase },
     );
-    steps.forEach((s) => io.observe(s));
-  }
-}
-
-/* ---------------- Glutschein im Hero, nur mit feinem Zeiger (Briefing C7) ---------------- */
-const hero = document.querySelector<HTMLElement>('[data-hero]');
-if (hero && mq('(hover: hover) and (pointer: fine)')) {
-  const shine = hero.querySelector<HTMLElement>('.hero__shine');
-  let raf = 0;
-  let px = 0;
-  let py = 0;
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
-    px = e.clientX - r.left;
-    py = e.clientY - r.top;
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      shine?.style.setProperty('--x', `${px}px`);
-      shine?.style.setProperty('--y', `${py}px`);
-      hero.setAttribute('data-shine', '');
-    });
+    anim.onfinish = () => {
+      if (!opening) det.open = false;
+      delete det.dataset.anim;
+      anim = null;
+    };
   });
-  hero.addEventListener('pointerleave', () => hero.removeAttribute('data-shine'));
 }
 
 /* ---------------- Einblendung nur bei „So bestellen“: einmal, nicht beim Zurückscrollen ---------------- */
@@ -179,6 +168,7 @@ if (reveal.length) {
 }
 
 /* ---------------- Feste Leiste am Handy (Briefing D3) ---------------- */
+const hero = document.querySelector<HTMLElement>('[data-hero]');
 const bar = document.querySelector<HTMLElement>('[data-mbar]');
 if (bar && hero && 'IntersectionObserver' in window) {
   let heroVisible = true;

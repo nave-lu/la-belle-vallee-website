@@ -34,7 +34,7 @@ const hasPhoto = !!photo && !!resolvePhoto(photo, lang);
           </nav>
         )
       }
-      <h1 class="h2-dark measure-9" data-k={h1Key} set:html={r.h(h1Key)} />
+      <h1 class="page-title measure-9" data-k={h1Key} set:html={r.h(h1Key)} />
       {leadKey && <p class="lead" data-k={leadKey} set:html={r.h(leadKey)} />}
       <slot />
     </div>

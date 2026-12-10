@@ -27,7 +27,7 @@ const r = renderer(lang);
       <TableForm lang={lang} />
     </div>
     <aside class="table-layout__aside" aria-labelledby="t-hours">
-      <h2 id="t-hours" class="h3" style="color:var(--color-asche);margin-bottom:8px">{r.t('nav.hours')}</h2>
+      <h2 id="t-hours" class="h3" style="margin-bottom:8px">{r.t('nav.hours')}</h2>
       <HoursTable lang={lang} caption={false} />
       <p style="margin-top:24px">
         <a class="link" href={telHref}>{r.t('nav.callAria', { phone: phoneDisplay })}</a>

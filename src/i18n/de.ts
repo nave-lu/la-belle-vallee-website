@@ -46,6 +46,7 @@ const de = {
     breadcrumb: 'Sie sind hier',
   },
   nav: {
+    tagline: 'Pizzeria in Fouhren',
     label: 'Hauptnavigation',
     home: 'La Belle Vallée – zur Startseite',
     menu: 'Speisekarte',
@@ -59,6 +60,8 @@ const de = {
     hours: 'Öffnungszeiten',
   },
   footer: {
+    tagline: 'Pizzeria-Restaurant mit Holzofen in Fouhren, bei Vianden.',
+    navTitle: 'Seiten',
     addressTitle: 'Adresse',
     phoneTitle: 'Telefon',
     hoursTitle: 'Öffnungszeiten',
@@ -122,7 +125,7 @@ const de = {
     hero: {
       h1: 'Pizza aus dem Holzofen, in Fouhren.',
       lead: 'Jede Pizza kommt bei uns in den handgemauerten Holzofen. Essen Sie in der Gaststube oder auf der Terrasse – oder bestellen Sie online und sehen Sie, wann Ihre Pizza fertig ist.',
-      photoAlt: 'Die Öffnung des Holzofens mit Glut, davor eine Pizza auf dem Schieber',
+      photoAlt: 'Eine Pizza Margherita auf einem Holzbrett vor dem brennenden Holzofen',
     },
     today: {
       h2: 'Heute',
@@ -131,6 +134,15 @@ const de = {
       note: 'Karte und bar · Zum Mitnehmen',
       soon: 'Online-Bestellung kommt bald. Bis dahin: rufen Sie an, {phone}.',
       menuLink: 'Speisekarte ansehen',
+    },
+    offer: {
+      h2: 'Was es bei uns gibt',
+      pizza: { title: 'Pizza aus dem Holzofen', text: 'Margherita, Capricciosa, Scampi, Vegetarienne und mehr – Sonderwünsche macht der Chef, wenn es geht.' },
+      pasta: { title: 'Pasta und Lasagne', text: 'Lasagne und weitere Pasta – alle Gerichte mit ihren Allergenen auf der Speisekarte.' },
+      pastaAlt: 'Ein Teller Lasagne mit Basilikum, dahinter die Auflaufform',
+      room: { title: 'Essen in der Gaststube', text: 'Mit dem Holzofen mitten im Raum und einer kleinen Terrasse für den Sommer. Hunde dürfen mit rein.' },
+      roomAlt: 'Primitivo-Flaschen und kleine Trulli-Häuschen aus Apulien im Regal der Bar',
+      takeaway: { title: 'Zum Mitnehmen', text: 'Online bestellen und sehen, wann Ihre Pizza fertig ist – oder anrufen: {phone}.', textOff: 'Bestellen Sie telefonisch unter {phone} und holen Sie Ihre Pizza bei uns ab.' },
     },
     oven: {
       h2: '*Vier* Minuten im Holzofen.',
@@ -161,10 +173,10 @@ const de = {
     },
     room: {
       h2: 'Gaststube und Terrasse',
-      inside: 'Rustikal, gemütlich, mit Holz und warmem Licht.',
+      inside: 'Natursteinwand, helle Holzstühle und mittendrin der Holzofen mit offenem Feuer.',
       terrace: 'Im Sommer sitzen Sie draußen auf unserer kleinen Terrasse.',
       advent: 'Die Gaststube ist geschmückt – kommen Sie vorbei.',
-      insideAlt: 'Die Gaststube am Abend, Holztische im warmen Licht',
+      insideAlt: 'Die Gaststube von La Belle Vallée: Natursteinwand, helle Holzstühle und hinten der Holzofen mit Feuer',
       terraceAlt: 'Die kleine Terrasse vor dem Restaurant',
       adventAlt: 'Die weihnachtlich geschmückte Gaststube',
     },
@@ -218,6 +230,7 @@ const de = {
       ] as FaqItem[],
       linkOrder: 'Pizza online bestellen',
       linkTable: 'Tisch anfragen',
+      more: 'Ihre Frage ist nicht dabei? Rufen Sie an: {phone}.',
     },
     contact: {
       h2: 'Kontakt und Öffnungszeiten',
@@ -253,7 +266,7 @@ const de = {
     allergensIntro: 'Die Ziffern hinter jedem Gericht stehen für diese Allergene:',
     soldOut: 'heute ausverkauft',
     priceLabel: 'Preis',
-    photoAlt: 'Eine Pizza von oben auf einem Holzbrett',
+    photoAlt: 'Eine Pizza mit Tomaten und Rosmarin auf einem Holzbrett',
     features: {
       vegetarian: 'vegetarisch',
       vegan: 'vegan',
@@ -355,7 +368,7 @@ const de = {
       consent: 'Bitte bestätigen Sie die Einwilligung, damit wir Ihre Bestellung annehmen können.',
       wishTooLong: 'Der Sonderwunsch darf höchstens 120 Zeichen lang sein.',
     },
-    photoAlt: 'Hände übergeben einen Pizzakarton über die Theke',
+    photoAlt: 'Eine Pizza Margherita mit Basilikum, daneben ein Pizzaschneider',
   },
   pay: {
     seo: {
@@ -502,7 +515,7 @@ const de = {
     hostingText: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (Rechenzentren in der EU)',
     design: 'Konzeption und Umsetzung',
     photos: 'Bildnachweise',
-    photosText: 'Fotos: La Belle Vallée. Bis die eigenen Fotos vorliegen, zeigt die Vorschau gezeichnete Platzhalter.',
+    photosText: 'Fotos der Gaststube und der Bar: © La Belle Vallée Sàrl. Die übrigen Fotos sind Stockfotos von Unsplash (Unsplash-Lizenz) und werden durch eigene Fotos ersetzt.',
     copyright: 'Urheberrecht',
     copyrightText: 'Alle Inhalte dieser Website sind urheberrechtlich geschützt. Jede Vervielfältigung ohne vorherige Zustimmung ist untersagt.',
   },
@@ -624,9 +637,14 @@ const de = {
     building: 'Im Aufbau',
     back: 'Zurück zur Website',
   },
+  seal: {
+    rating: '{rating} von 5 bei Google',
+    count: '{count} Bewertungen',
+  },
   photo: {
     missing: 'Foto folgt',
-    placeholder: 'Platzhalter – das echte Foto liefert der Kunde',
+    stock: 'Stockfoto – wird durch ein eigenes Foto ersetzt',
+    client: 'Foto des Restaurants (visitluxembourg) – Freigabe offen',
   },
 };
 

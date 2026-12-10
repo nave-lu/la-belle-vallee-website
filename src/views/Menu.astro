@@ -33,9 +33,11 @@ const r = renderer(lang);
     }
   </PageHead>
 
-  <div class="board" style="max-width:980px">
+  <div class="wrap menu-page">
+    <div class="menu-page__list">
     {hasExampleData && isPreview && <p class="example-note" style="margin-bottom:28px">{r.t('menu.exampleNotice')}</p>}
     {isPreview && !menuData.categoriesConfirmed && <p class="small" style="margin-bottom:20px" set:html={openMark('[UNBESTÄTIGT — Kategorien und Karte liefert der Kunde]')} />}
+    <div class="menu-cols">
     {
       categories.map((c) => (
         <section class="cat" id={c.id} aria-labelledby={`${c.id}-h`}>
@@ -50,8 +52,9 @@ const r = renderer(lang);
         </section>
       ))
     }
-    <hr style="border:0;border-top:1.5px solid rgb(27 21 18 / .14);margin:40px 0 0" />
+    </div>
     <AllergenLegend lang={lang} />
+    </div>
   </div>
 
   {

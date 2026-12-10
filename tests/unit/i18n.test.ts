@@ -35,7 +35,7 @@ describe('Übersetzungsdateien', () => {
       expect(diff).toEqual([]);
     });
     it(`${lang}: keine Ausrufezeichen und keine Emojis (Briefing E, Ton)`, () => {
-      const bad = [...l.entries()].filter(([, v]) => /!(?!\])|\p{Extended_Pictographic}/u.test(v)).map(([k]) => k);
+      const bad = [...l.entries()].filter(([, v]) => /!(?!\])|(?![\u00a9\u00ae])\p{Extended_Pictographic}/u.test(v)).map(([k]) => k);
       expect(bad).toEqual([]);
     });
   }

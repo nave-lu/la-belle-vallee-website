@@ -85,7 +85,7 @@ const strings = {
             ))}
           </ol>
           <div style="margin-top:22px">
-            <WaitDisplay lang={lang} dark />
+            <WaitDisplay lang={lang} />
           </div>
           {
             demoEnabled && (
@@ -105,7 +105,9 @@ const strings = {
 
   {
     off ? (
-      <div class="board" style="max-width:980px">
+      <div class="wrap menu-page">
+        <div class="menu-page__list">
+        <div class="menu-cols">
         {categories.map((c) => (
           <section class="cat" id={c.id} aria-labelledby={`${c.id}-h`}>
             <div class="cat__head">
@@ -118,9 +120,12 @@ const strings = {
             </ul>
           </section>
         ))}
+        </div>
         <AllergenLegend lang={lang} />
+        </div>
       </div>
     ) : (
+      <div class="wrap">
       <form class="order-form" method="post" action={withBase('/api/order')} novalidate data-order-form data-strings={JSON.stringify(strings)}>
         <input type="hidden" name="lang" value={lang} />
         <input type="hidden" name="ts" value="" data-ts />
@@ -296,7 +301,7 @@ const strings = {
         </section>
 
         <!-- Aktionen: am Handy klebt die Leiste unten (Briefing C9.2) -->
-        <div class="obar" data-obar data-glow-step="3">
+        <div class="obar" data-obar>
           <div class="obar__inner">
             <p class="obar__sum tabular" data-bar-sum aria-live="polite">{r.t('order.bar.zero')}</p>
             <p class="obar__hint" data-max-hint role="status" hidden>{r.t('order.cart.max', { max: ofen.maxPizzasPerOrder, phone: phoneDisplay })}</p>
@@ -311,6 +316,7 @@ const strings = {
           </div>
         </div>
       </form>
+      </div>
     )
   }
   {!off && <OrderClient />}

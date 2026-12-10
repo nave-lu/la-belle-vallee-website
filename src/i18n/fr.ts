@@ -20,6 +20,7 @@ const fr: Dict = {
     breadcrumb: 'Vous êtes ici',
   },
   nav: {
+    tagline: 'Pizzeria à Fouhren',
     label: 'Navigation principale',
     home: 'La Belle Vallée – page d’accueil',
     menu: 'Carte',
@@ -33,6 +34,8 @@ const fr: Dict = {
     hours: 'Horaires',
   },
   footer: {
+    tagline: 'Pizzeria-restaurant avec four à bois à Fouhren, près de Vianden.',
+    navTitle: 'Pages',
     addressTitle: 'Adresse',
     phoneTitle: 'Téléphone',
     hoursTitle: 'Horaires',
@@ -96,7 +99,7 @@ const fr: Dict = {
     hero: {
       h1: 'Pizza au feu de bois, à Fouhren.',
       lead: 'Chaque pizza passe chez nous dans le four à bois maçonné à la main. Mangez en salle ou en terrasse – ou commandez en ligne et voyez quand votre pizza sera prête.',
-      photoAlt: 'La bouche du four à bois avec ses braises, une pizza sur la pelle devant',
+      photoAlt: 'Une pizza margherita sur une planche en bois devant le four à bois allumé',
     },
     today: {
       h2: 'Aujourd’hui',
@@ -105,6 +108,15 @@ const fr: Dict = {
       note: 'Carte et espèces · À emporter',
       soon: 'La commande en ligne arrive bientôt. D’ici là : appelez-nous au {phone}.',
       menuLink: 'Voir la carte',
+    },
+    offer: {
+      h2: 'Ce que nous proposons',
+      pizza: { title: 'Pizza au feu de bois', text: 'Margherita, capricciosa, scampi, végétarienne et bien d’autres – le chef réalise vos envies quand c’est possible.' },
+      pasta: { title: 'Pâtes et lasagnes', text: 'Lasagnes et autres pâtes – tous les plats avec leurs allergènes sur la carte.' },
+      pastaAlt: 'Une assiette de lasagnes au basilic, le plat à gratin derrière',
+      room: { title: 'Manger en salle', text: 'Avec le four à bois au milieu de la salle et une petite terrasse pour l’été. Les chiens sont les bienvenus.' },
+      roomAlt: 'Bouteilles de primitivo et petits trulli des Pouilles sur l’étagère du bar',
+      takeaway: { title: 'À emporter', text: 'Commandez en ligne et voyez quand votre pizza sera prête – ou appelez le {phone}.', textOff: 'Commandez par téléphone au {phone} et venez chercher votre pizza chez nous.' },
     },
     oven: {
       h2: '*Quatre* minutes au four à bois.',
@@ -135,10 +147,10 @@ const fr: Dict = {
     },
     room: {
       h2: 'La salle et la terrasse',
-      inside: 'Rustique, chaleureuse, avec du bois et une lumière douce.',
+      inside: 'Mur en pierre naturelle, chaises en bois clair et, au milieu, le four à bois et son feu.',
       terrace: 'En été, vous vous installez dehors sur notre petite terrasse.',
       advent: 'La salle est décorée pour les fêtes – passez nous voir.',
-      insideAlt: 'La salle le soir, tables en bois dans une lumière chaude',
+      insideAlt: 'La salle de La Belle Vallée : mur en pierre, chaises en bois clair et, au fond, le four à bois allumé',
       terraceAlt: 'La petite terrasse devant le restaurant',
       adventAlt: 'La salle décorée pour Noël',
     },
@@ -192,6 +204,7 @@ const fr: Dict = {
       ] as FaqItem[],
       linkOrder: 'Commander une pizza en ligne',
       linkTable: 'Réserver une table',
+      more: 'Votre question n’y est pas ? Appelez-nous au {phone}.',
     },
     contact: {
       h2: 'Contact et horaires',
@@ -227,7 +240,7 @@ const fr: Dict = {
     allergensIntro: 'Les chiffres après chaque plat correspondent à ces allergènes :',
     soldOut: 'épuisé aujourd’hui',
     priceLabel: 'Prix',
-    photoAlt: 'Une pizza vue de dessus sur une planche en bois',
+    photoAlt: 'Une pizza aux tomates et au romarin sur une planche en bois',
     features: {
       vegetarian: 'végétarien',
       vegan: 'végane',
@@ -329,7 +342,7 @@ const fr: Dict = {
       consent: 'Veuillez donner votre accord pour que nous puissions accepter votre commande.',
       wishTooLong: 'Le souhait particulier peut contenir 120 caractères au maximum.',
     },
-    photoAlt: 'Des mains tendent un carton à pizza par-dessus le comptoir',
+    photoAlt: 'Une pizza margherita au basilic, à côté une roulette à pizza',
   },
   pay: {
     seo: {
@@ -476,7 +489,7 @@ const fr: Dict = {
     hostingText: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (centres de données dans l’UE)',
     design: 'Conception et réalisation',
     photos: 'Crédits photos',
-    photosText: 'Photos : La Belle Vallée. En attendant les photos du restaurant, l’aperçu montre des illustrations provisoires.',
+    photosText: 'Photos de la salle et du bar : © La Belle Vallée Sàrl. Les autres photos proviennent d’Unsplash (licence Unsplash) et seront remplacées par des photos du restaurant.',
     copyright: 'Propriété intellectuelle',
     copyrightText: 'L’ensemble des contenus de ce site est protégé par le droit d’auteur. Toute reproduction sans autorisation préalable est interdite.',
   },
@@ -598,9 +611,14 @@ const fr: Dict = {
     building: 'En construction',
     back: 'Retour au site',
   },
+  seal: {
+    rating: '{rating} sur 5 sur Google',
+    count: '{count} avis',
+  },
   photo: {
     missing: 'Photo à venir',
-    placeholder: 'Illustration provisoire – le client fournit la vraie photo',
+    stock: 'Photo d’illustration – sera remplacée par une photo du restaurant',
+    client: 'Photo du restaurant (visitluxembourg) – accord en attente',
   },
 };
 

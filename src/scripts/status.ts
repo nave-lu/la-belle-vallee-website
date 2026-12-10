@@ -117,7 +117,6 @@ async function init(page: HTMLElement) {
       const c = g.querySelector('circle');
       if (c && p.kind === 'oven') {
         c.setAttribute('fill', '#F07E48');
-        c.setAttribute('filter', 'url(#ov-glow)');
         c.setAttribute('r', '16');
       }
     }

@@ -22,6 +22,7 @@ const lb: Dict = {
     breadcrumb: 'Dir sidd hei',
   },
   nav: {
+    tagline: 'Pizzeria zu Furen',
     label: 'Haaptnavigatioun',
     home: 'La Belle Vallée – op d’Startsäit',
     menu: 'Kaart',
@@ -35,6 +36,8 @@ const lb: Dict = {
     hours: 'Ëffnungszäiten',
   },
   footer: {
+    tagline: 'Pizzeria-Restaurant mam Holzuewen zu Furen, bei Veianen.',
+    navTitle: 'Säiten',
     addressTitle: 'Adress',
     phoneTitle: 'Telefon',
     hoursTitle: 'Ëffnungszäiten',
@@ -98,7 +101,7 @@ const lb: Dict = {
     hero: {
       h1: 'Pizza aus dem Holzuewen, zu Furen.',
       lead: 'All Pizza kënnt bei eis an den handgemauerten Holzuewen. Iesst an der Stuff oder op der Terrass – oder bestellt online a kuckt, wéini Är Pizza prett ass.',
-      photoAlt: 'D’Ouverture vum Holzuewen mat Glous, dovir eng Pizza op der Schéiss',
+      photoAlt: 'Eng Pizza Margherita op engem Holzbriet virum brennenden Holzuewen',
     },
     today: {
       h2: 'Haut',
@@ -107,6 +110,15 @@ const lb: Dict = {
       note: 'Kaart a bar · Zum Mataholen',
       soon: 'Online bestellen gëtt et geschwënn. Bis dohin: rufft eis un, {phone}.',
       menuLink: 'Kaart ukucken',
+    },
+    offer: {
+      h2: 'Wat et bei eis gëtt',
+      pizza: { title: 'Pizza aus dem Holzuewen', text: 'Margherita, Capricciosa, Scampi, Vegetarienne a méi – Sonderwënsch mécht de Chef, wann et geet.' },
+      pasta: { title: 'Pasta a Lasagne', text: 'Lasagne an aner Pasta – all Platen mat hiren Allergener op der Kaart.' },
+      pastaAlt: 'En Teller Lasagne mat Basilikum, hannendrun d’Form',
+      room: { title: 'Iessen an der Stuff', text: 'Mam Holzuewen an der Mëtt vun der Stuff an enger klenger Terrass fir de Summer. Hunn däerfe mat eran.' },
+      roomAlt: 'Primitivo-Fläschen a kleng Trulli-Haischen aus Apulien am Regal vun der Bar',
+      takeaway: { title: 'Zum Matuhuelen', text: 'Online bestellen a gesinn, wéini Är Pizza prett ass – oder uruffen: {phone}.', textOff: 'Bestellt um Telefon um {phone} an huelt Är Pizza bei eis of.' },
     },
     oven: {
       h2: '*Véier* Minutten am Holzuewen.',
@@ -137,10 +149,10 @@ const lb: Dict = {
     },
     room: {
       h2: 'Stuff an Terrass',
-      inside: 'Rustikal a gemittlech, mat Holz a waarmem Liicht.',
+      inside: 'Natursteemauer, hell Holzstill an an der Mëtt den Holzuewen mat oppenem Feier.',
       terrace: 'Am Summer sëtzt Dir dobaussen op eiser klenger Terrass.',
       advent: 'D’Stuff ass geschmaacht – kommt laanscht.',
-      insideAlt: 'D’Stuff owes, Holzdëscher am waarme Liicht',
+      insideAlt: 'D’Stuff vu La Belle Vallée: Natursteemauer, hell Holzstill an hannen den Holzuewen mat Feier',
       terraceAlt: 'Déi kleng Terrass virum Restaurant',
       adventAlt: 'D’Stuff, fir Chrëschtdag geschmaacht',
     },
@@ -194,6 +206,7 @@ const lb: Dict = {
       ] as FaqItem[],
       linkOrder: 'Pizza online bestellen',
       linkTable: 'Dësch ufroen',
+      more: 'Är Fro ass net dobäi? Rufft eis un: {phone}.',
     },
     contact: {
       h2: 'Kontakt an Ëffnungszäiten',
@@ -229,7 +242,7 @@ const lb: Dict = {
     allergensIntro: 'D’Zuelen hannert all Plat stinn fir dës Allergener:',
     soldOut: 'haut ausverkaaft',
     priceLabel: 'Präis',
-    photoAlt: 'Eng Pizza vun uewen op engem Holzbriet',
+    photoAlt: 'Eng Pizza mat Tomaten a Rosmarin op engem Holzbriet',
     features: {
       vegetarian: 'vegetaresch',
       vegan: 'vegan',
@@ -331,7 +344,7 @@ const lb: Dict = {
       consent: 'Bestätegt w.e.g. Ärt Averständnis, fir datt mir Är Bestellung uhuele kënnen.',
       wishTooLong: 'De Sonderwonsch däerf héchstens 120 Zeeche laang sinn.',
     },
-    photoAlt: 'Hänn ginn e Pizzakartong iwwer d’Theek',
+    photoAlt: 'Eng Pizza Margherita mat Basilikum, dernieft e Pizzaschneider',
   },
   pay: {
     seo: {
@@ -478,7 +491,7 @@ const lb: Dict = {
     hostingText: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (Rechenzentren an der EU)',
     design: 'Konzept an Ëmsetzung',
     photos: 'Fotoen',
-    photosText: 'Fotoen: La Belle Vallée. Bis déi eege Fotoen do sinn, weist d’Virschau gezeechent Plazhalter.',
+    photosText: 'Fotoe vun der Stuff a vun der Bar: © La Belle Vallée Sàrl. Déi aner Fotoe si Stockfotoe vun Unsplash (Unsplash-Lizenz) a ginn duerch eege Fotoen ersat.',
     copyright: 'Urheberrecht',
     copyrightText: 'All Inhalter vun dëser Websäit sinn urheberrechtlech geschützt. Kopéieren ass just mat Erlaabnes virdrun erlaabt.',
   },
@@ -600,9 +613,14 @@ const lb: Dict = {
     building: 'Am Opbau',
     back: 'Zréck op d’Websäit',
   },
+  seal: {
+    rating: '{rating} vu 5 op Google',
+    count: '{count} Bewäertungen',
+  },
   photo: {
     missing: 'Foto kënnt nach',
-    placeholder: 'Plazhalter – dat richtegt Foto liwwert de Client',
+    stock: 'Stockfoto – gëtt duerch en eegent Foto ersat',
+    client: 'Foto vum Restaurant (visitluxembourg) – Fräigab nach op',
   },
 };
 

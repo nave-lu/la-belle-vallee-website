@@ -5,24 +5,27 @@ Kommt ein Stockbild dazu, steht hier: Datei, Foto-Platz, Quelle (URL), Urheber, 
 
 ## Fotos
 
-Zurzeit **keine Stockfotos und keine Fotos Dritter**. Alle Bilder unter `src/assets/photos/` sind Platzhalter-Illustrationen,
-von Nave per Skript gezeichnet (`scripts/assets/build-assets.mjs`, SVG → JPG mit sharp). Sie zeigen keine Personen
-und werden durch Fotos des Kunden ersetzt (Liste in `OFFENE-PUNKTE.md`, Abschnitt 6).
+Stand 10.12.2026. Zwei echte Fotos des Restaurants (von visitluxembourg.com, Vermerk „©La Belle Vallée Sàrl“) und vier Stockfotos
+von Unsplash. Alle Dateien liegen unter `src/assets/photos/`, sind auf höchstens 2400 px verkleinert und ohne Metadaten gespeichert.
+Das gemeinsame Grading (Wärme von unten, leichte Entsättigung) kommt aus CSS (`.foto` in `src/styles/global.css`), nicht aus den Dateien.
+Keines der Fotos zeigt eine erkennbare Person.
 
-| Datei | Foto-Platz | Herkunft |
-|---|---|---|
-| `photos/platzhalter-holzofen-glut-schieber.jpg` | `hero.ofen` | Illustration Nave, ersetzbar |
-| `photos/platzhalter-holzofen-glut-ziegel.jpg` | `ofen.feuer` | Illustration Nave, ersetzbar |
-| `photos/platzhalter-pizza-holzbrett.jpg` | `karte.pizza` | Illustration Nave, ersetzbar |
-| `photos/platzhalter-gaststube-abend.jpg` | `stuff.innen` | Illustration Nave, ersetzbar |
-| `photos/platzhalter-gaststube-advent.jpg` | `advent` | Illustration Nave, ersetzbar |
-| `photos/platzhalter-terrasse.jpg` | `terrass` | Illustration Nave, ersetzbar |
-| `photos/platzhalter-pizzakarton-theke.jpg` | `bestellen.tuete` | Illustration Nave, ersetzbar |
-| `public/og/*.jpg` | `og.default` | aus der Hero-Illustration und der Wortmarke erzeugt |
-| `public/favicon*`, `apple-touch-icon.png` | – | „B“ aus Bodoni Moda, erzeugt |
+| Datei | Foto-Platz | Herkunft | Lizenz | Status |
+|---|---|---|---|---|
+| `holzofen-pizza-margherita-feuer.jpg` | `hero.ofen` | Unsplash, `images.unsplash.com/photo-1579751626657-72bc17010498` | Unsplash License (kommerziell frei, ohne Namensnennung) | Stock, durch echtes Foto ersetzen |
+| `pizza-holzbrett-tomaten-rosmarin.jpg` | `karte.pizza` | Unsplash, `images.unsplash.com/photo-1513104890138-7c749659a591` | Unsplash License | Stock, ersetzen |
+| `lasagne-teller.jpg` | `angebot.pasta` | Unsplash, `images.unsplash.com/photo-1619895092538-128341789043` | Unsplash License | Stock, ersetzen |
+| `pizza-margherita-pizzaschneider.jpg` | `bestellen.tuete` | Unsplash, `images.unsplash.com/photo-1574071318508-1cdbab80d002` | Unsplash License | Stock, ersetzen |
+| `gaststube-naturstein-holzofen.jpg` | `stuff.innen` | visitluxembourg.com, Eintrag „Pizzeria-Restaurant La Belle Vallée“, Vermerk „©La Belle Vallée Sàrl“ | Rechte beim Kunden | echtes Foto, **Freigabe und Original in voller Auflösung beim Kunden anfragen** |
+| `bar-weinregal-primitivo.jpg` | `bar.wein` | wie oben | Rechte beim Kunden | echtes Foto, Freigabe anfragen |
+| `public/og/*.jpg` | `og.default` | aus `holzofen-pizza-margherita-feuer.jpg` und der Wortmarke erzeugt (`npm run assets`) | wie das Hero-Foto | mit dem Hero-Foto ersetzen |
+| `public/favicon*`, `apple-touch-icon.png` | – | „B“ aus Bodoni Moda, erzeugt | OFL | – |
 
-Die Fotos im Google-Profil und auf visitluxembourg.com („©La Belle Vallée Sàrl“) werden **nicht** verwendet, bis der Kunde
-sie in voller Auflösung schickt. Fotos von Gästen aus dem Google-Profil nur nach Absprache.
+Offen: Die Namen der Unsplash-Fotografen konnten aus der Bauumgebung nicht abgerufen werden (die Unsplash-Seiten waren gesperrt).
+Die Unsplash License verlangt keine Namensnennung; Nave trägt die Namen nach, sobald die Seiten erreichbar sind.
+
+Nicht verwendet, bewusst: Fotos von Gästen aus dem Google-Profil (nur nach Absprache), Stockbilder mit Personen, Marken oder
+fremden Lokalen im Bild, und Stock für `familie`, `stuff.innen`, `terrass` und `advent` (Briefing F: nur echte Fotos).
 
 ## Schriften
 

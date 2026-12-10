@@ -33,6 +33,7 @@ const strings = {
       <span data-k="pay.note">{r.t('pay.note')}</span>
     </p>
   </PageHead>
+  <div class="wrap">
   <div class="board pay-board" data-ssr="pay" data-pay data-strings={JSON.stringify(strings)}>
     <div data-pay-missing>
       <p>{r.t('pay.missing')}</p>
@@ -53,6 +54,7 @@ const strings = {
         <button type="button" class="btn btn-secondary" data-pay-cancel>{r.t('pay.cancel')}</button>
       </div>
     </div>
+  </div>
   </div>
   <PayClient />
 </Base>

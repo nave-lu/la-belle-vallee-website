@@ -40,7 +40,8 @@ const rows: { key: Parameters<typeof r.t>[0]; html: string }[] = [
 ---
 <Base lang={lang} page="imprint" jsonld={[breadcrumbs(trail(lang, 'imprint'))]}>
   <PageHead lang={lang} page="imprint" h1Key="imprint.h1" />
-  <div class="board legal" style="max-width:860px">
+  <div class="wrap">
+  <div class="legal">
     <dl data-module="business">
       {
         rows.map((row) => (
@@ -59,5 +60,6 @@ const rows: { key: Parameters<typeof r.t>[0]; html: string }[] = [
     <p data-k="imprint.photosText">{r.t('imprint.photosText')}</p>
     <h2 class="h3" style="margin-top:28px" data-k="imprint.copyright">{r.t('imprint.copyright')}</h2>
     <p data-k="imprint.copyrightText">{r.t('imprint.copyrightText')}</p>
+  </div>
   </div>
 </Base>
