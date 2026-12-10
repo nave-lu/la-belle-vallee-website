@@ -57,7 +57,7 @@ const sample = ovenSvg(
 const crumbs = trail(lang, 'orderStatus');
 ---
 <Base lang={lang} page="orderStatus" jsonld={[breadcrumbs(crumbs)]} bodyClass="is-status">
-  <section class="slate status-slate">
+  <section class="on-red status-slate">
   <div class="wrap status-page" data-ssr="status" data-status-page data-strings={JSON.stringify(strings)}>
     <nav class="crumbs" aria-label={r.t('a11y.breadcrumb')}>
       <ol>

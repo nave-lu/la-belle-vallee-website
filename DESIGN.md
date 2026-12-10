@@ -1,60 +1,87 @@
 ---
 name: La Belle Vallée – Beim Vito
-description: Wood-fired pizzeria in Fouhren; a classic restaurant website done properly – real food photo, white ground, dark text, one red.
+description: Wood-fired pizzeria in Fouhren; a pizza box you can read. Tomato red, kraft paper, cream sheets, a poster word, a handwritten note and a real cut-out pizza.
 colors:
-  grund: "#ffffff"
-  grau: "#f4f3f1"
-  grau-tief: "#e6e3df"
-  linie: "#e4e2df"
-  punkt: "#c9c6c1"
+  pomodoro: "#cf3a26"
+  kraft: "#d2ac80"
+  kraft-tief: "#b98f62"
+  basilico: "#2f6b3a"
+  gold: "#f2b544"
+  hellgold: "#ffe3b0"
+  glut: "#ffc24b"
+  grund: "#fff8ee"
+  abzug: "#fffdf8"
+  grau: "#f3e4ce"
+  grau-tief: "#dcc09b"
+  punkt: "#b8936a"
   feldrand: "#8c8781"
-  tinte: "#1c1a19"
-  text-2: "#5b5753"
-  rot: "#a82418"
-  rot-tief: "#8f1d13"
-  rot-hell: "#e2564b"
-  nacht: "#191817"
-  nacht-2: "#262422"
-  hell: "#f6f5f3"
-  hell-2: "#b9b5b0"
-  platzhalter: "#6e6a66"
+  tinte: "#24160e"
+  text-2: "#4e3220"
+  rot: "#c8341f"
+  rot-tief: "#a3271a"
+  nacht: "#24160e"
+  nacht-2: "#3a2618"
+  hell: "#fff8ee"
+  hell-2: "#e3c9a8"
   fehler: "#b3261e"
-  fehler-text: "#a0231c"
+  fehler-text: "#7c1a14"
   fehler-grund: "#fdf3f1"
   offen: "#fff3cd"
   offen-text: "#7a5200"
-  offen-text-tief: "#5c3d00"
 typography:
-  display:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.125rem, 4.4vw, 3.5rem)"
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.024em"
-  headline-page:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.6vw, 2.875rem)"
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.625rem, 2.7vw, 2.25rem)"
-    fontWeight: 700
+  poster-word:
+    fontFamily: "Anton, Impact, Haettenschweiler, Arial Narrow, sans-serif"
+    fontSize: "min(19.5vw, 9.75rem)"
+    fontWeight: 400
+    lineHeight: 0.84
+    letterSpacing: "-0.004em"
+  poster-headline:
+    fontFamily: "Anton, Impact, Haettenschweiler, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.5rem, 7.2vw, 5rem)"
+    fontWeight: 400
+    lineHeight: 0.94
+    letterSpacing: "0.004em"
+  page-title:
+    fontFamily: "Anton, Impact, Haettenschweiler, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.75rem, 7.6vw, 5.5rem)"
+    fontWeight: 400
+    lineHeight: 0.94
+    letterSpacing: "0.004em"
+  status-line:
+    fontFamily: "Anton, Impact, Haettenschweiler, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.5rem, 9vw, 4.25rem)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "0.01em"
+  button:
+    fontFamily: "Anton, Impact, Haettenschweiler, Arial Narrow, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0.035em"
+  hand-lead:
+    fontFamily: "Caveat Brush, Segoe Print, Bradley Hand, cursive"
+    fontSize: "clamp(2.125rem, 7.4vw, 3.5rem)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0.005em"
+  hand-note:
+    fontFamily: "Caveat Brush, Segoe Print, Bradley Hand, cursive"
+    fontSize: "clamp(1.5rem, 2.6vw, 1.875rem)"
+    fontWeight: 400
     lineHeight: 1.12
-    letterSpacing: "-0.018em"
-  headline-dark:
-    fontFamily: "Bodoni Moda, Bodoni 72, Didot, serif"
-    fontSize: "clamp(2rem, 4.2vw, 3.25rem)"
-    fontWeight: 500
-    lineHeight: 1.05
-    letterSpacing: "-0.012em"
-    fontVariation: "'opsz' 28"
+    letterSpacing: "0.005em"
   wordmark:
     fontFamily: "Bodoni Moda, Bodoni 72, Didot, serif"
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1
+    letterSpacing: "-0.01em"
+  wordmark-foot:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, serif"
+    fontSize: "clamp(2.5rem, 5vw, 3.75rem)"
+    fontWeight: 600
+    lineHeight: 0.95
     letterSpacing: "-0.01em"
   title:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
@@ -72,23 +99,6 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.55
-  label:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 500
-    lineHeight: 1.45
-    letterSpacing: "0.006em"
-  title-wide:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 700
-    lineHeight: 1.22
-    letterSpacing: "-0.014em"
-  lead-wide:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 400
-    lineHeight: 1.55
   detail:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
@@ -99,41 +109,53 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
-  caption:
+  label:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
+    fontSize: "0.875rem"
     fontWeight: 500
-    lineHeight: 1.3
+    lineHeight: 1.45
+  chip:
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 700
+    lineHeight: 1.6
+    letterSpacing: "0.02em"
 rounded:
-  photo: "4px"
-  control: "6px"
-  sheet: "8px"
-  bar: "10px"
+  print: "2px"
+  sheet: "4px"
+  segment-cell: "5px"
+  segment: "8px"
+  control: "12px"
   pill: "999px"
 spacing:
   gutter: "20px"
   gutter-wide: "40px"
   container: "1280px"
-  band: "72px"
-  band-wide: "112px"
+  tear: "18px"
+  band: "80px"
+  band-wide: "136px"
 components:
   button-primary:
     backgroundColor: "{colors.rot}"
-    textColor: "{colors.grund}"
-    rounded: "{rounded.control}"
-    height: "52px"
-    padding: "0 24px"
+    textColor: "#ffffff"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    height: "56px"
+    padding: "0 28px"
   button-primary-hover:
     backgroundColor: "{colors.rot-tief}"
-    textColor: "{colors.grund}"
-  button-primary-disabled:
-    backgroundColor: "{colors.grau-tief}"
-    textColor: "{colors.text-2}"
+    textColor: "#ffffff"
+  button-primary-on-red:
+    backgroundColor: "{colors.grund}"
+    textColor: "{colors.tinte}"
+    rounded: "{rounded.pill}"
+    height: "56px"
   button-outline:
     textColor: "{colors.tinte}"
-    rounded: "{rounded.control}"
-    height: "52px"
-    padding: "0 24px"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    height: "56px"
+    padding: "0 28px"
   input:
     backgroundColor: "{colors.grund}"
     textColor: "{colors.tinte}"
@@ -141,173 +163,189 @@ components:
     height: "52px"
     padding: "12px 14px"
   segment-selected:
-    backgroundColor: "{colors.tinte}"
-    textColor: "{colors.grund}"
-    rounded: "{rounded.control}"
+    backgroundColor: "{colors.rot}"
+    textColor: "#ffffff"
+    rounded: "{rounded.segment-cell}"
     height: "52px"
+  qty-plus:
+    backgroundColor: "{colors.rot}"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+    size: "48px"
   site-head:
+    backgroundColor: "{colors.pomodoro}"
+    textColor: "{colors.hell}"
+    height: "64px"
+  red-band:
+    backgroundColor: "{colors.pomodoro}"
+    textColor: "{colors.hell}"
+  kraft-band:
+    backgroundColor: "{colors.kraft}"
+    textColor: "{colors.tinte}"
+  sheet:
     backgroundColor: "{colors.grund}"
     textColor: "{colors.tinte}"
-    height: "76px"
-  dark-band:
-    backgroundColor: "{colors.nacht}"
-    textColor: "{colors.hell}"
-  grey-band:
-    backgroundColor: "{colors.grau}"
+    rounded: "{rounded.sheet}"
+    padding: "28px 20px 30px"
+  print-frame:
+    backgroundColor: "{colors.abzug}"
+    rounded: "{rounded.print}"
+    padding: "10px 10px 12px"
+  receipt:
+    backgroundColor: "{colors.grund}"
     textColor: "{colors.tinte}"
-  cart-bar:
+    padding: "22px 22px 20px"
+  footer:
     backgroundColor: "{colors.nacht}"
     textColor: "{colors.hell}"
-    rounded: "{rounded.bar}"
+  mobile-bar:
+    backgroundColor: "{colors.nacht}"
+    textColor: "{colors.hell}"
+    rounded: "10px"
 ---
 
 # Design System: La Belle Vallée – Beim Vito
 
 ## Overview
 
-**Creative North Star: "The White Tablecloth"**
+**Creative North Star: "The Pizza Box"**
 
-The site is the classic restaurant website, done with care instead of by template. A large, real photo of food or of the room carries the mood. Everything a guest reads or touches sits on a white ground in dark ink. The one red belongs to actions and links, the way the only colour on a laid table comes from the food. The calm comes from order, not from decoration: a clear hero, a plain info strip, a menu set like a printed card, and open groups divided by rules instead of boxes.
+The site should look like it came out of the pizzeria, not out of a template. Its materials are the ones on the counter: tomato red, the brown kraft of a pizza box, cream order slips and a strip of tape. One huge poster word says what there is ("HOLZUEWEN"). A real pizza, cut out of its photo, lies across the type. Handwritten notes and drawn arrows point at things the way the chef would. Every reading or ordering task sits on a cream paper sheet with dark espresso text, so the loud parts never get in the way of the menu, the order or the form.
 
-Density is generous on the home page and tight where guests do things (menu, order steps, forms). Atmosphere lives only in the photographs and in a few full-width dark bands for the oven, the order status and the footer. Inside those bands, and only there, Bodoni Moda appears as the restaurant's signboard voice. This system deliberately replaced an earlier cream-and-ember mood page, with its glowing dots, oversized serif display and content cut into rounded cards. None of those return.
+The page alternates between three surfaces. Tomato red is for the loud moments: the hero, "how to order online", the FAQ, the status page and the 404. Kraft paper carries the offer and everything to read, and it is the ground of every subpage. Cream sheets sit on top as pinned paper: the menu, the receipt with today's wait, the form and the order steps. Torn edges join the surfaces, never straight lines. This system replaces the earlier "White Tablecloth" round (white ground, ink, one red), which the client rejected as generic. None of its white ground, open groups or hairline-only structure come back.
 
 **Key Characteristics:**
-- White ground, ink text, one tomato red for actions and links
-- Real photographs, large and few; the hero runs full width
-- Groups stand open under a rule; no cards, no shadows on content
-- Bodoni Moda only for the wordmark and for headlines on dark bands
-- Small, quiet corners (4px on photos, 6px on controls)
-- Motion only where it explains something: the arch drawing, the FAQ unfolding, the press feedback
+- Tomato red, kraft paper and cream sheets, joined by torn edges
+- One poster word in Anton, a handwritten lead and notes in Caveat Brush, Bodoni Moda only for the name
+- A real cut-out pizza in the hero; photos as taped prints, slightly tilted
+- Everything readable or tappable on cream paper in espresso ink
+- Pill buttons in poster type that tilt a little when hovered
+- Motion that serves the scroll idea: the pizza turns as you scroll, the ticker runs with the scroll, the oven arch draws itself
 
 ## Colors
 
-A near-monochrome warm-neutral palette with a single deep tomato red; dark bands give the page its depth.
+Warm, saturated and printed: red and kraft for surfaces, cream for paper, espresso for ink, gold as the highlight on red.
 
 ### Primary
-- **Tomato Red** (`rot`): primary buttons, text links, the active nav item, the hover underline on headings and tiles, and the focus ring on light grounds. It is never used as a large surface or a decorative fill.
-- **Deep Tomato** (`rot-tief`): hover state of the primary button. The pressed state goes one step darker still (#7a180f).
-- **Bright Tomato** (`rot-hell`): the red used on dark bands only, for link underlines, step numbers in the oven band, the fire glow and the guest's own disc in the arch drawing, and the 404 drawing. It is never used on white, where it fails contrast for text.
+- **Pomodoro** (`pomodoro`): the red surface of the header, hero, "how to order", FAQ, status page and 404. Its grain and radial shading only ever darken it, so cream text keeps at least 4.65:1.
+- **Tomato** (`rot`): primary buttons on paper and kraft, text links on paper, the selected segment, the "+" quantity button, the receipt total and sheet titles. Deep Tomato (`rot-tief`) is its hover.
+- **Gold** (`gold`): the highlight on red and espresso. It colours the hand-drawn underline under the H1, the nav underline, the step rail in the order header, the guest's own disc in the oven arch, the done marks on the status page, the 404 peel drawing and the footer tagline. On red it is used only for strokes and large shapes, never for small text.
+- **Light Gold** (`hellgold`): the large step numerals in "how to order" (3.5rem, so large-text contrast 3.94:1 applies). Nowhere else.
+- **Ember** (`glut`): the fire glow inside the oven arch drawings.
 
 ### Neutral
-- **Tablecloth White** (`grund`): the page ground, the header, form fields, and text on red buttons.
-- **Linen Grey** (`grau`): full-width bands with crisp edges (the menu excerpt, the FAQ), the segment control track, and photo placeholders.
-- **Deep Linen** (`grau-tief`): the photo loading ground, the disabled primary button, and empty stars in the rating.
-- **Hairline** (`linie`): rules between info-strip cells, list rows, menu entries and contact columns, and the header's bottom edge.
+- **Kraft** (`kraft`) and **Deep Kraft** (`kraft-tief`): the pizza-box ground of the offer, the menu excerpt, the room, the contact section and every subpage body, with a drawn fibre texture. Deep Kraft is the scrollbar thumb.
+- **Cream** (`grund`): paper sheets, the receipt, the ticker band, form fields and the mobile menu sheet. **Print White** (`abzug`) is the slightly brighter border of a photo print.
+- **Sand** (`grau`) and **Deep Sand** (`grau-tief`): the segment track, photo loading grounds and empty rating stars.
 - **Leader Dot** (`punkt`): the dotted leader between dish name and price.
-- **Field Edge** (`feldrand`): input borders at 1.5px; it reaches the 3:1 contrast that controls need on white.
-- **Ink** (`tinte`): all text on light grounds, the 2px group rule, the selected segment, the dark "+" quantity button, and the outline button ring.
-- **Second Ink** (`text-2`): secondary text, labels, hints, and leads on white.
-- **Oven Night** (`nacht`) and **Masonry** (`nacht-2`): the dark full-width bands (oven, status, 404, footer), the cart bar, the mobile order bar, and the arch masonry.
-- **Flour Light** (`hell`) and **Ash** (`hell-2`): text on dark bands, primary and secondary.
-- **Placeholder Grey** (`platzhalter`): placeholder text in fields (4.5:1 on white).
-- **Error Red** (`fehler`) on **Error Blush** (`fehler-grund`): the border and fill of invalid fields and of the error summary. Error messages use **Error Ink** (`fehler-text`).
-- **Open-Point Yellow** (`offen`) with **Open-Point Ink** (`offen-text`, `offen-text-tief`): preview builds only. These colour the `[FEHLT]` / `[UNBESTÄTIGT]` marks and the "send failed" notice; the marks never appear on the live site.
+- **Field Edge** (`feldrand`): input borders at 1.5px, giving the 3:1 that controls need on cream.
+- **Espresso** (`tinte`, also `nacht`): all text on cream and kraft, outline buttons, the footer surface and the mobile order bar. **Roast** (`nacht-2`) is the masonry of the drawn oven.
+- **Second Espresso** (`text-2`): leads, hints and secondary lines on cream and kraft (5.53:1 on kraft).
+- **Flour** (`hell`) and **Crust** (`hell-2`): text on red and espresso, and the brick lines and waiting discs of the status oven.
+- **Basil** (`basilico`): reserved for small dietary marks; it never becomes a surface.
+- **Error** (`fehler`, `fehler-text`, `fehler-grund`) and **Open Point** (`offen`, `offen-text`): invalid fields and the error summary; preview-only marks for missing client facts.
 
 ### Named Rules
-**The One Red Rule.** Tomato red marks only what can be pressed or followed. If an element is red, a tap does something; if it can't be tapped, it isn't red.
+**The Ink-on-Kraft Rule.** Red text never sits directly on kraft (2.51:1). On kraft, links are espresso with a 2px tomato underline. On cream paper they are tomato.
 
-**The Daylight Red Rule.** On white use `rot`; on dark bands use `rot-hell`. Never swap them, because each fails contrast on the other ground.
+**The Darken-Only Rule.** Texture and shading on Pomodoro may only darken it. Anything that lightens the red would push cream text below 4.5:1.
 
 ## Typography
 
-**Display and Text Font:** Schibsted Grotesk (with ui-sans-serif, system-ui)
-**Signboard Font:** Bodoni Moda (with Bodoni 72, Didot, serif)
+**Poster Font:** Anton (with Impact, Arial Narrow)
+**Hand Font:** Caveat Brush (with Segoe Print, Bradley Hand)
+**Name Font:** Bodoni Moda (with Bodoni 72, Didot)
+**Text and Control Font:** Schibsted Grotesk (with ui-sans-serif, system-ui)
 
-**Character:** A sturdy, friendly grotesque does all the work; it reads well at large sizes for older guests on phones. The Parma-born Didone is kept for the name over the door and the headlines spoken in the oven's dark.
+**Character:** The shop sign shouts and the order slip whispers. Anton in capitals is the painted window sign. Caveat Brush is the chalk note from the chef. Bodoni Moda stays the name over the door. Schibsted Grotesk does every sentence, label and price so that a 70-year-old regular can read the menu on a phone.
 
 ### Hierarchy
-- **Display** (700, clamp 2.125–3.5rem, line-height 1.05): the hero H1 only, white over the photo on desktop and ink on white on mobile.
-- **Page Headline** (700, clamp 2–2.875rem, line-height 1.08): the H1 of subpages.
-- **Headline** (700, clamp 1.625–2.25rem, line-height 1.12): section H2s on light grounds. Inside open groups a smaller step is used (clamp 1.375–1.75rem).
-- **Dark Headline** (Bodoni Moda 500, clamp 2–3.25rem, line-height 1.05, opsz 28): H2s on dark bands (both oven-band headlines, the status page, the 404) and the large status line. Italic is used in exactly one place: the number word in the oven headline ("*Vier* Minuten").
-- **Wordmark** (Bodoni Moda 600, 1.5rem rising to 1.6875rem from 768px; the footer mark is clamp 2–2.75rem at opsz 28): "La Belle Vallée", with a small Schibsted tagline under it.
-- **Title** (700, 1.25rem rising to 1.375rem as Title Wide, line-height 1.22): H3s, dish names at 1.125rem, and tile titles.
-- **Body** (400, 1.0625rem rising to 1.125rem from 768px, line-height 1.6): running text, at most 62ch per line.
-- **Lead** (400, 1.125rem rising to 1.1875rem as Lead Wide, line-height 1.55, Second Ink): the first sentence under a page or section headline.
-- **Label** (500, 0.875rem, line-height 1.45): info-strip labels, hints, field captions, and the menu's small print.
-- **Detail** (400, 1rem, line-height 1.5): dish descriptions, field labels (in 700), and the menu's allergen lines.
-- **Small** (400, 0.9375rem, line-height 1.5): tile text, secondary lines in the info strip and cart, and segment labels.
-- **Caption** (500, 0.8125rem): the wordmark tagline, the rating date, and "sample price" notes.
+- **Poster Word** (Anton, uppercase, min(19.5vw, 9.75rem) on mobile and clamp 6.5–10.5rem on desktop, line-height 0.84): exactly one word per page, the hero's "HOLZUEWEN", set from the `*…*` part of the H1.
+- **Hand Lead** (Caveat Brush, clamp 2.125–3.5rem): the rest of the hero H1 around the poster word ("Pizza aus dem … zu Furen.").
+- **Poster Headline** (Anton, uppercase, clamp 2.5–5rem, line-height 0.94): section H2s on red and kraft. An `<em>` inside switches to the hand font in tomato, used once, in the oven note ("*Véier* Minutten").
+- **Page Title** (Anton, clamp 2.75–5.5rem): subpage H1s on the red page head.
+- **Status Line** (Anton, clamp 2.5–4.25rem): the large queue line on the status page; gold once the order is ready.
+- **Hand Note** (Caveat Brush, clamp 1.5–1.875rem): the menu note, the oven photo note, the dog note and captions. Always paired with a drawn arrow or underline when it points at something.
+- **Wordmark** (Bodoni Moda 600): "La Belle Vallée" in the header (1.5rem) and footer (clamp 2.5–3.75rem), with a hand-font tagline.
+- **Title** (Schibsted 700, 1.25rem): H3s, dish names (1.125rem), and the titles of sheets inside forms.
+- **Body** (Schibsted 400, 1.0625rem rising to 1.125rem, line-height 1.6, max 62ch).
+- **Lead, Detail, Small, Label** (Schibsted 400–500, 1.125 / 1 / 0.9375 / 0.875rem): leads, dish descriptions, secondary lines and field captions.
+- **Button** (Anton, uppercase, 1.1875rem, tracking 0.035em).
 
 ### Named Rules
-**The Signboard Rule.** Bodoni Moda appears only as the wordmark or on a dark ground, always at a fixed optical size of 28 (`font-variation-settings: 'opsz' 28`). With automatic optical sizing its hairlines vanish on dark backgrounds.
+**The One Shout Rule.** A page has one poster word. Section headlines are posters too, but only the hero word goes to giant size.
 
-**The Plain Numbers Rule.** Fixed times, prices and phone numbers use proportional lining figures, because Schibsted's tabular colon and comma open wide gaps. Tabular figures are only for numbers that change live (the wait time and the queue count).
+**The Plain Numbers Rule.** Fixed times, prices and phone numbers use proportional lining figures. Tabular figures are only for numbers that change live (the wait and the queue).
 
 ## Layout
 
-The page uses a 1280px container with a 20px gutter, widened to 40px from 768px. Desktop compositions sit on a 12-column grid and are left-aligned and asymmetric. Headlines start in column 1, and photos break out to the right viewport edge (the dining-room photo, the desktop hero).
+The container is 1280px, with a 20px gutter rising to 40px from 768px. Compositions are left-aligned and asymmetric. On desktop the hero splits 7:5: the type sits on the left, and the cut-out pizza bleeds off the right edge, overlapping the receipt. On mobile the order is H1, underline, pizza, lead, buttons, then the receipt.
 
-Rhythm is deliberately uneven, and sections differ in what they are, not just what they hold:
-- **Hero:** full-bleed. On desktop, from 768px, it is a 72svh photo with the text over a dark left gradient. On mobile, the photo is 4:3 and the text sits beneath it on white.
-- **Info strip:** sits directly under the hero. Four cells divided by hairlines; two columns from 640px and four from 1100px.
-- **Offer:** one large pizza photo plus two smaller ones (pasta, dining room). On desktop the pizza takes columns 1–7 over two rows at 1:1, with the others in columns 8–12 at 16:10. On mobile the pizza is full width at 4:3, followed by a pair at 1:1.
-- **Full-width bands:** grey bands pad 72px rising to 112px. Dark bands run full width with no corners.
-- **Section gaps:** vary between 56px and 128px instead of repeating one value.
+Sections differ in what they are:
+- **Hero** (red): poster word, cut-out pizza, two tomatoes and a receipt pinned below.
+- **Ticker:** a tilted cream band with the offer in red capitals, sitting across the seam.
+- **Offer collage** (kraft): three taped prints at different widths and tilts. One is large, and one overlaps the next row.
+- **Menu excerpt** (kraft): a sticky head with a hand note and arrow, next to a tilted cream menu sheet.
+- **Oven:** a full-width photo with a hand-written note and arrow, and a paper note overlapping its bottom edge.
+- **How to order** (red): the drawn oven arch and three numbered steps on dashed rules.
+- **Room** (kraft), **FAQ** (red) and **Contact** (kraft): the contact section holds a pinned form sheet and the map as a print.
+- **Subpages:** a red page head with an optional taped photo print, which tears into a kraft body that carries the cream sheets.
 
-Mobile is designed first. From 1024px, contact becomes three columns, and the order flow gets a sticky cart column beside the steps.
+Seams are 18px torn edges (an SVG mask), never straight lines across the full width. Vertical padding varies between about 80px and 150px; it never repeats one value.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from tone: white, then Linen Grey bands, then Oven Night bands. Real photographs are the only rich surfaces. Content never carries a shadow. The single shadow belongs to floating chrome that hovers over scrolling content, the mobile order bar (`0 14px 30px -16px rgb(25 24 23 / 0.7)`), and it exists to separate that bar from what passes underneath.
+Depth is physical: paper lies on paper. Sheets, prints, the receipt and the ticker carry a short, dense shadow at the edge and a long soft one beneath (`--paper-shadow`); a lifted print gets the deeper `--paper-shadow-up`. The receipt and the cut-out pizza use a drop-shadow filter so the zigzag edge and the pizza's outline cast the shadow. Tilts of 0.5–2.2° make things look placed by hand. Nothing glows, and there is no glass.
 
 ### Named Rules
-**The Open Table Rule.** Groups (order steps, forms, contact columns) stand open on white under a rule: a 2px ink rule for a group the guest works through, and a 1px hairline for the information beside it. A filled container is allowed in only two places: the dark cart bar of the order flow, and the white board that holds the order details on the dark status band.
+**The Pinned Paper Rule.** A filled container is always a piece of paper: a cream sheet, a taped print, a receipt or a ticker band. There are no grey boxes and no rounded cards with a generic shadow.
 
 ## Shapes
 
-Corners are small and quiet: 4px on photographs and 6px on buttons, fields, the segment control and focus rings. The mobile menu sheet and the segment track use 8px. The mobile order bar and the cart bar use 10px. Grab handles and the preview switch are pills, and the quantity buttons are full circles. The hero photo and all full-width bands have no corners. A photo that breaks out to the viewport edge keeps its radius only on the inner side. Lines carry the structure: hairlines, the 2px group rule, and the dotted menu leader.
+Prints are nearly square-cornered (2px), and sheets are 4px. Fields are 12px. Buttons, chips and the quantity buttons are pills or full circles. Tape strips have serrated ends. The receipt has zigzag edges at the top and bottom. Seams between surfaces are torn. The Google rating is a round kraft sticker with a dashed ring.
 
 ## Components
 
 ### Buttons
-- **Shape:** 6px corners, 52px tall (48px inside the mobile bar), with an icon slot on the left.
-- **Primary:** Tomato Red with white Schibsted 700 at 1.0625rem and 0 24px padding. There is one per screen, and its label never ends in an arrow.
-- **Hover / Focus / Press:** hover moves to Deep Tomato. Press responds on touch-down: the button scales to 0.97 within 90ms and the colour darkens. Focus shows a 3px ink outline at a 3px offset (light outline on dark bands).
-- **Outline:** a 1.5px ink inset ring on transparent, used for "Call" and secondary actions. Over the desktop hero photo the ring and text turn white.
-- **Disabled:** Deep Linen with Second Ink text, and no press motion.
+- **Shape:** a pill, 56px tall (48px in the mobile bar), with Anton capitals and an optional icon on the left. Labels never end in an arrow.
+- **Primary:** Tomato with white type on paper and kraft. On red the primary turns cream with espresso type.
+- **Hover / Press:** hover lifts the button 2px and turns it −1.5°. Press responds on touch-down by scaling to 0.97. Focus shows a 3px ink outline on light grounds and a cream outline on red.
+- **Outline:** a 2px espresso ring on paper and kraft, and a cream ring on red. The header's phone button is cream.
 
-### Inputs / Fields
-- **Style:** white, with a 1.5px Field Edge border, 6px corners, a minimum height of 52px, and text at least 16px. The label sits above the field in 700 1rem; "optional" follows it in 500 0.875rem Second Ink.
-- **Focus:** the border turns ink and gains a 3px tomato halo (`0 0 0 3px rgb(168 36 24 / 0.45)`).
-- **Error:** an Error Red border on Error Blush, with the message directly under the field.
-- **Segment control:** a Linen Grey track with a hairline ring. The selected option is ink with white text, and every option is 52px tall.
+### Fields
+- **Inputs:** cream, with a 1.5px Field Edge border and 12px corners. They are at least 52px tall with text of at least 16px, and the label sits above.
+- **Segment:** a Sand track whose selected cell is tomato with white text.
+- **Quantity:** a 48px outlined "−" and a tomato "+" that turns 90° on hover.
 
-### Navigation
-- **Header:** white and sticky, 64px tall rising to 76px, with a hairline beneath. The Bodoni wordmark sits on the left.
-- **Desktop links:** Schibsted 500 ink. On hover, a 2px red underline grows from the left. The current page shows in red with the underline in place. The phone number appears as an outline button.
-- **Mobile:** a "Menü" button opens a sheet with large links.
-- **Language switcher:** made of real links.
+### Receipt (signature)
+Cream with a zigzag top and bottom, tilted, with dashed separators. On the home page it holds today's status and the Ofenplan wait. In the order flow (from 1024px) it holds the cart, its total in tomato poster type, and the next-step button.
 
-### Menu List (signature)
-The menu reads like a printed card, never a grid of cards. Each dish name sits in Title weight, followed by a dotted leader in Leader Dot and the price on the right in 700. The description and allergens follow in Second Ink. Features appear as small italic words, never coloured badges, and categories sit under an ink rule. The allergen legend sets its numbers right-aligned in a fixed 1.5em gutter.
+### Taped Print
+A photo inside a 10px Print White border, tilted with `--tilt` and held by a strip of tape. Hover (pointer devices only) straightens and lifts the print.
 
-### Info Strip
-A plain row of four facts directly under the hero: opening status, online pickup wait, address, phone. Each cell has a Label above a bold value, with hairlines between cells and no icons or boxes.
-
-### Offer Tiles
-A photo above a headline link and one line of text. The link's hit area stretches over the whole tile. Hovering (pointer devices only) brings the photo gently closer (scale 1.04 over 900ms) and draws the red underline under the title. This is the page's one mouse interaction.
+### Menu Sheet
+The menu stays a list, never a grid. Each dish name in Title weight is followed by a dotted leader and the price on the right; the description and allergens follow in Second Espresso. Categories are headed by Anton titles over a 2px espresso rule.
 
 ### Oven Arch (signature)
-A line drawing in the dark oven band: Ash strokes and a Bright Tomato fire glow, with discs for the orders. It draws itself once when it scrolls into view, then the discs roll in. On the status page the same arch shows the guest's own disc in Bright Tomato with their initial, and the others in grey. With reduced motion the drawing is complete from the start.
+On "how to order" the arch draws itself in cream lines with an ember glow, and three discs roll in. On the status page it is solid: Roast masonry with Crust brick lines and an ember fire. The guest's disc is gold with an Anton initial, waiting orders are Crust discs, and the disc in the oven is cream with a gold rim.
 
-### FAQ
-Questions sit on hairlines with a drawn plus/minus at the end. Each answer unfolds in height with a critically damped spring, and the plus turns into a minus.
+### Mouse Interaction
+Exactly one: in the hero (fine pointers, motion allowed) the cut-out pizza tilts toward the pointer and the tomatoes drift, throttled with requestAnimationFrame.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** let one large real photo carry the mood of a section, and run the hero edge to edge.
-- **Do** keep text and controls on white or Linen Grey in ink. Use Oven Night only for full-width bands.
-- **Do** separate groups with a 2px ink rule and information with 1px hairlines.
-- **Do** set Bodoni Moda at `'opsz' 28` and only on dark grounds or as the wordmark.
-- **Do** keep one primary action per screen, in Tomato Red, 52px tall.
-- **Do** set the menu as a list with dotted leaders and proportional price figures.
+- **Do** put everything that is read or tapped on cream paper in espresso.
+- **Do** join surfaces with torn edges and pin paper with tape.
+- **Do** keep one poster word per page and use the hand font for notes with an arrow.
+- **Do** keep links on kraft espresso with a tomato underline.
+- **Do** tilt paper by small, differing amounts (0.5–2.2°).
+- **Do** keep the menu a list with dotted leaders.
 
 ### Don't:
-- **Don't** put content in grey or white rounded cards, and don't give content a shadow.
-- **Don't** bring back cream grounds, ember orange, glowing dots, halos, grain or gradient decoration.
-- **Don't** use Bodoni Moda for headlines on white, and don't set any headline in a display size outside the hero.
-- **Don't** colour anything red that cannot be pressed or followed.
-- **Don't** line up rows of equal tiles or use carousels for the offer.
-- **Don't** put an arrow after button labels, an uppercase kicker above a headline, or meta lines joined by mid-dots.
+- **Don't** set red text on kraft or lighten the Pomodoro surface.
+- **Don't** use grey boxes, rounded SaaS cards, glows, glass or gradient decoration.
+- **Don't** use Bodoni Moda for anything but the name. The site's Bodoni file (`bodoni-moda-wortmarke.woff2`) holds only the glyphs of "La Belle Vallée"; other text set in it falls back to Didot or Times.
+- **Don't** add a second giant word, or an uppercase kicker above a headline.
+- **Don't** use stock photos of people, or a pizza in foil.
+- **Don't** put an arrow after button labels or join meta lines with mid-dots.

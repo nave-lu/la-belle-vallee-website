@@ -99,7 +99,7 @@ const lb: Dict = {
         'Pizza aus dem handgemauerten Holzuewen zu Furen bei Veianen. Iesst an der Stuff oder bestellt online a kuckt, wéini Är Pizza prett ass. Dënschdes zou.',
     },
     hero: {
-      h1: 'Pizza aus dem Holzuewen, zu Furen.',
+      h1: 'Pizza aus dem *Holzuewen,* zu Furen.',
       lead: 'All Pizza kënnt bei eis an den handgemauerten Holzuewen. Iesst an der Stuff oder op der Terrass – oder bestellt online a kuckt, wéini Är Pizza prett ass.',
       photoAlt: 'Eng Pizza Margherita op engem Holzbriet virum brennenden Holzuewen',
     },
@@ -112,6 +112,7 @@ const lb: Dict = {
       soon: 'Online bestellen gëtt et geschwënn. Bis dohin: rufft eis un, {phone}.',
       menuLink: 'Kaart ukucken',
     },
+    ticker: ['Pizza aus dem Holzuewen', 'Pasta a Lasagne', 'Zum Mataholen', 'Kaart a bar', 'Hunn däerfe mat eran', 'Kleng Terrass'],
     offer: {
       h2: 'Wat et bei eis gëtt',
       pizza: { title: 'Pizza aus dem Holzuewen', text: 'Margherita, Capricciosa, Scampi, Vegetarienne a méi – Sonderwënsch mécht de Chef, wann et geet.' },
@@ -124,6 +125,7 @@ const lb: Dict = {
     oven: {
       h2: '*Véier* Minutten am Holzuewen.',
       text: 'Sou laang brauch eng Pizza an eisem Uewen, je no Beleeg e puer Sekonne méi oder manner. Den Uewen ass vun Hand gemauert a gëtt mat Holz gehëtzt – dofir kritt de Rand seng Blosen an de Buedem bleift knusprech.',
+      photoNote: 'Eisen Holzuewen',
       photoAlt: 'Den Holzuewen an der Stuff, mat donkele Steeplacken verkleet: d’Feier an der Ëffnung, drënner d’Brennholz',
     },
     menu: {

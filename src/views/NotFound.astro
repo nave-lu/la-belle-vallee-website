@@ -1,6 +1,10 @@
 ---
-/** 404 (Briefing C8.3): leerer Pizzaschieber als Strichzeichnung, echte Links */
+/**
+ * 404 (Briefing C8.3): leerer Pizzaschieber als Strichzeichnung, echte Links.
+ * Die Pizza ist wirklich heruntergerutscht: sie liegt angeschnitten unten rechts am Rand.
+ */
 import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
 import { path, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 
@@ -11,7 +15,7 @@ const { lang } = Astro.props;
 const r = renderer(lang);
 ---
 <Base lang={lang} page="notFound">
-  <section class="slate nf-slate">
+  <section class="on-red nf-slate">
   <div class="wrap nf">
     <svg viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 74.5c0-19 16.5-33.5 46-34.5 27-1 47 5.5 57 13.5 4 3.2 4.6 8.4.8 12-9.7 9.3-31 15.5-58 15.5-28.5 0-45.8-2.5-45.8-6.5Z" />
@@ -30,5 +34,6 @@ const r = renderer(lang);
       <li><a class="btn btn-secondary" href={path(lang, 'home')}>{r.t('notFound.home')}</a></li>
     </ul>
   </div>
+  <Photo slot="hero.pizza" lang={lang} cutout decorative class="nf__pizza" sizes="(min-width: 900px) 520px, 64vw" />
   </section>
 </Base>

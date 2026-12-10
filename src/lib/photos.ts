@@ -37,12 +37,21 @@ export interface SlotDef {
 }
 
 export const PHOTO_SLOTS = {
+  'hero.pizza': {
+    // freigestellte Pizza (Hintergrund entfernt, WebP mit Transparenz) aus dem Stockfoto `pizza-margherita-pizzaschneider.jpg`.
+    // Ein neues Foto für diesen Platz muss ebenfalls freigestellt sein (Nave), sonst steht ein Rechteck auf dem Rot.
+    file: 'pizza-margherita-freigestellt.webp',
+    altKey: 'home.hero.photoAlt',
+    source: 'stock',
+    stockAllowed: true,
+    where: 'Startseite, Hero (freigestellt)',
+  },
   'hero.ofen': {
     file: 'holzofen-pizza-margherita-feuer.jpg',
     altKey: 'home.hero.photoAlt',
     source: 'stock',
     stockAllowed: true,
-    where: 'Startseite, Hero',
+    where: 'zurzeit auf keiner Seite; Vorlage für das Open-Graph-Bild',
   },
   'ofen.feuer': {
     // Ausschnitt aus dem Gaststuben-Foto des Kunden (visitluxembourg), bis zum Fotoshooting
@@ -50,7 +59,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.oven.photoAlt',
     source: 'client',
     stockAllowed: true,
-    where: 'Startseite, Holzofen',
+    where: 'zurzeit auf keiner Seite (der Ofen steht im großen Foto der Gaststube)',
   },
   'karte.pizza': {
     file: 'pizza-holzbrett-tomaten-rosmarin.jpg',
@@ -79,7 +88,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.room.barAlt',
     source: 'client',
     stockAllowed: false,
-    where: 'zurzeit auf keiner Seite (kein Text, zu dem es passt)',
+    where: 'Startseite, Gaststube und Terrasse',
   },
   familie: { file: null, altKey: 'home.family.photoAlt', source: null, stockAllowed: false, where: 'Startseite, Beim Vito' },
   'stuff.innen': {
@@ -87,7 +96,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.room.insideAlt',
     source: 'client',
     stockAllowed: false,
-    where: 'Startseite, Gaststube',
+    where: 'Startseite, großes Foto beim Holzofen',
   },
   terrass: { file: null, altKey: 'home.room.terraceAlt', source: null, stockAllowed: false, where: 'Startseite, Gaststube' },
   advent: { file: null, altKey: 'home.room.adventAlt', source: null, stockAllowed: false, where: 'Startseite, Gaststube (Advent)' },

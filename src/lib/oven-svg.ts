@@ -72,12 +72,12 @@ export function ovenArchSvg(): string {
     ])
     .join('');
   return `<defs>
-<radialGradient id="ov-fire" cx="50%" cy="100%" r="85%"><stop offset="0" stop-color="#E2564B" stop-opacity=".9"/><stop offset=".5" stop-color="#E2564B" stop-opacity=".34"/><stop offset="1" stop-color="#E2564B" stop-opacity="0"/></radialGradient>
+<radialGradient id="ov-fire" cx="50%" cy="100%" r="85%"><stop offset="0" stop-color="#FFC24B" stop-opacity=".95"/><stop offset=".5" stop-color="#FF8A2B" stop-opacity=".45"/><stop offset="1" stop-color="#FF8A2B" stop-opacity="0"/></radialGradient>
 </defs>
-<path d="M${CX - R_OUT} ${GROUND} V${CY} A${R_OUT} ${R_OUT} 0 0 1 ${CX + R_OUT} ${CY} V${GROUND} Z" fill="#262422"/>
-<path d="M${CX - R_IN} ${GROUND} V${CY} A${R_IN} ${R_IN} 0 0 1 ${CX + R_IN} ${CY} V${GROUND} Z" fill="#0F0E0D"/>
+<path d="M${CX - R_OUT} ${GROUND} V${CY} A${R_OUT} ${R_OUT} 0 0 1 ${CX + R_OUT} ${CY} V${GROUND} Z" fill="#3A2618"/>
+<path d="M${CX - R_IN} ${GROUND} V${CY} A${R_IN} ${R_IN} 0 0 1 ${CX + R_IN} ${CY} V${GROUND} Z" fill="#1E120B"/>
 <path d="M${CX - R_IN} ${GROUND} V${CY} A${R_IN} ${R_IN} 0 0 1 ${CX + R_IN} ${CY} V${GROUND} Z" fill="url(#ov-fire)" class="ov-fire"/>
-<g fill="none" stroke="#B9B5B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#E3C9A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M${CX - R_OUT} ${GROUND} V${CY} A${R_OUT} ${R_OUT} 0 0 1 ${CX + R_OUT} ${CY} V${GROUND}"/>
 <path d="M${CX - R_IN} ${GROUND} V${CY} A${R_IN} ${R_IN} 0 0 1 ${CX + R_IN} ${CY} V${GROUND}"/>
 ${joints}${bricks}
@@ -87,18 +87,18 @@ ${joints}${bricks}
 
 /** Eine Scheibe als SVG-Gruppe (Position über transform, damit sie rollen kann) */
 export function discSvg(p: DiscPos): string {
-  // Im Ofen: helle Scheibe mit Glutrand – das Feuer leuchtet, nicht die Scheibe
-  const fill = p.kind === 'mine' ? '#E2564B' : p.kind === 'oven' ? '#F6F5F3' : p.kind === 'more' ? 'none' : '#8C8781';
+  // Im Ofen: helle Scheibe mit Goldrand; die eigene Bestellung in Gold, wartende in hellem Karton (alles auf Tomatenrot)
+  const fill = p.kind === 'mine' ? '#F2B544' : p.kind === 'oven' ? '#FFF8EE' : p.kind === 'more' ? 'none' : '#E3C9A8';
   const stroke =
     p.kind === 'more'
-      ? ' stroke="#8C8781" stroke-width="1.5" stroke-dasharray="3 3"'
+      ? ' stroke="#E3C9A8" stroke-width="1.5" stroke-dasharray="3 3"'
       : p.kind === 'oven'
-        ? ' stroke="#E2564B" stroke-width="2"'
+        ? ' stroke="#FFC24B" stroke-width="2.5"'
         : '';
   const label = p.label === '✓'
-    ? '<path d="M-7 0.5l4.5 4.5L7.5-5" fill="none" stroke="#191817" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    ? '<path d="M-7 0.5l4.5 4.5L7.5-5" fill="none" stroke="#24160E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
     : p.label
-    ? `<text y="${p.kind === 'more' ? 4.5 : 6.5}" text-anchor="middle" font-family="${p.kind === 'more' ? 'Schibsted Grotesk, sans-serif' : 'Bodoni Moda, serif'}" font-weight="600" font-size="${p.kind === 'more' ? 12 : 18}" fill="${p.kind === 'more' ? '#B9B5B0' : '#191817'}">${p.label}</text>`
+    ? `<text y="${p.kind === 'more' ? 4.5 : 7}" text-anchor="middle" font-family="${p.kind === 'more' ? 'Schibsted Grotesk, sans-serif' : 'Anton, sans-serif'}" font-weight="${p.kind === 'more' ? 600 : 400}" font-size="${p.kind === 'more' ? 12 : 20}" fill="${p.kind === 'more' ? '#FFF8EE' : '#24160E'}">${p.label}</text>`
     : '';
   return `<g class="pdisc pdisc--${p.kind}" data-id="${p.id}" style="transform:translate(${p.x}px,${p.y}px)${p.hidden ? ';opacity:0' : ''}"><circle r="${p.r}" fill="${fill}"${stroke}/>${label}</g>`;
 }

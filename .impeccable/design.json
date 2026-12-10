@@ -1,87 +1,199 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T19:02:49Z",
+  "generatedAt": "2026-12-10T20:27:14Z",
   "title": "Design System: La Belle Vallée – Beim Vito",
   "extensions": {
     "colorMeta": {
+      "pomodoro": {
+        "role": "primary",
+        "displayName": "Pomodoro",
+        "canonical": "#cf3a26",
+        "oklch": "oklch(57.0% 0.189 31.0)",
+        "tonalRamp": [
+          "#1b0302",
+          "#451008",
+          "#742115",
+          "#a73323",
+          "#db4934",
+          "#f57d69",
+          "#ffad9b",
+          "#ffdccf"
+        ]
+      },
+      "kraft": {
+        "role": "neutral",
+        "displayName": "Kraft",
+        "canonical": "#d2ac80",
+        "oklch": "oklch(76.8% 0.074 70.5)",
+        "tonalRamp": [
+          "#100a04",
+          "#2f2213",
+          "#523e26",
+          "#775b3a",
+          "#9e7b51",
+          "#bd9f7d",
+          "#dcc5aa",
+          "#fcecd9"
+        ]
+      },
+      "kraft-tief": {
+        "role": "neutral",
+        "displayName": "Deep Kraft",
+        "canonical": "#b98f62",
+        "oklch": "oklch(67.9% 0.079 67.8)",
+        "tonalRamp": [
+          "#110a04",
+          "#302212",
+          "#543d24",
+          "#7a5a37",
+          "#a2794d",
+          "#c09e7b",
+          "#dfc4a8",
+          "#feebd8"
+        ]
+      },
+      "basilico": {
+        "role": "accent",
+        "displayName": "Basil",
+        "canonical": "#2f6b3a",
+        "oklch": "oklch(47.5% 0.100 147.7)",
+        "tonalRamp": [
+          "#050e06",
+          "#152b18",
+          "#294b2e",
+          "#3f6e46",
+          "#579360",
+          "#83b389",
+          "#afd5b3",
+          "#ddf7df"
+        ]
+      },
+      "gold": {
+        "role": "accent",
+        "displayName": "Gold",
+        "canonical": "#f2b544",
+        "oklch": "oklch(81.0% 0.144 79.3)",
+        "tonalRamp": [
+          "#130900",
+          "#352000",
+          "#5b3b00",
+          "#845700",
+          "#af7600",
+          "#cb9c4a",
+          "#e8c388",
+          "#ffebc2"
+        ]
+      },
+      "hellgold": {
+        "role": "accent",
+        "displayName": "Light Gold",
+        "canonical": "#ffe3b0",
+        "oklch": "oklch(92.7% 0.072 82.4)",
+        "tonalRamp": [
+          "#0f0a04",
+          "#2d2412",
+          "#4e4025",
+          "#725e39",
+          "#987e4f",
+          "#b7a27c",
+          "#d7c7a9",
+          "#f9edd8"
+        ]
+      },
+      "glut": {
+        "role": "accent",
+        "displayName": "Ember",
+        "canonical": "#ffc24b",
+        "oklch": "oklch(84.9% 0.148 80.7)",
+        "tonalRamp": [
+          "#130900",
+          "#352000",
+          "#5b3b00",
+          "#845700",
+          "#af7600",
+          "#cb9d45",
+          "#e8c385",
+          "#ffebc0"
+        ]
+      },
       "grund": {
         "role": "neutral",
-        "displayName": "Tablecloth White",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 89.9)",
+        "displayName": "Cream",
+        "canonical": "#fff8ee",
+        "oklch": "oklch(98.2% 0.015 77.1)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#0c0b09",
+          "#272521",
+          "#45413c",
+          "#656059",
+          "#878179",
+          "#a9a49d",
+          "#cdc8c3",
+          "#f1eeea"
+        ]
+      },
+      "abzug": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "canonical": "#fffdf8",
+        "oklch": "oklch(99.4% 0.007 88.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423f",
+          "#62615e",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
         ]
       },
       "grau": {
         "role": "neutral",
-        "displayName": "Linen Grey",
-        "canonical": "#f4f3f1",
-        "oklch": "oklch(96.4% 0.003 84.6)",
+        "displayName": "Sand",
+        "canonical": "#f3e4ce",
+        "oklch": "oklch(92.5% 0.033 77.6)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#252524",
-          "#424241",
-          "#62615f",
-          "#838280",
-          "#a6a5a3",
-          "#cac9c8",
-          "#efeeed"
+          "#0d0b07",
+          "#29241d",
+          "#484136",
+          "#6a6050",
+          "#8e806c",
+          "#afa393",
+          "#d1c8bb",
+          "#f4eee4"
         ]
       },
       "grau-tief": {
         "role": "neutral",
-        "displayName": "Deep Linen",
-        "canonical": "#e6e3df",
-        "oklch": "oklch(91.7% 0.006 75.4)",
+        "displayName": "Deep Sand",
+        "canonical": "#dcc09b",
+        "oklch": "oklch(82.2% 0.059 74.5)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262523",
-          "#43423f",
-          "#63615e",
-          "#84827e",
-          "#a7a5a2",
-          "#cbc9c6",
-          "#f0eeec"
-        ]
-      },
-      "linie": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#e4e2df",
-        "oklch": "oklch(91.4% 0.005 78.3)",
-        "tonalRamp": [
-          "#0c0b0a",
-          "#262523",
-          "#434240",
-          "#62615e",
-          "#84827f",
-          "#a6a5a2",
-          "#cac9c7",
-          "#efeeed"
+          "#0f0a05",
+          "#2d2317",
+          "#4e3f2c",
+          "#725d42",
+          "#977e5b",
+          "#b7a185",
+          "#d7c6b0",
+          "#f9eddd"
         ]
       },
       "punkt": {
         "role": "neutral",
         "displayName": "Leader Dot",
-        "canonical": "#c9c6c1",
-        "oklch": "oklch(82.8% 0.008 80.7)",
+        "canonical": "#b8936a",
+        "oklch": "oklch(68.8% 0.071 69.1)",
         "tonalRamp": [
-          "#0c0b09",
-          "#262522",
-          "#44423e",
-          "#63615d",
-          "#84827e",
-          "#a7a5a1",
-          "#cbc9c6",
-          "#f0eeec"
+          "#100a04",
+          "#2f2214",
+          "#523e27",
+          "#775b3c",
+          "#9e7b53",
+          "#bd9f7f",
+          "#dcc5ab",
+          "#fcebda"
         ]
       },
       "feldrand": {
@@ -90,174 +202,174 @@
         "canonical": "#8c8781",
         "oklch": "oklch(62.6% 0.011 72.6)",
         "tonalRamp": [
-          "#0d0b09",
-          "#272521",
-          "#45413d",
-          "#65605b",
+          "#0c0b0a",
+          "#262523",
+          "#44413e",
+          "#64605c",
           "#86817c",
           "#a8a49f",
-          "#ccc8c4",
-          "#f1eeeb"
+          "#ccc8c5",
+          "#f0eeeb"
         ]
       },
       "tinte": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1c1a19",
-        "oklch": "oklch(22.0% 0.004 48.6)",
+        "displayName": "Espresso",
+        "canonical": "#24160e",
+        "oklch": "oklch(21.6% 0.027 50.6)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262524",
-          "#434141",
-          "#63615f",
-          "#848280",
-          "#a7a4a3",
-          "#cac9c8",
-          "#efeeed"
+          "#0e0a09",
+          "#2a2320",
+          "#4a403a",
+          "#6c5e56",
+          "#907e74",
+          "#b1a199",
+          "#d3c6c0",
+          "#f5ece8"
         ]
       },
       "text-2": {
         "role": "neutral",
-        "displayName": "Second Ink",
-        "canonical": "#5b5753",
-        "oklch": "oklch(45.9% 0.008 67.6)",
+        "displayName": "Second Espresso",
+        "canonical": "#4e3220",
+        "oklch": "oklch(34.6% 0.050 53.1)",
         "tonalRamp": [
-          "#0c0b09",
-          "#272522",
-          "#44413e",
-          "#64605d",
-          "#85817e",
-          "#a8a4a1",
-          "#cbc8c6",
-          "#f0eeec"
+          "#0f0a07",
+          "#2e221b",
+          "#503e32",
+          "#745b4c",
+          "#9b7b67",
+          "#ba9f8e",
+          "#dac4b7",
+          "#faebe2"
         ]
       },
       "rot": {
         "role": "primary",
-        "displayName": "Tomato Red",
-        "canonical": "#a82418",
-        "oklch": "oklch(47.9% 0.170 29.8)",
+        "displayName": "Tomato",
+        "canonical": "#c8341f",
+        "oklch": "oklch(55.1% 0.188 31.3)",
         "tonalRamp": [
-          "#250000",
-          "#4d0000",
-          "#79180f",
-          "#a83124",
-          "#d05646",
-          "#ec8373",
-          "#ffaea0",
-          "#ffdace"
+          "#1b0302",
+          "#451008",
+          "#742115",
+          "#a73322",
+          "#db4934",
+          "#f47d69",
+          "#ffad9b",
+          "#ffdccf"
         ]
       },
       "rot-tief": {
         "role": "primary",
         "displayName": "Deep Tomato",
-        "canonical": "#8f1d13",
-        "oklch": "oklch(42.5% 0.151 29.7)",
+        "canonical": "#a3271a",
+        "oklch": "oklch(47.2% 0.162 30.1)",
         "tonalRamp": [
-          "#220000",
-          "#490804",
-          "#742118",
-          "#a23a2d",
-          "#c85d4e",
-          "#e58779",
-          "#ffb2a4",
-          "#ffddd2"
-        ]
-      },
-      "rot-hell": {
-        "role": "primary",
-        "displayName": "Bright Tomato",
-        "canonical": "#e2564b",
-        "oklch": "oklch(63.6% 0.177 27.6)",
-        "tonalRamp": [
-          "#250000",
-          "#4e0001",
-          "#7b1412",
-          "#ab2c27",
-          "#d25248",
-          "#ef8074",
-          "#ffada1",
-          "#ffd9cf"
+          "#190403",
+          "#41140e",
+          "#6e281e",
+          "#9f3d30",
+          "#d15544",
+          "#eb8473",
+          "#ffb1a3",
+          "#ffded4"
         ]
       },
       "nacht": {
         "role": "neutral",
-        "displayName": "Oven Night",
-        "canonical": "#191817",
-        "oklch": "oklch(21.0% 0.003 67.7)",
+        "displayName": "Espresso Surface",
+        "canonical": "#24160e",
+        "oklch": "oklch(21.6% 0.027 50.6)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262524",
-          "#434241",
-          "#626160",
-          "#838281",
-          "#a6a5a4",
-          "#cac9c8",
-          "#efeeed"
+          "#0e0a09",
+          "#2a2320",
+          "#4a403a",
+          "#6c5e56",
+          "#907e74",
+          "#b1a199",
+          "#d3c6c0",
+          "#f5ece8"
         ]
       },
       "nacht-2": {
         "role": "neutral",
-        "displayName": "Masonry",
-        "canonical": "#262422",
-        "oklch": "oklch(26.2% 0.005 67.6)",
+        "displayName": "Roast",
+        "canonical": "#3a2618",
+        "oklch": "oklch(28.9% 0.038 55.6)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262523",
-          "#434240",
-          "#63615f",
-          "#84827f",
-          "#a7a5a3",
-          "#cac9c7",
-          "#efeeed"
+          "#0e0a07",
+          "#2c231d",
+          "#4c3f36",
+          "#705d50",
+          "#957d6d",
+          "#b5a193",
+          "#d6c6bb",
+          "#f7ece4"
         ]
       },
       "hell": {
         "role": "neutral",
-        "displayName": "Flour Light",
-        "canonical": "#f6f5f3",
-        "oklch": "oklch(97.0% 0.003 84.6)",
+        "displayName": "Flour",
+        "canonical": "#fff8ee",
+        "oklch": "oklch(98.2% 0.015 77.1)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#252524",
-          "#424241",
-          "#62615f",
-          "#838280",
-          "#a6a5a3",
-          "#cac9c8",
-          "#efeeed"
+          "#0c0b09",
+          "#272521",
+          "#45413c",
+          "#656059",
+          "#878179",
+          "#a9a49d",
+          "#cdc8c3",
+          "#f1eeea"
         ]
       },
       "hell-2": {
         "role": "neutral",
-        "displayName": "Ash",
-        "canonical": "#b9b5b0",
-        "oklch": "oklch(77.5% 0.008 73.7)",
+        "displayName": "Crust",
+        "canonical": "#e3c9a8",
+        "oklch": "oklch(84.9% 0.053 73.6)",
         "tonalRamp": [
-          "#0c0b09",
-          "#272522",
-          "#44413e",
-          "#64615c",
-          "#85827d",
-          "#a7a4a1",
-          "#cbc9c5",
-          "#f0eeeb"
+          "#0f0a06",
+          "#2c2318",
+          "#4d3f2e",
+          "#705e46",
+          "#967e5f",
+          "#b5a288",
+          "#d6c6b3",
+          "#f8eddf"
         ]
       },
       "fehler": {
         "role": "error",
-        "displayName": "Error Red",
+        "displayName": "Error",
         "canonical": "#b3261e",
         "oklch": "oklch(50.1% 0.178 28.7)",
         "tonalRamp": [
-          "#260000",
-          "#4f0000",
-          "#7c130e",
-          "#ab2c23",
-          "#d35245",
-          "#f08072",
-          "#ffad9f",
-          "#ffd9cd"
+          "#1a0302",
+          "#44110d",
+          "#72231c",
+          "#a4362c",
+          "#d74d40",
+          "#f17f71",
+          "#ffaea1",
+          "#ffddd2"
+        ]
+      },
+      "fehler-text": {
+        "role": "error",
+        "displayName": "Error Ink",
+        "canonical": "#7c1a14",
+        "oklch": "oklch(38.6% 0.134 28.6)",
+        "tonalRamp": [
+          "#170604",
+          "#3d1814",
+          "#682e27",
+          "#96453c",
+          "#c55f53",
+          "#e08b7f",
+          "#fab6ab",
+          "#ffe1da"
         ]
       },
       "fehler-grund": {
@@ -266,192 +378,167 @@
         "canonical": "#fdf3f1",
         "oklch": "oklch(97.1% 0.011 31.1)",
         "tonalRamp": [
-          "#0d0a0a",
-          "#282423",
-          "#46403f",
-          "#675f5e",
-          "#88807f",
+          "#0c0b0a",
+          "#272424",
+          "#464140",
+          "#665f5e",
+          "#89807e",
           "#aaa3a2",
-          "#cec7c6",
-          "#f2edec"
-        ]
-      },
-      "platzhalter": {
-        "role": "neutral",
-        "displayName": "Placeholder Grey",
-        "canonical": "#6e6a66",
-        "oklch": "oklch(52.7% 0.008 67.7)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#272522",
-          "#44413e",
-          "#64605d",
-          "#85827e",
-          "#a8a4a1",
-          "#cbc8c6",
-          "#f0eeec"
-        ]
-      },
-      "fehler-text": {
-        "role": "error",
-        "displayName": "Error Ink",
-        "canonical": "#a0231c",
-        "oklch": "oklch(46.3% 0.162 28.5)",
-        "tonalRamp": [
-          "#240000",
-          "#4c0303",
-          "#771c16",
-          "#a6342b",
-          "#cd584c",
-          "#ea8477",
-          "#ffafa3",
-          "#ffdbd0"
+          "#cdc8c6",
+          "#f1edec"
         ]
       },
       "offen": {
         "role": "warning",
-        "displayName": "Open-Point Yellow",
+        "displayName": "Open Point",
         "canonical": "#fff3cd",
         "oklch": "oklch(96.4% 0.051 92.6)",
         "tonalRamp": [
-          "#0f0b02",
-          "#2b2512",
-          "#494229",
-          "#6b6142",
-          "#8c8262",
+          "#0d0b06",
+          "#292518",
+          "#48422e",
+          "#696146",
+          "#8d8260",
           "#aea589",
-          "#d0c9b2",
-          "#f4eedc"
+          "#d0c9b3",
+          "#f3eedf"
         ]
       },
       "offen-text": {
         "role": "warning",
-        "displayName": "Open-Point Ink",
+        "displayName": "Open Point Ink",
         "canonical": "#7a5200",
         "oklch": "oklch(47.1% 0.099 76.3)",
         "tonalRamp": [
-          "#160700",
-          "#362000",
-          "#593b04",
-          "#7f5919",
-          "#a27b3e",
-          "#c19f6d",
-          "#e1c49c",
-          "#ffebcb"
-        ]
-      },
-      "offen-text-tief": {
-        "role": "warning",
-        "displayName": "Open-Point Ink Deep",
-        "canonical": "#5c3d00",
-        "oklch": "oklch(38.6% 0.081 76.6)",
-        "tonalRamp": [
-          "#140800",
-          "#332103",
-          "#553d17",
-          "#795b2c",
-          "#9c7c4d",
-          "#bca078",
-          "#ddc5a4",
-          "#feecd2"
+          "#110a02",
+          "#31220a",
+          "#553d18",
+          "#7b5a26",
+          "#a37a38",
+          "#c19f6c",
+          "#e0c59e",
+          "#ffebd1"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Hero H1 only."
+      "poster-word": {
+        "displayName": "Poster Word",
+        "purpose": "The one giant word in the hero (HOLZUEWEN)."
       },
-      "headline-page": {
-        "displayName": "Page Headline",
-        "purpose": "H1 of subpages."
+      "poster-headline": {
+        "displayName": "Poster Headline",
+        "purpose": "Section H2s on red and kraft."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section H2 on light grounds."
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Subpage H1 on the red page head."
       },
-      "headline-dark": {
-        "displayName": "Dark Headline",
-        "purpose": "H2 on dark bands (oven, status, 404); fixed opsz 28."
+      "status-line": {
+        "displayName": "Status Line",
+        "purpose": "Large queue line on the status page."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Pill button labels."
+      },
+      "hand-lead": {
+        "displayName": "Hand Lead",
+        "purpose": "The handwritten part of the hero H1."
+      },
+      "hand-note": {
+        "displayName": "Hand Note",
+        "purpose": "Notes with drawn arrows, captions."
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "La Belle Vallée in header and footer."
+        "purpose": "La Belle Vallée in the header."
+      },
+      "wordmark-foot": {
+        "displayName": "Footer Wordmark",
+        "purpose": "La Belle Vallée in the footer."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "H3, dish names, tile titles."
+        "purpose": "H3s, dish names, sheet titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text, max 62ch; 1.125rem from 768px."
+        "purpose": "Running text, max 62ch."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "First sentence under a headline, Second Ink."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Info-strip labels, hints, small print."
-      },
-      "small": {
-        "displayName": "Small",
-        "purpose": "Tile text, secondary lines, segment labels."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Wordmark tagline, rating date, sample-price notes."
-      },
-      "title-wide": {
-        "displayName": "Title Wide",
-        "purpose": "Title from 768px."
-      },
-      "lead-wide": {
-        "displayName": "Lead Wide",
-        "purpose": "Lead from 768px."
+        "purpose": "First sentence under a headline."
       },
       "detail": {
         "displayName": "Detail",
-        "purpose": "Dish descriptions, field labels, allergen lines."
+        "purpose": "Dish descriptions and field labels."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary lines, segment labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field captions, hints."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Demo and status chips."
       }
     },
     "shadows": [
       {
-        "name": "floating-bar",
-        "value": "0 14px 30px -16px rgb(25 24 23 / 0.7)",
-        "purpose": "Mobile order bar floating over scrolling content; never on content."
+        "name": "paper",
+        "value": "0 1px 1px rgb(36 22 14 / 0.12), 0 14px 28px -14px rgb(36 22 14 / 0.45)",
+        "purpose": "Sheets, prints and the ticker lying on kraft or red."
       },
       {
-        "name": "focus-halo",
-        "value": "0 0 0 3px rgb(168 36 24 / 0.45)",
-        "purpose": "Focus halo on form fields, with an ink border."
+        "name": "paper-up",
+        "value": "0 2px 2px rgb(36 22 14 / 0.12), 0 26px 40px -18px rgb(36 22 14 / 0.5)",
+        "purpose": "A print lifted on hover."
+      },
+      {
+        "name": "receipt",
+        "value": "drop-shadow(0 18px 22px rgb(70 8 0 / 0.42))",
+        "purpose": "Filter on the zigzag receipt and the cut-out pizza, so the outline casts the shadow."
+      },
+      {
+        "name": "button-inset",
+        "value": "inset 0 -3px 0 rgb(0 0 0 / 0.16)",
+        "purpose": "Pressed-in bottom edge of red buttons, the plus button and the selected segment."
+      },
+      {
+        "name": "floating-bar",
+        "value": "0 14px 30px -16px rgb(25 24 23 / 0.7)",
+        "purpose": "Mobile order bar floating over content."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Colour and underline transitions (160–420ms)."
+        "purpose": "Colour, underline and opacity transitions (160–420ms)."
       },
       {
         "name": "spring",
         "value": "linear() spring curve, damping 1 (fallback cubic-bezier(0.2, 0.9, 0.3, 1)), 590ms",
-        "purpose": "Critically damped settle for buttons, FAQ unfold, sheets; JS spring engine in src/scripts/spring.ts."
+        "purpose": "Button lift and tilt, print straightening, FAQ unfolding; interruptible."
       },
       {
         "name": "press",
-        "value": "90ms ease-out, scale 0.97",
-        "purpose": "Feedback on pointer-down for every button."
+        "value": "90ms ease-out",
+        "purpose": "Scale to 0.97 on touch-down."
       },
       {
-        "name": "photo-zoom",
-        "value": "scale 1.04 over 900ms spring",
-        "purpose": "The one hover: offer tile photos, pointer devices only."
+        "name": "scroll-pizza",
+        "value": "view() timeline, rotate to 38deg",
+        "purpose": "Hero pizza turns while the hero scrolls away."
       },
       {
-        "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce",
-        "purpose": "Everything visible at once; arch drawn, no zoom, no smooth scroll."
+        "name": "scroll-ticker",
+        "value": "view() timeline, translateX",
+        "purpose": "The ticker band runs with the scroll, never on its own."
       }
     ],
     "breakpoints": [
@@ -464,7 +551,7 @@
         "value": "768px"
       },
       {
-        "name": "bar",
+        "name": "page-head",
         "value": "900px"
       },
       {
@@ -483,119 +570,119 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The one main action per screen: order online, book a table, continue.",
-      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Online bestellen</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:0 24px;border:0;border-radius:6px;background:#a82418;color:#fff;font:700 1.0625rem/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.005em;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),transform 590ms cubic-bezier(.2,.9,.3,1)}.ds-btn-primary:hover{background:#8f1d13}.ds-btn-primary:active{background:#7a180f;transform:scale(.97);transition:transform 90ms ease-out,background-color 90ms ease-out}.ds-btn-primary:focus-visible{outline:3px solid #1c1a19;outline-offset:3px}"
+      "html": "<button class=\"ds-btn-primary\">Online bestellen</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:#c8341f;color:#fff;font:400 1.1875rem/1 Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.035em;box-shadow:inset 0 -3px 0 rgb(0 0 0 / .16);cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),transform 590ms cubic-bezier(.2,.9,.3,1)}.ds-btn-primary:hover{background:#a3271a;transform:translateY(-2px) rotate(-1.5deg)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:3px solid #24160e;outline-offset:3px}"
+    },
+    {
+      "name": "Primary Button on Red",
+      "kind": "button",
+      "refersTo": "button-primary-on-red",
+      "description": "The primary action on the Pomodoro surface: cream pill with espresso type.",
+      "html": "<div class=\"ds-red\"><button class=\"ds-btn-cream\">Online bestellen</button></div>",
+      "css": ".ds-red{background:#cf3a26;padding:24px}.ds-btn-cream{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:#fff8ee;color:#24160e;font:400 1.1875rem/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.035em;cursor:pointer;transition:transform 590ms cubic-bezier(.2,.9,.3,1)}.ds-btn-cream:hover{transform:translateY(-2px) rotate(-1.5deg)}.ds-btn-cream:focus-visible{outline:3px solid #fff8ee;outline-offset:3px}"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action, typically the phone call.",
-      "html": "<a class=\"ds-btn-outline\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/></svg>83 44 13</a>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:.6em;min-height:52px;padding:0 24px;border-radius:6px;background:transparent;color:#1c1a19;box-shadow:inset 0 0 0 1.5px #1c1a19;font:700 1.0625rem/1 'Schibsted Grotesk',system-ui,sans-serif;text-decoration:none;transition:background-color 160ms cubic-bezier(.16,1,.3,1)}.ds-btn-outline:hover{background:rgb(28 26 25/.05)}.ds-btn-outline:active{transform:scale(.97)}.ds-btn-outline:focus-visible{outline:3px solid #1c1a19;outline-offset:3px}"
+      "description": "Secondary actions such as calling; espresso ring on paper and kraft.",
+      "html": "<button class=\"ds-btn-outline\">Uruffen: 83 44 13</button>",
+      "css": ".ds-btn-outline{min-height:56px;padding:0 28px;border:0;border-radius:999px;background:transparent;color:#24160e;box-shadow:inset 0 0 0 2px #24160e;font:400 1.1875rem/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.035em;cursor:pointer;transition:transform 590ms cubic-bezier(.2,.9,.3,1)}.ds-btn-outline:hover{transform:translateY(-2px) rotate(-1.5deg)}.ds-btn-outline:focus-visible{outline:3px solid #24160e;outline-offset:3px}"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Form field with the label above; 16px text so iOS does not zoom.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Telefon</span><input class=\"ds-input\" type=\"tel\" autocomplete=\"tel\"><span class=\"ds-field__hint\">Wir rufen Sie zur Bestätigung an.</span></label>",
-      "css": ".ds-field{display:grid;gap:6px;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#1c1a19}.ds-field__label{font-weight:700;font-size:1rem}.ds-field__hint{font-size:.875rem;color:#5b5753}.ds-input{min-height:52px;padding:12px 14px;border:1.5px solid #8c8781;border-radius:6px;background:#fff;color:#1c1a19;font:400 16px/1.4 'Schibsted Grotesk',system-ui,sans-serif;transition:border-color 160ms,box-shadow 160ms}.ds-input:hover{border-color:#5b5753}.ds-input:focus-visible{outline:none;border-color:#1c1a19;box-shadow:0 0 0 3px rgb(168 36 24/.45)}"
+      "description": "Cream field with a visible label above, at least 52px tall and 16px text.",
+      "html": "<label class=\"ds-label\">Numm<input class=\"ds-input\" type=\"text\" autocomplete=\"name\"></label>",
+      "css": ".ds-label{display:grid;gap:8px;font:700 1rem/1.3 'Schibsted Grotesk',system-ui,sans-serif;color:#24160e}.ds-input{min-height:52px;padding:12px 14px;border:1.5px solid #8c8781;border-radius:12px;background:#fff8ee;color:#24160e;font:400 1rem/1.4 'Schibsted Grotesk',system-ui,sans-serif}.ds-input:hover{border-color:#4e3220}.ds-input:focus-visible{outline:none;border-color:#24160e;box-shadow:0 0 0 3px rgb(200 52 31 / .4)}"
     },
     {
-      "name": "Segment Control",
-      "kind": "chip",
-      "refersTo": "segment-selected",
-      "description": "Two options side by side, e.g. pickup as soon as possible or later.",
-      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><label class=\"ds-seg__opt is-on\"><input type=\"radio\" name=\"t\" checked>So schnell wie möglich</label><label class=\"ds-seg__opt\"><input type=\"radio\" name=\"t\">Später</label></div>",
-      "css": ".ds-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:8px;background:#f4f3f1;box-shadow:inset 0 0 0 1px #e4e2df;font-family:'Schibsted Grotesk',system-ui,sans-serif}.ds-seg__opt{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;border-radius:5px;font-weight:700;font-size:.9375rem;color:#1c1a19;cursor:pointer}.ds-seg__opt input{position:absolute;inset:0;opacity:0;cursor:pointer}.ds-seg__opt:has(input:checked){background:#1c1a19;color:#fff}.ds-seg__opt:has(input:focus-visible){outline:3px solid #a82418;outline-offset:2px}"
+      "name": "Receipt",
+      "kind": "card",
+      "refersTo": "receipt",
+      "description": "Cream slip with zigzag edges: today's status and wait on the home page, the cart in the order flow.",
+      "html": "<aside class=\"ds-receipt\"><p class=\"ds-receipt__t\">Haut</p><p>Elo op, bis 23:00.</p><p class=\"ds-receipt__w\">Elo ongeféier 20–25 Minutte bis zum Ofhuelen.</p></aside>",
+      "css": ".ds-receipt{position:relative;width:320px;padding:22px;background:#fff8ee;color:#24160e;font:400 1rem/1.45 'Schibsted Grotesk',system-ui,sans-serif;transform:rotate(-1.6deg);filter:drop-shadow(0 18px 22px rgb(70 8 0 / .42))}.ds-receipt::before,.ds-receipt::after{content:'';position:absolute;left:0;right:0;height:9px;background:inherit}.ds-receipt::before{bottom:calc(100% - 1px);mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 0 0/18px 100% repeat-x}.ds-receipt::after{top:calc(100% - 1px);mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 0 0/18px 100% repeat-x}.ds-receipt__t{font:400 2rem/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#c8341f}.ds-receipt__w{margin-top:12px;padding-top:12px;border-top:2px dashed rgb(36 22 14 / .24);color:#4e3220}"
     },
     {
-      "name": "Header Navigation",
+      "name": "Taped Print",
+      "kind": "custom",
+      "refersTo": "print-frame",
+      "description": "A photo as a print with a white border, slightly tilted, held by tape; straightens on hover.",
+      "html": "<figure class=\"ds-print\"><div class=\"ds-print__img\"></div></figure>",
+      "css": ".ds-print{position:relative;width:240px;margin:24px;padding:10px 10px 12px;background:#fffdf8;border-radius:2px;box-shadow:0 1px 1px rgb(36 22 14 / .12),0 14px 28px -14px rgb(36 22 14 / .45);transform:rotate(-2deg);transition:transform 590ms cubic-bezier(.2,.9,.3,1)}.ds-print::before{content:'';position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgb(255 240 205 / .72);transform:rotate(3deg);mask:linear-gradient(#000 0 0) center/calc(100% - 10px) 100% no-repeat,conic-gradient(from 45deg at left,#000 90deg,#0000 0) left/5px 10px repeat-y,conic-gradient(from -135deg at right,#000 90deg,#0000 0) right/5px 10px repeat-y}.ds-print:hover{transform:rotate(0) translateY(-4px)}.ds-print__img{aspect-ratio:4/3;background:linear-gradient(135deg,#b98f62,#cf3a26)}"
+    },
+    {
+      "name": "Site Header",
       "kind": "nav",
       "refersTo": "site-head",
-      "description": "White sticky header with hairline, Bodoni wordmark, text links with a growing red underline.",
-      "html": "<header class=\"ds-head\"><a class=\"ds-mark\" href=\"#\">La Belle Vallée<small>Pizzeria in Fouhren</small></a><nav class=\"ds-nav\"><a href=\"#\">Speisekarte</a><a href=\"#\" aria-current=\"page\">Bestellen</a><a href=\"#\">Tisch anfragen</a></nav></header>",
-      "css": ".ds-head{display:flex;align-items:center;justify-content:space-between;min-height:76px;padding:0 40px;background:#fff;border-bottom:1px solid #e4e2df;font-family:'Schibsted Grotesk',system-ui,sans-serif}.ds-mark{display:grid;gap:3px;text-decoration:none;color:#1c1a19;font:600 1.5rem/1 'Bodoni Moda',Didot,serif;letter-spacing:-.01em}.ds-mark small{font:500 .8125rem/1.2 'Schibsted Grotesk',system-ui,sans-serif;color:#5b5753}.ds-nav{display:flex;gap:4px}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#1c1a19;font-weight:500;text-decoration:none;background:linear-gradient(#a82418,#a82418) no-repeat 12px calc(100% - 8px)/0 2px;transition:background-size 260ms cubic-bezier(.16,1,.3,1)}.ds-nav a:hover,.ds-nav a[aria-current=page]{background-size:calc(100% - 24px) 2px}.ds-nav a[aria-current=page]{color:#a82418}.ds-nav a:focus-visible{outline:3px solid #a82418;outline-offset:3px;border-radius:6px}"
+      "description": "Sticky tomato header: Bodoni wordmark with a handwritten tagline, poster-type links with a gold underline, cream phone pill.",
+      "html": "<nav class=\"ds-head\"><span class=\"ds-head__mark\">La Belle Vallée<small>Pizzeria zu Furen</small></span><a class=\"ds-head__link\" aria-current=\"page\" href=\"#\">Kaart</a><a class=\"ds-head__link\" href=\"#\">Bestellen</a></nav>",
+      "css": ".ds-head{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 20px;background:#cf3a26;color:#fff8ee}.ds-head__mark{display:grid;margin-right:auto;font:600 1.5rem/1 'Bodoni Moda',Didot,serif}.ds-head__mark small{font:400 1.0625rem/1.1 'Caveat Brush',cursive;color:#fff8ee}.ds-head__link{color:#fff8ee;font:400 1.125rem/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none;background:linear-gradient(#f2b544,#f2b544) left bottom/0 3px no-repeat;padding-bottom:4px;transition:background-size 300ms cubic-bezier(.16,1,.3,1)}.ds-head__link:hover,.ds-head__link[aria-current]{background-size:100% 3px}"
     },
     {
-      "name": "Menu Row",
+      "name": "Quantity Stepper",
       "kind": "custom",
-      "refersTo": "",
-      "description": "A dish set like a printed menu: name, dotted leader, price; description below.",
-      "html": "<div class=\"ds-dish\"><div class=\"ds-dish__row\"><span class=\"ds-dish__name\">Margherita</span><span class=\"ds-dish__leader\"></span><span class=\"ds-dish__price\">9,00 €</span></div><p class=\"ds-dish__desc\">Tomate, Mozzarella, Basilikum</p><p class=\"ds-dish__feat\">vegetarisch</p></div>",
-      "css": ".ds-dish{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#1c1a19;max-width:560px}.ds-dish__row{display:flex;align-items:baseline;gap:10px}.ds-dish__name,.ds-dish__price{font-weight:700;font-size:1.125rem;line-height:1.3}.ds-dish__price{white-space:nowrap;font-variant-numeric:lining-nums proportional-nums}.ds-dish__leader{flex:1 1 24px;min-width:24px;border-bottom:2px dotted #c9c6c1;transform:translateY(-.3em)}.ds-dish__desc{margin:2px 0 0;font-size:1rem;line-height:1.5;color:#5b5753}.ds-dish__feat{margin:4px 0 0;font-style:italic;color:#5b5753}"
-    },
-    {
-      "name": "Info Strip",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Four plain facts under the hero, divided by hairlines.",
-      "html": "<ul class=\"ds-facts\"><li><p>Öffnungszeiten</p><strong>Jetzt geöffnet, bis 14:00.</strong></li><li><p>Abholung online</p><strong>Gerade ca. 20–25 Minuten</strong></li><li><p>Adresse</p><strong>6, J.B. Zewenstrooss<br>L-9454 Fouhren</strong></li><li><p>Telefon</p><strong>83 44 13</strong></li></ul>",
-      "css": ".ds-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:0;padding:0;list-style:none;border-bottom:1px solid #e4e2df;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#1c1a19}.ds-facts li{padding:18px 20px 20px;border-left:1px solid #e4e2df}.ds-facts li:first-child{border-left:0}.ds-facts p{margin:0;font-size:.875rem;font-weight:500;color:#5b5753}.ds-facts strong{display:block;margin-top:4px;font-size:1.0625rem;line-height:1.4}"
-    },
-    {
-      "name": "Dark Band Headline",
-      "kind": "custom",
-      "refersTo": "dark-band",
-      "description": "Bodoni Moda at opsz 28 on Oven Night, the signboard voice of the oven band and status page.",
-      "html": "<section class=\"ds-band\"><h2 class=\"ds-band__h\"><em>Vier</em> Minuten im Holzofen.</h2><p>So lange braucht eine Pizza in unserem Ofen.</p><a href=\"#\">Ganze Speisekarte ansehen</a></section>",
-      "css": ".ds-band{padding:72px 40px;background:#191817;color:#f6f5f3;font-family:'Schibsted Grotesk',system-ui,sans-serif}.ds-band__h{margin:0;font:500 clamp(2rem,4.2vw,3.25rem)/1.05 'Bodoni Moda',Didot,serif;letter-spacing:-.012em;font-variation-settings:'opsz' 28}.ds-band__h em{font-style:italic}.ds-band p{color:#b9b5b0;max-width:58ch}.ds-band a{color:#f6f5f3;text-decoration-color:#e2564b;text-underline-offset:.2em;text-decoration-thickness:1.5px}.ds-band a:hover{color:#fff}.ds-band a:focus-visible{outline:3px solid #f6f5f3;outline-offset:3px;border-radius:6px}"
+      "refersTo": "qty-plus",
+      "description": "Order quantity: outlined minus, number, tomato plus that turns on hover.",
+      "html": "<div class=\"ds-qty\"><button class=\"ds-qty__b\" aria-label=\"Margherita: eng Pizza manner\">−</button><span>2</span><button class=\"ds-qty__b ds-qty__b--plus\" aria-label=\"Margherita: eng Pizza méi\">+</button></div>",
+      "css": ".ds-qty{display:inline-flex;align-items:center;gap:10px;font:700 1.25rem/1 'Schibsted Grotesk',system-ui,sans-serif;color:#24160e}.ds-qty__b{width:48px;height:48px;border:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px #24160e;color:#24160e;font-size:1.375rem;cursor:pointer;transition:transform 160ms cubic-bezier(.16,1,.3,1),background-color 160ms}.ds-qty__b--plus{background:#c8341f;color:#fff;box-shadow:inset 0 -3px 0 rgb(0 0 0 / .16)}.ds-qty__b--plus:hover{background:#a3271a;transform:rotate(90deg)}.ds-qty__b:focus-visible{outline:3px solid #24160e;outline-offset:2px}"
     }
   ],
   "narrative": {
-    "northStar": "The White Tablecloth",
-    "overview": "The site is the classic restaurant website, done with care instead of by template. A large, real photo of food or of the room carries the mood. Everything a guest reads or touches sits on a white ground in dark ink. The one red belongs to actions and links, the way the only colour on a laid table comes from the food. The calm comes from order, not from decoration: a clear hero, a plain info strip, a menu set like a printed card, and open groups divided by rules instead of boxes.\n\nDensity is generous on the home page and tight where guests do things (menu, order steps, forms). Atmosphere lives only in the photographs and in a few full-width dark bands for the oven, the order status and the footer. Inside those bands, and only there, Bodoni Moda appears as the restaurant's signboard voice. This system deliberately replaced an earlier cream-and-ember mood page, with its glowing dots, oversized serif display and content cut into rounded cards. None of those return.",
+    "northStar": "The Pizza Box",
+    "overview": "The site should look like it came out of the pizzeria, not out of a template. Its materials are the ones on the counter: tomato red, the brown kraft of a pizza box, cream order slips and a strip of tape. One huge poster word says what there is (\"HOLZUEWEN\"). A real pizza, cut out of its photo, lies across the type. Handwritten notes and drawn arrows point at things the way the chef would. Every reading or ordering task sits on a cream paper sheet with dark espresso text, so the loud parts never get in the way of the menu, the order or the form.\n\nThe page alternates between three surfaces. Tomato red is for the loud moments: the hero, \"how to order online\", the FAQ, the status page and the 404. Kraft paper carries the offer and everything to read, and it is the ground of every subpage. Cream sheets sit on top as pinned paper: the menu, the receipt with today's wait, the form and the order steps. Torn edges join the surfaces, never straight lines. This system replaces the earlier \"White Tablecloth\" round (white ground, ink, one red), which the client rejected as generic. None of its white ground, open groups or hairline-only structure come back.",
     "keyCharacteristics": [
-      "White ground, ink text, one tomato red for actions and links",
-      "Real photographs, large and few; the hero runs full width",
-      "Groups stand open under a rule; no cards, no shadows on content",
-      "Bodoni Moda only for the wordmark and for headlines on dark bands",
-      "Small, quiet corners (4px on photos, 6px on controls)",
-      "Motion only where it explains something: the arch drawing, the FAQ unfolding, the press feedback"
+      "Tomato red, kraft paper and cream sheets, joined by torn edges",
+      "One poster word in Anton, a handwritten lead and notes in Caveat Brush, Bodoni Moda only for the name",
+      "A real cut-out pizza in the hero; photos as taped prints, slightly tilted",
+      "Everything readable or tappable on cream paper in espresso ink",
+      "Pill buttons in poster type that tilt a little when hovered",
+      "Motion that serves the scroll idea: the pizza turns as you scroll, the ticker runs with the scroll, the oven arch draws itself"
     ],
     "rules": [
       {
-        "name": "The One Red Rule",
-        "body": "Tomato red marks only what can be pressed or followed. If an element is red, a tap does something; if it can't be tapped, it isn't red.",
+        "name": "The Ink-on-Kraft Rule",
+        "body": "Red text never sits directly on kraft (2.51:1). On kraft, links are espresso with a 2px tomato underline. On cream paper they are tomato.",
         "section": "colors"
       },
       {
-        "name": "The Daylight Red Rule",
-        "body": "On white use `rot`; on dark bands use `rot-hell`. Never swap them, because each fails contrast on the other ground.",
+        "name": "The Darken-Only Rule",
+        "body": "Texture and shading on Pomodoro may only darken it. Anything that lightens the red would push cream text below 4.5:1.",
         "section": "colors"
       },
       {
-        "name": "The Signboard Rule",
-        "body": "Bodoni Moda appears only as the wordmark or on a dark ground, always at a fixed optical size of 28 (`font-variation-settings: 'opsz' 28`). With automatic optical sizing its hairlines vanish on dark backgrounds.",
+        "name": "The One Shout Rule",
+        "body": "A page has one poster word. Section headlines are posters too, but only the hero word goes to giant size.",
         "section": "typography"
       },
       {
         "name": "The Plain Numbers Rule",
-        "body": "Fixed times, prices and phone numbers use proportional lining figures, because Schibsted's tabular colon and comma open wide gaps. Tabular figures are only for numbers that change live (the wait time and the queue count).",
+        "body": "Fixed times, prices and phone numbers use proportional lining figures. Tabular figures are only for numbers that change live (the wait and the queue).",
         "section": "typography"
       },
       {
-        "name": "The Open Table Rule",
-        "body": "Groups (order steps, forms, contact columns) stand open on white under a rule: a 2px ink rule for a group the guest works through, and a 1px hairline for the information beside it. A filled container is allowed in only two places: the dark cart bar of the order flow, and the white board that holds the order details on the dark status band.",
+        "name": "The Pinned Paper Rule",
+        "body": "A filled container is always a piece of paper: a cream sheet, a taped print, a receipt or a ticker band. There are no grey boxes and no rounded cards with a generic shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** let one large real photo carry the mood of a section, and run the hero edge to edge.",
-      "**Do** keep text and controls on white or Linen Grey in ink. Use Oven Night only for full-width bands.",
-      "**Do** separate groups with a 2px ink rule and information with 1px hairlines.",
-      "**Do** set Bodoni Moda at `'opsz' 28` and only on dark grounds or as the wordmark.",
-      "**Do** keep one primary action per screen, in Tomato Red, 52px tall.",
-      "**Do** set the menu as a list with dotted leaders and proportional price figures."
+      "Do put everything that is read or tapped on cream paper in espresso.",
+      "Do join surfaces with torn edges and pin paper with tape.",
+      "Do keep one poster word per page and use the hand font for notes with an arrow.",
+      "Do keep links on kraft espresso with a tomato underline.",
+      "Do tilt paper by small, differing amounts (0.5–2.2°).",
+      "Do keep the menu a list with dotted leaders."
     ],
     "donts": [
-      "**Don't** put content in grey or white rounded cards, and don't give content a shadow.",
-      "**Don't** bring back cream grounds, ember orange, glowing dots, halos, grain or gradient decoration.",
-      "**Don't** use Bodoni Moda for headlines on white, and don't set any headline in a display size outside the hero.",
-      "**Don't** colour anything red that cannot be pressed or followed.",
-      "**Don't** line up rows of equal tiles or use carousels for the offer.",
-      "**Don't** put an arrow after button labels, an uppercase kicker above a headline, or meta lines joined by mid-dots."
+      "Don't set red text on kraft or lighten the Pomodoro surface.",
+      "Don't use grey boxes, rounded SaaS cards, glows, glass or gradient decoration.",
+      "Don't use Bodoni Moda for anything but the name. The site's Bodoni file (`bodoni-moda-wortmarke.woff2`) holds only the glyphs of \"La Belle Vallée\"; other text set in it falls back to Didot or Times.",
+      "Don't add a second giant word, or an uppercase kicker above a headline.",
+      "Don't use stock photos of people, or a pizza in foil.",
+      "Don't put an arrow after button labels or join meta lines with mid-dots."
     ]
   }
 }

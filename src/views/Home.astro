@@ -1,13 +1,13 @@
 ---
 /**
- * Startseite. Redesign 10.12.2026 (Freigabe Nave): hell, Gaststube aus Stein und Holz, echte Fotos.
- * Abweichungen vom Briefing C4/C5, mit Begründung in README.md („Redesign“):
- * - Hero mit einer Hauptaktion und Anrufen als Link (fünf Sekunden: was, wo, wie bestellen), Sektion „Heute“ geht im Hero auf
- * - Angebot als Reihe großer Fotos zum Wischen direkt unter dem Hero
- * - Holzofen und „So bestellen Sie online“ teilen sich ein Schiefer-Band (der Ofen)
- * Zweite Runde (Apple-Grundsätze): keine Bogenfenster, Desktop-Hero mit Foto über die ganze Breite, Google-Siegel nur in der Fußzeile.
- * Dritte Runde „Klassisch“: Foto über die ganze Breite mit Titel darauf, darunter eine Leiste „auf einen Blick“
- * (heute, Abholung, Adresse, Telefon). Angebot als Raster, kein Schiebe-Regal mehr am Desktop.
+ * Startseite. Vierte Runde 10.12.2026 „Pizzakarton“ (Wunsch Nave: lebendig, Lust auf Pizza, keine Kisten):
+ * - Hero auf Tomatenrot: riesiges Wort in Plakatschrift, darum Handschrift, eine freigestellte Pizza, die sich zum
+ *   Zeiger neigt (die eine Maus-Interaktion), daneben der „Bon“ mit Heute und der Wartezeit des Ofenplans
+ * - Laufband wie auf einem Aufkleber, darunter Packpapier (Pizzakarton): Angebot als aufgeklebte Abzüge,
+ *   die Speisekarte als Blatt mit Klebestreifen
+ * - das echte Foto der Gaststube groß, mit handschriftlichem Hinweis auf den Ofen
+ * - „So bestellen Sie online“ und die häufigen Fragen auf Rot, Kontakt und Tischanfrage auf Packpapier
+ * Richtungsvertrag: .impeccable/surfaces/src-views-home-astro.md
  */
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
@@ -21,6 +21,9 @@ import MapSketch from '@/components/MapSketch.astro';
 import TableForm from '@/components/TableForm.astro';
 import MobileBar from '@/components/MobileBar.astro';
 import Icon from '@/components/Icon.astro';
+import Scribble from '@/components/Scribble.astro';
+import { Image } from 'astro:assets';
+import tomato from '@/assets/cutouts/kirschtomate-freigestellt.webp';
 import { business } from '@/data/business';
 import { list, hasOpenPoint, stripOpenPoints, t, openMark } from '@/i18n';
 import { path, type Lang } from '@/i18n/config';
@@ -42,7 +45,8 @@ const r = renderer(lang);
 const online = orderingMode !== 'off';
 const advent = adventActive(buildDay);
 const b = business;
-const HERO_SIZES = '100vw';
+const PIZZA_SIZES = '(min-width: 1024px) 56vw, 96vw';
+const ticker = list(lang, 'home.ticker') as string[];
 
 // Beim Vito: ohne bestätigte Inhalte nur in der Vorschau (mit Markierung), live ausgeblendet
 const familyText = t(lang, 'home.family.text');
@@ -53,7 +57,7 @@ const familyPhoto = photo('familie', lang);
 // Gaststube: im Advent das Adventsfoto, sonst das echte Foto der Stube; ohne Foto nur Text
 const roomSlot = advent && photo('advent', lang) ? 'advent' : 'stuff.innen';
 const hasRoom = !!photo(roomSlot, lang);
-const ovenPhoto = photo('ofen.feuer', lang);
+const barPhoto = photo('bar.wein', lang);
 
 const faqVars = { phone: phoneDisplay, ...faqHourVars(lang) };
 const faqItems = list(lang, 'home.faq.items')
@@ -66,13 +70,13 @@ const offer = [
   { key: 'room', slot: 'angebot.gaststube', href: path(lang, 'table'), text: r.t('home.offer.room.text') },
 ] as const;
 ---
-<Base lang={lang} page="home" jsonld={[faqPage(lang, faqItems)]} preload={{ slot: 'hero.ofen', sizes: HERO_SIZES }}>
-  <!-- Hero: ein großes Foto über die ganze Breite, darauf was und wo, eine Hauptaktion -->
-  <section class="hero" data-hero aria-labelledby="hero-h1">
-    <Photo slot="hero.ofen" lang={lang} class="hero__photo" sizes={HERO_SIZES} priority position="50% 62%" />
-    <div class="wrap hero__inner">
+<Base lang={lang} page="home" jsonld={[faqPage(lang, faqItems)]} preload={{ slot: 'hero.pizza', sizes: PIZZA_SIZES }}>
+  <!-- Hero auf Rot: was (riesiges Wort), wo (Handschrift), eine Hauptaktion; die Pizza groß daneben, der Bon mit Heute und Wartezeit -->
+  <section class="hero on-red" data-hero aria-labelledby="hero-h1">
+    <div class="wrap hero__grid">
       <div class="hero__text">
-        <h1 id="hero-h1" class="display" data-k="home.hero.h1" set:html={r.h('home.hero.h1')} />
+        <h1 id="hero-h1" class="hero__h1" data-k="home.hero.h1" set:html={r.h('home.hero.h1')} />
+        <Scribble name="underline" class="hero__stroke" />
         <p class="hero__lead" data-k="home.hero.lead" set:html={r.h('home.hero.lead')} />
         <div class="btn-row hero__actions">
           {
@@ -82,203 +86,238 @@ const offer = [
               <a class="btn btn-primary" href={path(lang, 'menu')} data-k="home.today.menuLink">{r.t('home.today.menuLink')}</a>
             )
           }
-          <a class="btn btn-light" href={telHref}>
+          <a class="btn btn-secondary" href={telHref}>
             <Icon name="phone" />
             <span data-k="home.today.call">{r.t('home.today.call', { phone: phoneDisplay })}</span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Auf einen Blick: heute, Abholung, Adresse, Telefon – direkt unter dem Foto -->
-  <section class="facts" aria-label={r.t('home.today.h2')}>
-    <ul class="wrap facts__list">
-      <li class="fact">
-        <p class="fact__label" data-k="home.contact.hoursTitle">{r.t('home.contact.hoursTitle')}</p>
-        <StatusLine lang={lang} class="fact__value" />
-      </li>
-      <li class="fact">
-        <p class="fact__label" data-k={online ? 'home.today.pickup' : 'home.offer.takeaway.title'}>{online ? r.t('home.today.pickup') : r.t('home.offer.takeaway.title')}</p>
+      <div class="hero__art">
+        <div class="hero__pizza" data-tilt>
+          <Photo slot="hero.pizza" lang={lang} cutout decorative priority sizes={PIZZA_SIZES} />
+        </div>
+        <Image src={tomato} alt="" class="hero__tomato hero__tomato--a" widths={[136]} sizes="68px" loading="eager" />
+        <Image src={tomato} alt="" class="hero__tomato hero__tomato--b" widths={[136]} sizes="52px" loading="eager" />
+      </div>
+      <aside class="bon" aria-labelledby="bon-h">
+        <h2 id="bon-h" class="bon__title" data-k="home.today.h2">{r.t('home.today.h2')}</h2>
+        <StatusLine lang={lang} class="bon__status" />
+        <p class="bon__label" data-k={online ? 'home.today.pickup' : 'home.offer.takeaway.title'}>{online ? r.t('home.today.pickup') : r.t('home.offer.takeaway.title')}</p>
         <WaitDisplay lang={lang} />
-      </li>
-      <li class="fact">
-        <p class="fact__label" data-k="home.contact.addressTitle">{r.t('home.contact.addressTitle')}</p>
-        <p class="fact__value">{b.street.value}<br />L-{b.postalCode.value} {b.locality.value}</p>
-        <p class="fact__more">
-          <a class="link" href={`https://www.google.com/maps/dir/?api=1&destination=${b.geo.value.lat},${b.geo.value.lng}`} target="_blank" rel="noopener">
-            <span data-k="home.contact.directions">{r.t('home.contact.directions')}</span>
-            <span class="sr-only"> {r.t('a11y.newTab')}</span>
-          </a>
-        </p>
-      </li>
-      <li class="fact">
-        <p class="fact__label" data-k="home.contact.phoneTitle">{r.t('home.contact.phoneTitle')}</p>
-        <p class="fact__value"><a class="fact__phone" href={telHref}>{phoneDisplay}</a></p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- Angebot: in fünf Sekunden sehen, was es gibt – die Pizza groß, Pasta und Gaststube daneben -->
-  <section class="offer" aria-labelledby="offer-h">
-    <div class="wrap">
-      <h2 id="offer-h" class="h2" data-k="home.offer.h2">{r.t('home.offer.h2')}</h2>
-      <ul class="offer__list">
-        {
-          offer.map((o, i) => (
-            <li class:list={['tile', i === 0 && 'tile--lead']}>
-              <Photo
-                slot={o.slot}
-                lang={lang}
-                class="tile__photo"
-                sizes={i === 0 ? '(min-width: 1280px) 690px, (min-width: 1024px) 56vw, 100vw' : '(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 50vw'}
-              />
-              <h3 class="tile__title">
-                <a href={o.href} data-k={`home.offer.${o.key}.title`}>
-                  {r.t(`home.offer.${o.key}.title` as 'home.offer.pizza.title')}
-                </a>
-              </h3>
-              <p class="tile__text" data-k={`home.offer.${o.key}.text`}>{o.text}</p>
-            </li>
-          ))
-        }
-      </ul>
+        <p class="bon__foot" data-k="home.today.note">{r.t('home.today.note')}</p>
+      </aside>
     </div>
   </section>
 
-  <!-- Am Ofen: Schiefer-Band mit Holzofen und „So bestellen Sie online“ -->
-  <div class="slate oven-band">
-    <section class="wrap oven" aria-labelledby="oven-h">
-      <h2 id="oven-h" class="h2-slate" data-k="home.oven.h2" set:html={r.h('home.oven.h2')} />
-      <p class="oven__text" data-k="home.oven.text" set:html={r.h('home.oven.text')} />
-      {ovenPhoto && <Photo slot="ofen.feuer" lang={lang} class="oven__photo" sizes="(min-width: 1024px) 40vw, 100vw" />}
+  <!-- Laufband wie ein Aufkleber über der Kante: was es gibt (dieselben Angaben stehen weiter unten als Text) -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {
+        [0, 1].map(() => (
+          <span class="ticker__set">
+            {ticker.map((item) => (
+              <>
+                <span>{item}</span>
+                <Scribble name="star" />
+              </>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Packpapier: das Angebot als aufgeklebte Abzüge, darunter die Speisekarte als Blatt -->
+  <div class="kraft kraft--first">
+    <section class="offer" aria-labelledby="offer-h">
+      <div class="wrap">
+        <h2 id="offer-h" class="poster-h2" data-k="home.offer.h2">{r.t('home.offer.h2')}</h2>
+        <ul class="collage">
+          {
+            offer.map((o, i) => (
+              <li class:list={['print', `print--${i + 1}`]}>
+                <div class="print__frame">
+                  <Photo
+                    slot={o.slot}
+                    lang={lang}
+                    class="print__photo"
+                    sizes={i === 0 ? '(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 92vw' : '(min-width: 1280px) 440px, (min-width: 1024px) 34vw, 92vw'}
+                  />
+                </div>
+                <h3 class="print__title">
+                  <a href={o.href} data-k={`home.offer.${o.key}.title`}>
+                    {r.t(`home.offer.${o.key}.title` as 'home.offer.pizza.title')}
+                  </a>
+                </h3>
+                <p class="print__text" data-k={`home.offer.${o.key}.text`}>{o.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </section>
+
+    <section class="menu-ex" aria-labelledby="menu-h">
+      <div class="wrap menu-ex__grid">
+        <div class="menu-ex__head">
+          <h2 id="menu-h" class="poster-h2" data-k="home.menu.h2">{r.t('home.menu.h2')}</h2>
+          <p class="hand-note menu-ex__note" data-k="order.choose.wishHint">{r.t('order.choose.wishHint')}</p>
+          <Scribble name="arrow" class="menu-ex__arrow" />
+          <p class="menu-ex__link">
+            <a class="btn btn-secondary" href={path(lang, 'menu')} data-k="home.menu.link">{r.t('home.menu.link')}</a>
+          </p>
+        </div>
+        <div class="sheet menu-sheet">
+          {hasExampleData && isPreview && <p class="example-note">{r.t('menu.exampleNotice')}</p>}
+          <ul class="dishes">
+            {houseSpecials.map((d) => <DishItem dish={d} lang={lang} hideHouse />)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Das echte Foto der Gaststube mit dem Holzofen, groß; darauf ein handschriftlicher Hinweis auf den Ofen -->
+  <section class="oven" aria-labelledby="oven-h">
     {
-      online && (
-        <section class="wrap howto" aria-labelledby="howto-h">
-          <div class="howto__grid">
-            <div class="howto__drawing">
-              <OvenArch title={r.t('home.howto.drawingTitle')} />
+      hasRoom && (
+        <div class="oven__media">
+          <Photo slot={roomSlot} lang={lang} class="oven__photo" sizes="100vw" position="40% 30%" />
+          {roomSlot === 'stuff.innen' && (
+            <p class="oven__note" data-k="home.oven.photoNote">
+              <span class="hand">{r.t('home.oven.photoNote')}</span>
+              <Scribble name="arrow-down" />
+            </p>
+          )}
+        </div>
+      )
+    }
+    <div class="wrap oven__text">
+      <h2 id="oven-h" class="poster-h2" data-k="home.oven.h2" set:html={r.h('home.oven.h2')} />
+      <p data-k="home.oven.text" set:html={r.h('home.oven.text')} />
+    </div>
+  </section>
+
+  {
+    online && (
+      <section class="howto on-red" aria-labelledby="howto-h">
+        <div class="wrap howto__grid">
+          <div class="howto__drawing">
+            <OvenArch title={r.t('home.howto.drawingTitle')} />
+          </div>
+          <div class="howto__body">
+            <h2 id="howto-h" class="poster-h2" data-k="home.howto.h2">{r.t('home.howto.h2')}</h2>
+            <ol class="steps reveal-steps" data-reveal data-list="home.howto.steps">
+              {list(lang, 'home.howto.steps').map((s, i) => (
+                <li data-i={i}>
+                  <span class="steps__n" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3 class="steps__title" data-k={`home.howto.steps.${i}.title`}>{stripOpenPoints(s.title)}</h3>
+                    <p data-k={`home.howto.steps.${i}.text`} set:html={r.raw(s.text)} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p class="howto__cta">
+              <a class="btn btn-primary" href={path(lang, 'order')} data-k="home.howto.cta">{r.t('home.howto.cta')}</a>
+            </p>
+            <p class="small howto__note" data-k="home.howto.note" set:html={r.h('home.howto.note')} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Gaststube und Terrasse: Text und das echte Foto aus der Bar; Beim Vito nur mit bestätigten Angaben -->
+  <div class="kraft">
+    <section class="room" id="gaststube" aria-labelledby="room-h">
+      <div class="wrap room__grid">
+        <div class="room__text">
+          <h2 id="room-h" class="poster-h2" data-k="home.room.h2">{r.t('home.room.h2')}</h2>
+          {advent && <p class="hand-note room__advent" data-k="home.room.advent">{r.t('home.room.advent')}</p>}
+          <p class="lead room__lead" data-k="home.room.inside">{r.t('home.room.inside')}</p>
+          <p data-k="home.room.terrace">{r.t('home.room.terrace')}</p>
+          <p class="room__link">
+            <a class="btn btn-secondary" href={path(lang, 'table')} data-k="home.faq.linkTable">{r.t('home.faq.linkTable')}</a>
+          </p>
+        </div>
+        {
+          barPhoto && (
+            <div class="print print--room">
+              <div class="print__frame">
+                <Photo slot="bar.wein" lang={lang} class="print__photo" sizes="(min-width: 1024px) 52vw, 92vw" />
+              </div>
             </div>
-            <div>
-              <h2 id="howto-h" class="h2-slate h2-slate--sm" data-k="home.howto.h2">{r.t('home.howto.h2')}</h2>
-              <ol class="steps reveal-steps" data-reveal data-list="home.howto.steps">
-                {list(lang, 'home.howto.steps').map((s, i) => (
-                  <li data-i={i}>
-                    <span class="steps__n" aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <h3 class="h3" data-k={`home.howto.steps.${i}.title`}>{stripOpenPoints(s.title)}</h3>
-                      <p data-k={`home.howto.steps.${i}.text`} set:html={r.raw(s.text)} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p class="howto__cta">
-                <a class="btn btn-primary" href={path(lang, 'order')} data-k="home.howto.cta">{r.t('home.howto.cta')}</a>
-              </p>
-              <p class="small howto__note" data-k="home.howto.note" set:html={r.h('home.howto.note')} />
+          )
+        }
+      </div>
+    </section>
+
+    {
+      showFamily && (
+        <section class="wrap family" aria-labelledby="family-h">
+          <div class:list={['family__grid', familyPhoto && 'has-photo']}>
+            <div class="family__text">
+              <h2 id="family-h" class="poster-h2" data-k="home.family.h2">{r.t('home.family.h2')}</h2>
+              <p class="lead" data-k="home.family.text" set:html={r.h('home.family.text')} />
+              <ul class="people" data-list="home.family.people">
+                {people.map((p, i) => <li data-i={i} data-k={`home.family.people.${i}`} set:html={r.raw(p)} />)}
+              </ul>
+              {!familyPhoto && isPreview && <p class="small muted" set:html={r.h('home.family.photoMissing')} />}
             </div>
+            {familyPhoto && <Photo slot="familie" lang={lang} sizes="(min-width: 900px) 40vw, 100vw" />}
           </div>
         </section>
       )
     }
   </div>
 
-  <!-- Aus der Speisekarte -->
-  <section class="band-stone menu-ex" aria-labelledby="menu-h">
-    <div class="wrap menu-ex__grid">
-      <div class="menu-ex__head">
-        <h2 id="menu-h" class="h2" data-k="home.menu.h2">{r.t('home.menu.h2')}</h2>
-        <p class="menu-ex__link">
-          <a class="link" href={path(lang, 'menu')} data-k="home.menu.link">{r.t('home.menu.link')}</a>
-        </p>
-        {hasExampleData && isPreview && <p class="example-note">{r.t('menu.exampleNotice')}</p>}
-      </div>
-      <ul class="dishes">
-        {houseSpecials.map((d) => <DishItem dish={d} lang={lang} hideHouse />)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- Gaststube und Terrasse: das echte Foto der Stube -->
-  <section class="room" id="gaststube" aria-labelledby="room-h">
-    <div class="wrap room__grid">
-      <div class="room__text">
-        <h2 id="room-h" class="h2" data-k="home.room.h2">{r.t('home.room.h2')}</h2>
-        {advent && <p class="room__advent" data-k="home.room.advent">{r.t('home.room.advent')}</p>}
-        <p class="lead room__lead" data-k="home.room.inside">{r.t('home.room.inside')}</p>
-        <p data-k="home.room.terrace">{r.t('home.room.terrace')}</p>
-        <p class="room__link">
-          <a class="link" href={path(lang, 'table')} data-k="home.faq.linkTable">{r.t('home.faq.linkTable')}</a>
-        </p>
-      </div>
-      {hasRoom && <Photo slot={roomSlot} lang={lang} class="room__photo" sizes="(min-width: 1024px) 60vw, 100vw" />}
-    </div>
-  </section>
-
-  <!-- Beim Vito: nur mit bestätigten Angaben (Vorschau: markiert) -->
-  {
-    showFamily && (
-      <section class="wrap family" aria-labelledby="family-h">
-        <div class:list={['family__grid', familyPhoto && 'has-photo']}>
-          <div class="family__text">
-            <h2 id="family-h" class="h2" data-k="home.family.h2">{r.t('home.family.h2')}</h2>
-            <p class="lead" data-k="home.family.text" set:html={r.h('home.family.text')} />
-            <ul class="people" data-list="home.family.people">
-              {people.map((p, i) => <li data-i={i} data-k={`home.family.people.${i}`} set:html={r.raw(p)} />)}
-            </ul>
-            {!familyPhoto && isPreview && <p class="small muted" set:html={r.h('home.family.photoMissing')} />}
-          </div>
-          {familyPhoto && <Photo slot="familie" lang={lang} sizes="(min-width: 900px) 40vw, 100vw" />}
-        </div>
-      </section>
-    )
-  }
-
-  <!-- Häufige Fragen -->
-  <section class="band-stone faq" aria-labelledby="faq-h">
+  <!-- Häufige Fragen auf Rot -->
+  <section class="faq on-red" aria-labelledby="faq-h">
     <div class="wrap faq__grid">
       <div class="faq__head">
-        <h2 id="faq-h" class="h2" data-k="home.faq.h2">{r.t('home.faq.h2')}</h2>
+        <h2 id="faq-h" class="poster-h2" data-k="home.faq.h2">{r.t('home.faq.h2')}</h2>
         <p class="faq__more" data-k="home.faq.more" set:html={r.h('home.faq.more', {}, { phone: `<a class="link" href="${telHref}">${phoneDisplay}</a>` })} />
       </div>
       <Faq lang={lang} />
     </div>
   </section>
 
-  <!-- Kontakt, Öffnungszeiten, Tischanfrage -->
-  <section class="wrap contact" id="kontakt" aria-labelledby="contact-h">
-    <h2 id="contact-h" class="h2" data-k="home.contact.h2">{r.t('home.contact.h2')}</h2>
-    <div class="contact__grid">
-      <div class="contact__where">
-        <h3 data-k="home.contact.addressTitle">{r.t('home.contact.addressTitle')}</h3>
-        <address data-module="business">
-          La Belle Vallée<br />
-          <span>{b.street.value}</span>{isPreview && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise der Straße]')} />}<br />
-          L-{b.postalCode.value} {b.locality.value}
-        </address>
-        <p>
-          <a class="link" href={`https://www.google.com/maps/dir/?api=1&destination=${b.geo.value.lat},${b.geo.value.lng}`} target="_blank" rel="noopener">
-            <span data-k="home.contact.directions">{r.t('home.contact.directions')}</span>
-            <span class="sr-only"> {r.t('a11y.newTab')}</span>
-          </a>
-        </p>
-        <MapSketch lang={lang} />
-        <h3 data-k="home.contact.phoneTitle">{r.t('home.contact.phoneTitle')}</h3>
-        <p><a class="link contact__phone" href={telHref}>{phoneDisplay}</a></p>
-        <p class="muted" data-k="home.contact.dogs">{r.t('home.contact.dogs')}</p>
+  <!-- Kontakt, Öffnungszeiten, Tischanfrage auf Packpapier; das Formular auf einem Blatt -->
+  <div class="kraft kraft--last">
+    <section class="wrap contact" id="kontakt" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="poster-h2" data-k="home.contact.h2">{r.t('home.contact.h2')}</h2>
+      <div class="contact__grid">
+        <div class="contact__where">
+          <h3 data-k="home.contact.addressTitle">{r.t('home.contact.addressTitle')}</h3>
+          <address data-module="business">
+            La Belle Vallée<br />
+            <span>{b.street.value}</span>{isPreview && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise der Straße]')} />}<br />
+            L-{b.postalCode.value} {b.locality.value}
+          </address>
+          <p>
+            <a class="link" href={`https://www.google.com/maps/dir/?api=1&destination=${b.geo.value.lat},${b.geo.value.lng}`} target="_blank" rel="noopener">
+              <span data-k="home.contact.directions">{r.t('home.contact.directions')}</span>
+              <span class="sr-only"> {r.t('a11y.newTab')}</span>
+            </a>
+          </p>
+          <MapSketch lang={lang} />
+          <h3 data-k="home.contact.phoneTitle">{r.t('home.contact.phoneTitle')}</h3>
+          <p><a class="contact__phone" href={telHref}>{phoneDisplay}</a></p>
+          <p class="hand-note contact__dogs" data-k="home.contact.dogs">{r.t('home.contact.dogs')}</p>
+        </div>
+        <div id="zeiten" class="contact__hours">
+          <h3 data-k="home.contact.hoursTitle">{r.t('home.contact.hoursTitle')}</h3>
+          <HoursTable lang={lang} caption={false} />
+        </div>
+        <div class="sheet form-panel" id="tisch">
+          <h3 class="sheet__title" data-k="home.contact.formTitle">{r.t('home.contact.formTitle')}</h3>
+          <p class="muted" data-k="table.intro">{r.t('table.intro')}</p>
+          <TableForm lang={lang} />
+        </div>
       </div>
-      <div id="zeiten" class="contact__hours">
-        <h3 data-k="home.contact.hoursTitle">{r.t('home.contact.hoursTitle')}</h3>
-        <HoursTable lang={lang} caption={false} />
-      </div>
-      <div class="panel form-panel">
-        <h3 class="h3" data-k="home.contact.formTitle">{r.t('home.contact.formTitle')}</h3>
-        <p class="muted" data-k="table.intro">{r.t('table.intro')}</p>
-        <TableForm lang={lang} />
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <MobileBar slot="after" lang={lang} />
 </Base>

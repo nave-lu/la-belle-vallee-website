@@ -3,6 +3,8 @@
  * Foto mit Foto-Platz (data-photo für den Admin), AVIF/WebP in mehreren Breiten, Unschärfe-Platzhalter,
  * gemeinsames Grading über .foto (Briefing F). Stock- und noch nicht freigegebene Fotos tragen in der Vorschau
  * ein kleines Schild oben links (kurz sichtbar, der ganze Satz für Screenreader; ausblendbar über den Vorschau-Schalter).
+ * cutout: freigestelltes Foto mit Transparenz (AVIF/WebP mit Alpha, PNG als Rückfall), ohne Unschärfe-Fläche und ohne Rahmen.
+ * decorative: alt="" (das Bild wiederholt nur, was daneben steht).
  */
 import { Picture } from 'astro:assets';
 import { photo as resolve, lqip, photoWidths, type PhotoSlot } from '@/lib/photos';
@@ -17,27 +19,29 @@ interface Props {
   priority?: boolean;
   class?: string;
   position?: string;
+  cutout?: boolean;
+  decorative?: boolean;
 }
-const { slot, lang, sizes, priority = false, class: cls, position = 'center' } = Astro.props;
+const { slot, lang, sizes, priority = false, class: cls, position = 'center', cutout = false, decorative = false } = Astro.props;
 const p = resolve(slot, lang);
-const preview = p ? await lqip(p.path) : '';
+const preview = p && !cutout ? await lqip(p.path) : '';
 const widths = p ? photoWidths(p.img) : [];
 ---
 {
   p && (
-    <figure class:list={['foto', cls]} data-photo={slot}>
-      <span class="foto-lqip" aria-hidden="true" style={`background-image:url(${preview});background-position:${position}`} />
+    <figure class:list={[cutout ? 'cutout' : 'foto', cls]} data-photo={slot}>
+      {!cutout && <span class="foto-lqip" aria-hidden="true" style={`background-image:url(${preview});background-position:${position}`} />}
       <Picture
         src={p.img}
         widths={widths}
         sizes={sizes}
         formats={['avif', 'webp']}
-        fallbackFormat="jpg"
-        alt={p.alt}
+        fallbackFormat={cutout ? 'png' : 'jpg'}
+        alt={decorative ? '' : p.alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}
         decoding={priority ? 'sync' : 'async'}
-        style={`object-position:${position};position:relative`}
+        style={cutout ? undefined : `object-position:${position};position:relative`}
       />
       {isPreview && p.source && (
         <span class="foto-badge" data-open-badge title={t(lang, p.source === 'stock' ? 'photo.stock' : 'photo.client')}>

@@ -123,7 +123,7 @@ const de = {
         'Pizza aus dem handgemauerten Holzofen in Fouhren bei Vianden. Essen Sie in der Gaststube oder bestellen Sie online und sehen Sie, wann Ihre Pizza fertig ist.',
     },
     hero: {
-      h1: 'Pizza aus dem Holzofen, in Fouhren.',
+      h1: 'Pizza aus dem *Holzofen,* in Fouhren.',
       lead: 'Jede Pizza kommt bei uns in den handgemauerten Holzofen. Essen Sie in der Gaststube oder auf der Terrasse – oder bestellen Sie online und sehen Sie, wann Ihre Pizza fertig ist.',
       photoAlt: 'Eine Pizza Margherita auf einem Holzbrett vor dem brennenden Holzofen',
     },
@@ -136,6 +136,8 @@ const de = {
       soon: 'Online-Bestellung kommt bald. Bis dahin: rufen Sie an, {phone}.',
       menuLink: 'Speisekarte ansehen',
     },
+    /** Laufband unter dem Hero: nur Angebot und bestätigte Merkmale, keine Zeiten (die kommen aus der Datenquelle) */
+    ticker: ['Pizza aus dem Holzofen', 'Pasta und Lasagne', 'Zum Mitnehmen', 'Karte und bar', 'Hunde dürfen mit rein', 'Kleine Terrasse'],
     offer: {
       h2: 'Was es bei uns gibt',
       pizza: { title: 'Pizza aus dem Holzofen', text: 'Margherita, Capricciosa, Scampi, Vegetarienne und mehr – Sonderwünsche macht der Chef, wenn es geht.' },
@@ -148,6 +150,7 @@ const de = {
     oven: {
       h2: '*Vier* Minuten im Holzofen.',
       text: 'So lange braucht eine Pizza in unserem Ofen, je nach Belag ein paar Sekunden mehr oder weniger. Der Ofen ist von Hand gemauert und wird mit Holz geheizt – deshalb bekommt der Rand seine Blasen und der Boden bleibt knusprig.',
+      photoNote: 'Unser Holzofen',
       photoAlt: 'Der Holzofen der Gaststube, mit dunklen Steinplatten verkleidet: Feuer in der Öffnung, darunter das Brennholz',
     },
     menu: {

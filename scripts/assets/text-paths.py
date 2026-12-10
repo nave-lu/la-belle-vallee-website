@@ -13,7 +13,6 @@ from fontTools.pens.transformPen import TransformPen
 
 FONTS = {
     'bodoni': 'public/fonts/bodoni-moda.woff2',
-    'bodoni-italic': 'public/fonts/bodoni-moda-italic.woff2',
     'schibsted': 'public/fonts/schibsted-grotesk.woff2',
 }
 cache = {}
@@ -31,8 +30,7 @@ def font(name, wght, opsz):
         cache[key] = instantiateVariableFont(f, loc) if loc else f
     return cache[key]
 
-# Bodoni Moda zeichnet Binde- und Gedankenstriche als Haarlinie; wie auf der Website (unicode-range in
-# global.css) kommen sie aus Schibsted Grotesk.
+# Bodoni Moda zeichnet Binde- und Gedankenstriche als Haarlinie; sie kommen deshalb aus Schibsted Grotesk.
 DASHES = {0x2D, 0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212}
 
 out = {}

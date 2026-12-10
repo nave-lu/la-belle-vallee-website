@@ -97,7 +97,7 @@ const fr: Dict = {
         'Pizza cuite au four à bois maçonné à la main, à Fouhren près de Vianden. Mangez en salle ou commandez en ligne et voyez à quel moment votre pizza sera prête.',
     },
     hero: {
-      h1: 'Pizza au feu de bois, à Fouhren.',
+      h1: 'Pizza au *feu de bois,* à Fouhren.',
       lead: 'Chaque pizza passe chez nous dans le four à bois maçonné à la main. Mangez en salle ou en terrasse – ou commandez en ligne et voyez quand votre pizza sera prête.',
       photoAlt: 'Une pizza margherita sur une planche en bois devant le four à bois allumé',
     },
@@ -110,6 +110,7 @@ const fr: Dict = {
       soon: 'La commande en ligne arrive bientôt. D’ici là : appelez-nous au {phone}.',
       menuLink: 'Voir la carte',
     },
+    ticker: ['Pizza au feu de bois', 'Pâtes et lasagnes', 'À emporter', 'Carte et espèces', 'Chiens bienvenus', 'Petite terrasse'],
     offer: {
       h2: 'Ce que nous proposons',
       pizza: { title: 'Pizza au feu de bois', text: 'Margherita, capricciosa, scampi, végétarienne et bien d’autres – le chef réalise vos envies quand c’est possible.' },
@@ -122,6 +123,7 @@ const fr: Dict = {
     oven: {
       h2: '*Quatre* minutes au four à bois.',
       text: 'C’est le temps qu’il faut à une pizza dans notre four, quelques secondes de plus ou de moins selon la garniture. Le four est maçonné à la main et chauffé au bois – c’est pour cela que la croûte gonfle et que le fond reste croustillant.',
+      photoNote: 'Notre four à bois',
       photoAlt: 'Le four à bois de la salle, habillé de pierre sombre, avec le feu dans sa bouche et le bois empilé dessous',
     },
     menu: {

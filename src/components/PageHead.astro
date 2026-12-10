@@ -1,5 +1,8 @@
 ---
-/** Kopf der Unterseiten: Brotkrumen, H1, Einleitung, optional Foto rechts randlos */
+/**
+ * Kopf der Unterseiten auf Tomatenrot (vierte Runde): Brotkrumen, H1 in Plakatschrift, Einleitung,
+ * optional ein Foto als aufgeklebter Abzug rechts. Darunter reißt das Papier der Seite in das Rot hinein.
+ */
 import Photo from './Photo.astro';
 import { renderer } from '@/lib/render';
 import { trail } from '@/lib/seo';
@@ -20,8 +23,8 @@ const r = renderer(lang);
 const crumbs = trail(lang, page);
 const hasPhoto = !!photo && !!resolvePhoto(photo, lang);
 ---
-<div class="wrap page-head">
-  <div class:list={['page-head__grid', hasPhoto && 'has-photo']}>
+<div class="page-head on-red">
+  <div class:list={['wrap', 'page-head__grid', hasPhoto && 'has-photo']}>
     <div>
       {
         crumbs.length > 0 && (
@@ -38,6 +41,14 @@ const hasPhoto = !!photo && !!resolvePhoto(photo, lang);
       {leadKey && <p class="lead" data-k={leadKey} set:html={r.h(leadKey)} />}
       <slot />
     </div>
-    {hasPhoto && photo && <Photo slot={photo} lang={lang} sizes="(min-width: 900px) 42vw, 100vw" priority />}
+    {
+      hasPhoto && photo && (
+        <div class="print page-head__print">
+          <div class="print__frame">
+            <Photo slot={photo} lang={lang} class="print__photo" sizes="(min-width: 900px) 36vw, 92vw" priority />
+          </div>
+        </div>
+      )
+    }
   </div>
 </div>

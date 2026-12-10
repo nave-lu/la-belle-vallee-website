@@ -1,0 +1,22 @@
+---
+/**
+ * Handgezeichnete Striche (Pfeil, Unterstrich, Kringel, Sternchen) als SVG-Pfade mit leicht unruhiger Linie,
+ * wie mit dem Filzstift auf den Karton gezogen. Rein dekorativ (aria-hidden), Farbe über currentColor.
+ */
+interface Props {
+  name: 'arrow' | 'arrow-down' | 'underline' | 'loop' | 'star';
+  class?: string;
+}
+const { name, class: cls } = Astro.props;
+const shapes = {
+  arrow: { box: '0 0 120 80', d: ['M6 12c18-7 44-6 63 6 12 8 20 18 25 31', 'M80 44.5l15 6.5 3.5-15.5'] },
+  'arrow-down': { box: '0 0 70 110', d: ['M38 6c-17 14-24 32-19 52 3 13 10 24 18 34', 'M24 84l14 11 9-16'] },
+  underline: { box: '0 0 240 22', d: ['M4 15c34-7 70-10 110-8 40 1.5 78 3 122-6'] },
+  loop: { box: '0 0 120 90', d: ['M64 8C34 6 9 22 8 44c-1 23 26 38 56 37 30-1 50-17 49-38-1-19-22-33-50-34-9 0-17 2-24 5'] },
+  star: { box: '0 0 24 24', d: ['M12 2.5v19', 'M3.2 7.2l17.4 9.6', 'M3.6 17l16.8-10.2'] },
+} as const;
+const s = shapes[name];
+---
+<svg class:list={['scribble', `scribble--${name}`, cls]} viewBox={s.box} aria-hidden="true" focusable="false">
+  {s.d.map((d) => <path d={d} />)}
+</svg>

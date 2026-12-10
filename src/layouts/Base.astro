@@ -115,12 +115,13 @@ const clientData = {
     <meta property="og:locale" content={LANG_META[lang].og} />
     {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANG_META[l].og} />)}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#CF3A26" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={withBase('/favicon-48.png')} sizes="48x48" type="image/png" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {lcpImg && preload && <link rel="preload" as="image" type="image/avif" imagesrcset={lcpImg.srcSet.attribute} imagesizes={preload.sizes} fetchpriority="high" />}
-    <link rel="preload" href={withBase('/fonts/bodoni-moda.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/anton.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/bodoni-moda-wortmarke.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('/fonts/schibsted-grotesk.woff2')} as="font" type="font/woff2" crossorigin />
     <meta name="bellevallee-build" content={buildTime} />
     <meta name="bellevallee-commit" content={buildCommit} />

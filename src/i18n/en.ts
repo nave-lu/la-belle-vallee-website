@@ -96,7 +96,7 @@ const en: Dict = {
         'Pizza from a hand-built wood-fired oven in Fouhren near Vianden. Eat in our dining room or order online and see exactly when your pizza will be ready.',
     },
     hero: {
-      h1: 'Pizza from the wood-fired oven, in Fouhren.',
+      h1: 'Pizza from the *wood-fired oven,* in Fouhren.',
       lead: 'Every pizza goes into our hand-built wood-fired oven. Eat in the dining room or on the terrace – or order online and see when your pizza will be ready.',
       photoAlt: 'A pizza margherita on a wooden board in front of the burning wood-fired oven',
     },
@@ -109,6 +109,7 @@ const en: Dict = {
       soon: 'Online ordering is coming soon. Until then: call us on {phone}.',
       menuLink: 'See the menu',
     },
+    ticker: ['Wood-fired pizza', 'Pasta and lasagne', 'Takeaway', 'Card and cash', 'Dogs welcome', 'Small terrace'],
     offer: {
       h2: 'What we serve',
       pizza: { title: 'Wood-fired pizza', text: 'Margherita, Capricciosa, Scampi, Vegetarienne and more – special requests whenever the kitchen can.' },
@@ -121,6 +122,7 @@ const en: Dict = {
     oven: {
       h2: '*Four* minutes in the wood-fired oven.',
       text: 'That’s how long a pizza takes in our oven, a few seconds more or less depending on the toppings. The oven is built by hand and fired with wood – that’s why the crust blisters and the base stays crisp.',
+      photoNote: 'Our wood-fired oven',
       photoAlt: 'The wood-fired oven in the dining room, clad in dark stone, with fire in its mouth and firewood stacked below',
     },
     menu: {

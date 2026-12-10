@@ -335,6 +335,40 @@ if (bar && hero && 'IntersectionObserver' in window) {
     }).observe(foot);
 }
 
+/* ---------------- Die eine Maus-Interaktion (Briefing C7, vierte Runde): die Pizza im Hero neigt sich zum Zeiger ----------------
+ * Nur mit Maus (hover und feiner Zeiger), gedrosselt mit requestAnimationFrame, nur über CSS-Variablen.
+ * Die Tomaten rücken ein wenig gegenläufig mit. Beim Verlassen des Hero federt alles zurück. */
+const tiltArt = document.querySelector<HTMLElement>('[data-tilt]')?.parentElement;
+if (
+  hero &&
+  tiltArt &&
+  matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+  let raf = 0;
+  let px = 0;
+  let py = 0;
+  const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+  hero.addEventListener('pointermove', (e) => {
+    px = e.clientX;
+    py = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = tiltArt.getBoundingClientRect();
+      const dx = clamp((px - (r.left + r.width / 2)) / (r.width / 2));
+      const dy = clamp((py - (r.top + r.height / 2)) / (r.height / 2));
+      tiltArt.style.setProperty('--ry', `${(dx * 9).toFixed(2)}deg`);
+      tiltArt.style.setProperty('--rx', `${(-dy * 7).toFixed(2)}deg`);
+      tiltArt.style.setProperty('--px', `${(-dx * 12).toFixed(1)}px`);
+      tiltArt.style.setProperty('--py', `${(-dy * 10).toFixed(1)}px`);
+    });
+  });
+  hero.addEventListener('pointerleave', () => {
+    for (const v of ['--rx', '--ry', '--px', '--py']) tiltArt.style.removeProperty(v);
+  });
+}
+
 /* ---------------- Vorschau: offene Punkte ein-/ausblenden ---------------- */
 const pill = document.querySelector<HTMLButtonElement>('[data-preview-toggle]');
 if (pill) {
