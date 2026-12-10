@@ -14,7 +14,7 @@ const r = renderer(lang);
 <section class="legend small" id={id} aria-labelledby={`${id}-h`}>
   <h2 id={`${id}-h`} class="h3" style="color:var(--color-tinte)" data-k="menu.allergensTitle">{r.t('menu.allergensTitle')}</h2>
   <p style="margin-top:6px" data-k="menu.allergensIntro">{r.t('menu.allergensIntro')}</p>
-  <ol>
+  <ol role="list">
     {ALLERGEN_KEYS.map((k) => <li data-k={`menu.allergens.${k}`}>{r.t(`menu.allergens.${k}`)}</li>)}
   </ol>
 </section>

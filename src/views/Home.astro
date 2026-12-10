@@ -64,13 +64,6 @@ const offer = [
   { key: 'pizza', slot: 'karte.pizza', href: `${path(lang, 'menu')}#pizza`, text: r.t('home.offer.pizza.text') },
   { key: 'pasta', slot: 'angebot.pasta', href: `${path(lang, 'menu')}#pasta`, text: r.t('home.offer.pasta.text') },
   { key: 'room', slot: 'angebot.gaststube', href: path(lang, 'table'), text: r.t('home.offer.room.text') },
-  {
-    key: 'takeaway',
-    slot: 'bestellen.tuete',
-    href: path(lang, 'order'),
-    text: online ? r.t('home.offer.takeaway.text', { phone: phoneDisplay }) : r.t('home.offer.takeaway.textOff', { phone: phoneDisplay }),
-    textKey: online ? 'home.offer.takeaway.text' : 'home.offer.takeaway.textOff',
-  },
 ] as const;
 ---
 <Base lang={lang} page="home" jsonld={[faqPage(lang, faqItems)]} preload={{ slot: 'hero.ofen', sizes: HERO_SIZES }}>
@@ -102,7 +95,7 @@ const offer = [
   <section class="facts" aria-label={r.t('home.today.h2')}>
     <ul class="wrap facts__list">
       <li class="fact">
-        <p class="fact__label" data-k="home.today.h2">{r.t('home.today.h2')}</p>
+        <p class="fact__label" data-k="home.contact.hoursTitle">{r.t('home.contact.hoursTitle')}</p>
         <StatusLine lang={lang} class="fact__value" />
       </li>
       <li class="fact">
@@ -126,31 +119,26 @@ const offer = [
     </ul>
   </section>
 
-  <!-- Angebot: in fünf Sekunden sehen, was es gibt – eine Reihe großer Fotos zum Wischen -->
+  <!-- Angebot: in fünf Sekunden sehen, was es gibt – die Pizza groß, Pasta und Gaststube daneben -->
   <section class="offer" aria-labelledby="offer-h">
-    <div class="wrap offer__head">
+    <div class="wrap">
       <h2 id="offer-h" class="h2" data-k="home.offer.h2">{r.t('home.offer.h2')}</h2>
-      <div class="shelf-nav" data-shelf-nav>
-        <button type="button" class="shelf-btn" data-dir="prev" aria-controls="offer-list" aria-label={r.t('a11y.shelfPrev')} aria-disabled="true">
-          <Icon name="chevron" />
-        </button>
-        <button type="button" class="shelf-btn" data-dir="next" aria-controls="offer-list" aria-label={r.t('a11y.shelfNext')}>
-          <Icon name="chevron" />
-        </button>
-      </div>
-    </div>
-    <div class="shelf" data-shelf>
-      <ul class="shelf__track" id="offer-list">
+      <ul class="offer__list">
         {
-          offer.map((o) => (
-            <li class="tile">
-              <Photo slot={o.slot} lang={lang} class="tile__photo" sizes="(min-width: 1024px) 380px, (min-width: 640px) 340px, 76vw" />
+          offer.map((o, i) => (
+            <li class:list={['tile', i === 0 && 'tile--lead']}>
+              <Photo
+                slot={o.slot}
+                lang={lang}
+                class="tile__photo"
+                sizes={i === 0 ? '(min-width: 1280px) 690px, (min-width: 1024px) 56vw, 100vw' : '(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 50vw'}
+              />
               <h3 class="tile__title">
-                <a href={o.href} data-k={`home.offer.${o.key}.title`} draggable="false">
+                <a href={o.href} data-k={`home.offer.${o.key}.title`}>
                   {r.t(`home.offer.${o.key}.title` as 'home.offer.pizza.title')}
                 </a>
               </h3>
-              <p class="tile__text" data-k={'textKey' in o ? o.textKey : `home.offer.${o.key}.text`}>{o.text}</p>
+              <p class="tile__text" data-k={`home.offer.${o.key}.text`}>{o.text}</p>
             </li>
           ))
         }

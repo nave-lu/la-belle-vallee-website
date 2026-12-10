@@ -41,8 +41,6 @@ const de = {
   a11y: {
     skip: 'Zum Inhalt springen',
     newTab: '(öffnet in neuem Tab)',
-    shelfPrev: 'Zurück',
-    shelfNext: 'Weiter',
     required: 'Pflichtfeld',
     optional: 'optional',
     breadcrumb: 'Sie sind hier',
@@ -145,7 +143,7 @@ const de = {
       pastaAlt: 'Ein Teller Lasagne mit Basilikum, dahinter die Auflaufform',
       room: { title: 'Essen in der Gaststube', text: 'Mit dem Holzofen mitten im Raum und einer kleinen Terrasse für den Sommer. Hunde dürfen mit rein.' },
       roomAlt: 'Helle Holztische und -stühle in der Gaststube, hinten die Theke mit den Weinflaschen',
-      takeaway: { title: 'Zum Mitnehmen', text: 'Online bestellen und sehen, wann Ihre Pizza fertig ist – oder anrufen: {phone}.', textOff: 'Bestellen Sie telefonisch unter {phone} und holen Sie Ihre Pizza bei uns ab.' },
+      takeaway: { title: 'Zum Mitnehmen' },
     },
     oven: {
       h2: '*Vier* Minuten im Holzofen.',
@@ -645,6 +643,7 @@ const de = {
   seal: {
     rating: '{rating} von 5 bei Google',
     count: '{count} Bewertungen',
+    asOf: 'Stand {date}',
   },
   photo: {
     missing: 'Foto folgt',

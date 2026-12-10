@@ -14,8 +14,6 @@ const en: Dict = {
   a11y: {
     skip: 'Skip to content',
     newTab: '(opens in a new tab)',
-    shelfPrev: 'Previous',
-    shelfNext: 'Next',
     required: 'required',
     optional: 'optional',
     breadcrumb: 'You are here',
@@ -118,7 +116,7 @@ const en: Dict = {
       pastaAlt: 'A plate of lasagne with basil, the baking dish behind it',
       room: { title: 'Eat in our dining room', text: 'With the wood-fired oven in the middle of the room and a small terrace for summer. Dogs are welcome.' },
       roomAlt: 'Light wooden tables and chairs in the dining room, with the bar and its wine bottles behind',
-      takeaway: { title: 'Takeaway', text: 'Order online and see when your pizza will be ready – or call {phone}.', textOff: 'Order by phone on {phone} and pick up your pizza from us.' },
+      takeaway: { title: 'Takeaway' },
     },
     oven: {
       h2: '*Four* minutes in the wood-fired oven.',
@@ -618,6 +616,7 @@ const en: Dict = {
   seal: {
     rating: '{rating} out of 5 on Google',
     count: '{count} reviews',
+    asOf: 'as of {date}',
   },
   photo: {
     missing: 'Photo coming',

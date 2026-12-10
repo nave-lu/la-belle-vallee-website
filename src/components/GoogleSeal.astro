@@ -1,11 +1,13 @@
 ---
 /**
  * Google-Bewertung als kleines Siegel mit Link (Redesign 10.12.2026, Freigabe Nave).
- * Zahl und Anzahl aus business.googleRating (eine Quelle). Keine Bewertungstexte, kein AggregateRating im JSON-LD.
+ * Zahl und Anzahl aus business.googleRating (eine Quelle), mit dem Datum der Erhebung (Standard 2: externe Daten zeigen, wie frisch sie sind).
+ * Keine Bewertungstexte, kein AggregateRating im JSON-LD.
  * Sterne als gezeichnetes SVG, teilweise gefüllt nach Wert; die Bedeutung steht zusätzlich im Text.
  */
 import { business } from '@/data/business';
 import { renderer } from '@/lib/render';
+import { longDate } from '@/lib/format';
 import type { Lang } from '@/i18n/config';
 
 interface Props {
@@ -42,6 +44,7 @@ const uid = `seal-${tone}`;
   <span class="seal__text">
     <strong data-k="seal.rating">{r.t('seal.rating', { rating })}</strong>
     <span data-k="seal.count">{r.t('seal.count', { count })}</span>
+    <small class="seal__date" data-k="seal.asOf">{r.t('seal.asOf', { date: longDate(lang, g.asOf) })}</small>
   </span>
   <span class="sr-only">{r.t('a11y.newTab')}</span>
 </a>

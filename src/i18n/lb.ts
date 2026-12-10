@@ -17,8 +17,6 @@ const lb: Dict = {
   a11y: {
     skip: 'Direkt bei den Inhalt',
     newTab: '(geet an engem neien Tab op)',
-    shelfPrev: 'Zréck',
-    shelfNext: 'Weider',
     required: 'Pflichtfeld',
     optional: 'fakultativ',
     breadcrumb: 'Dir sidd hei',
@@ -121,7 +119,7 @@ const lb: Dict = {
       pastaAlt: 'En Teller Lasagne mat Basilikum, hannendrun d’Form',
       room: { title: 'Iessen an der Stuff', text: 'Mam Holzuewen an der Mëtt vun der Stuff an enger klenger Terrass fir de Summer. Hunn däerfe mat eran.' },
       roomAlt: 'Hell Holzdëscher an -still an der Stuff, hannendrun d’Theek mat de Wäifläschen',
-      takeaway: { title: 'Zum Matuhuelen', text: 'Online bestellen a gesinn, wéini Är Pizza prett ass – oder uruffen: {phone}.', textOff: 'Bestellt um Telefon um {phone} an huelt Är Pizza bei eis of.' },
+      takeaway: { title: 'Zum Matuhuelen' },
     },
     oven: {
       h2: '*Véier* Minutten am Holzuewen.',
@@ -621,6 +619,7 @@ const lb: Dict = {
   seal: {
     rating: '{rating} vu 5 op Google',
     count: '{count} Bewäertungen',
+    asOf: 'Stand {date}',
   },
   photo: {
     missing: 'Foto kënnt nach',
