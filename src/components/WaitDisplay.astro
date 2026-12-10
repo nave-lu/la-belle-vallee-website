@@ -12,8 +12,10 @@ import type { Lang } from '@/i18n/config';
 interface Props {
   lang: Lang;
   dark?: boolean;
+  /** false für eine zweite, gleichzeitig sichtbare Anzeige (sonst doppelte Ansage) */
+  live?: boolean;
 }
-const { lang, dark = false } = Astro.props;
+const { lang, dark = false, live = true } = Astro.props;
 const r = renderer(lang);
 ---
 {
@@ -22,7 +24,7 @@ const r = renderer(lang);
       <span class="wait__line" data-k="home.today.soon">{r.t('home.today.soon', { phone: phoneDisplay })}</span>
     </p>
   ) : (
-    <div class:list={['wait', dark && 'on-dark']} data-wait data-module="ofen" aria-live="polite">
+    <div class:list={['wait', dark && 'on-dark']} data-wait data-module="ofen" aria-live={live ? 'polite' : undefined}>
       <p class="wait__line">
         <span data-wait-line>{r.t('wait.noscript')}</span>
         {demoEnabled && <span class="demo-chip">{r.t('wait.demo')}</span>}

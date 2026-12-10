@@ -116,7 +116,9 @@ async function init(page: HTMLElement) {
       g.style.opacity = p.hidden ? '0' : '1';
       const c = g.querySelector('circle');
       if (c && p.kind === 'oven') {
-        c.setAttribute('fill', '#F07E48');
+        c.setAttribute('fill', '#F1E7DA');
+        c.setAttribute('stroke', '#E8703A');
+        c.setAttribute('stroke-width', '2');
         c.setAttribute('r', '16');
       }
     }

@@ -44,7 +44,14 @@ export const PHOTO_SLOTS = {
     stockAllowed: true,
     where: 'Startseite, Hero',
   },
-  'ofen.feuer': { file: null, altKey: 'home.oven.photoAlt', source: null, stockAllowed: true, where: 'Startseite, Holzofen' },
+  'ofen.feuer': {
+    // Ausschnitt aus dem Gaststuben-Foto des Kunden (visitluxembourg), bis zum Fotoshooting
+    file: 'holzofen-schiefer-glut.jpg',
+    altKey: 'home.oven.photoAlt',
+    source: 'client',
+    stockAllowed: true,
+    where: 'Startseite, Holzofen',
+  },
   'karte.pizza': {
     file: 'pizza-holzbrett-tomaten-rosmarin.jpg',
     altKey: 'menu.photoAlt',
@@ -64,7 +71,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.offer.roomAlt',
     source: 'client',
     stockAllowed: false,
-    where: 'Startseite, Angebot Gaststube',
+    where: 'Startseite, Gaststube',
   },
   familie: { file: null, altKey: 'home.family.photoAlt', source: null, stockAllowed: false, where: 'Startseite, Beim Vito' },
   'stuff.innen': {
@@ -72,7 +79,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.room.insideAlt',
     source: 'client',
     stockAllowed: false,
-    where: 'Startseite, Gaststube',
+    where: 'Startseite, Angebot Gaststube',
   },
   terrass: { file: null, altKey: 'home.room.terraceAlt', source: null, stockAllowed: false, where: 'Startseite, Gaststube' },
   advent: { file: null, altKey: 'home.room.adventAlt', source: null, stockAllowed: false, where: 'Startseite, Gaststube (Advent)' },
@@ -126,7 +133,10 @@ export function photo(slot: PhotoSlot, lang: Lang): ResolvedPhoto | null {
 }
 
 /** Breiten für srcset (Standard 6): nie größer als das Original */
-export const photoWidths = (img: ImageMetadata) => [480, 768, 1080, 1440, 1920, 2400].filter((w) => w <= img.width);
+export const photoWidths = (img: ImageMetadata) => [
+  ...[480, 768, 1080, 1440, 1920, 2400].filter((w) => w < img.width),
+  img.width,
+];
 
 /** Farbiger Unschärfe-Platzhalter (Standard 6), beim Build berechnet */
 const lqipCache = new Map<string, string>();

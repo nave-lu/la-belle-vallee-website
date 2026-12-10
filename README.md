@@ -93,7 +93,7 @@ Gebaut wird mit `SITE_HOST=static` und `SITE_BASE=/la-belle-vallee-website/`: Al
 
 | Build | Schalter |
 |---|---|
-| Vorschau (`SITE_ENV=preview`) | `noindex`; Demo-Bestellung (`ordering.mode = demo`); Beispieldaten der Karte mit „Beispielpreis“; Platzhalter-Fotos mit Abzeichen; Sektion „Beim Vito“ mit Markierung |
+| Vorschau (`SITE_ENV=preview`) | `noindex`; Demo-Bestellung (`ordering.mode = demo`); Beispieldaten der Karte mit „Beispielpreis“; Fotos mit kleiner Herkunftszeile (Stock / Freigabe offen); Sektion „Beim Vito“ mit Markierung |
 | Live (`SITE_ENV=live`) | indexierbar; Bestellseite zeigt die Karte mit „Online-Bestellung kommt bald“ (`ordering.mode = off`); kein Demo-Code, keine Beispieldaten, keine Markierungen; „Beim Vito“ ausgeblendet, bis Inhalte bestätigt sind |
 
 ## Inhalte ändern
@@ -118,12 +118,14 @@ Die Wartezeit-Formel (`src/lib/ofen.ts`, `estimateQueue()`) geht so:
 
 ## Bilder ersetzen
 
-Zurzeit zeigen alle Foto-Plätze gezeichnete Platzhalter (keine Stockfotos). Die Liste mit Motiv und Quelle steht in `OFFENE-PUNKTE.md`, Abschnitt 6.
+Zurzeit: zwei echte Fotos des Restaurants (visitluxembourg, Freigabe des Kunden offen) und vier Stockfotos von Unsplash.
+Liste mit Foto-Platz, Motiv und was fehlt: `OFFENE-PUNKTE.md`, Abschnitt 6; Herkunft und Lizenz: `src/assets/CREDITS.md`.
 
 1. Foto des Kunden nach dem Motiv benennen (`holzofen-glut-schieber.jpg`) und nach `src/assets/photos/` legen.
-2. In `src/lib/photos.ts` beim Foto-Platz `file` auf die neue Datei setzen und `placeholder: false`.
+2. In `src/lib/photos.ts` beim Foto-Platz `file` auf die neue Datei setzen und `source: 'client'`. Stock darf nur, wo `stockAllowed: true` steht.
 3. Alt-Text in allen Sprachen prüfen: der Schlüssel steht beim Foto-Platz unter `altKey` (z. B. `home.hero.photoAlt` in `src/i18n/`).
-4. Bei neuem Hero-Foto die Open-Graph-Bilder neu erzeugen: `npm run assets`. Das Skript zeichnet auch die Platzhalter; bei echten Fotos den Teil für `og` anpassen.
+4. Bei neuem Hero-Foto die Open-Graph-Bilder neu erzeugen: `npm run assets` (liest `holzofen-pizza-margherita-feuer.jpg`; bei anderem Dateinamen `HERO` im Skript anpassen).
+5. `src/assets/CREDITS.md` nachführen.
 
 Grading (Briefing F) passiert per CSS (`.foto`), nicht in der Datei. Spätere Kundenfotos passen dadurch automatisch.
 
@@ -176,7 +178,7 @@ Nummeriert in der Reihenfolge, in der sie gebraucht werden. Bis 1–4 erledigt s
 
 ## Vor dem Livegang von Hand prüfen (Nave)
 
-- Auf echtem iPhone und Android getestet, nicht nur im Emulator; Glutlicht ruckelt nicht.
+- Auf echtem iPhone und Android getestet, nicht nur im Emulator; Fotos im Bogen und FAQ-Animation laufen flüssig.
 - Tischanfrage real abgeschickt: Mail angekommen, nicht im Spam, „Antworten“ geht an den Gast.
 - Rich-Results-Test von Google fehlerfrei.
 - Search Console: Domain-Property per DNS-TXT bestätigt, Sitemap eingereicht, Startseite jeder Sprache mit dem URL-Prüftool geprüft.
@@ -217,9 +219,20 @@ tests/           unit/ (vitest), e2e/ (Playwright)
 Jede ist begründet und mit Nave abzustimmen.
 
 1. **Bestell-Routen ohne Sitzung.** `/api/order`, `/api/order/pay` und `/api/order-status` sind öffentlich (Besucher bestellen ohne Konto). Sie haben Same-Origin-Prüfung; Zahlung und Status sind nur in der Vorschau aktiv. Standard 13.2 nennt als Ausnahmen nur `login`, `session`, `reset`, `contact`.
-2. **Uhrzeiten nicht tabellarisch.** Schibsted Grotesk setzt den Doppelpunkt mit `tnum` doppelt breit („18 : 00“). Tabellarische Ziffern gibt es deshalb nur für Preise und Mengen, nicht für Zeiten.
+2. **Zeiten und Preise in Proportionalziffern** (Briefing C3 verlangt `tabular-nums`). Schibsted Grotesk setzt Doppelpunkt und Komma mit `tnum` doppelt breit („18 : 00“, „9 , 00 €“). Tabellenziffern bleiben nur, wo Zahlen live wechseln.
 3. **Bindestriche und Gedankenstriche in Überschriften** kommen aus Schibsted Grotesk. Bodoni Moda zeichnet sie bei großen optischen Größen als Haarlinie, die fast verschwindet (`unicode-range` in `global.css`).
-4. **Platzhalter-Illustrationen statt Stockfotos** (Begründung in `OFFENE-PUNKTE.md`, Abschnitt 6).
+4. **Redesign 10.12.2026 „Gaststube aus Stein und Holz“ statt des dunklen Ofen-Konzepts aus Briefing C2–C7.** Auf Wunsch des Kunden (über Nave): heller, freundlicher, keine Kistenstapel, keine leuchtenden orangenen Kreise, echte Fotos. Was sich ändert:
+   - Grund ist heller Kalkputz (`#F5F0E8`) mit weichen Wolken und Korn, Bänder in Natursteinfarbe; Schiefer (`#2A2724`) nur für das Ofen-Band, die Statusseite, die 404 und die Fußzeile. Es gibt keinen dunklen Seitengrund mehr.
+   - Das Glutlicht (Ebene 2 mit Blur, Atmen, Advent-Lichtpunkt) und der Glutschein unter dem Mauszeiger im Hero sind entfernt. Die Scroll-Leitidee heißt jetzt „durch die Gaststube zum Ofen“: Putz, dann Stein, dann das Schiefer-Band mit flachem Bogen wie die Ofenöffnung, in dem sich die Ofenzeichnung einmal über einer blassen Vorzeichnung nachzeichnet und die drei Schritte gestaffelt erscheinen. Die Schritte starten halb sichtbar, damit das Band auch beim schnellen Scrollen nie leer ist.
+   - Die eine Maus-Interaktion ist jetzt das Zoomen der Fotos in den Angebots-Nischen (das Foto bewegt sich im stillen Bogen, der Titel unterstreicht sich), nur unter `hover: hover`.
+   - Die „Mehlbretter“ entfallen; helle Tafeln (`#FFFDF9`) gibt es nur noch für Formulare und Bestellschritte. Speisekarte und Rechtstexte stehen ohne Kasten auf dem Putz.
+   - Eine Form: der Rundbogen der Ofenöffnung. Fotos sitzen in Bogenfenstern.
+   - Glut (`#E8703A`) nur für Knöpfe und Feuer; Ziffern, Hervorhebungen und „heute“ in der Öffnungszeiten-Tabelle sind dunkel beziehungsweise Mehl.
+   - Bestellseite ab 1024 px mit mitlaufender rechter Spalte (Kurzliste, Summe, Weiter-Knopf, Wartezeit); am Handy bleibt die feste Leiste unten.
+   - Hero mit Bestell- und Anrufknopf, Wartezeit und Google-Siegel (Briefing C5 sah keine Knöpfe im Hero vor; Ziel des Kunden: in fünf Sekunden sehen, was es gibt, und bestellen können).
+   - Neue Sektion „Was es bei uns gibt“ (Pizza, Pasta, In der Gaststube essen, Zum Mitnehmen) direkt nach dem Hero.
+   - Google-Siegel „4,1 von 5 bei Google, 145 Bewertungen“ im Hero und in der Fußzeile, verlinkt auf Google; keine Bewertungstexte, kein `AggregateRating`.
+   - Richtungsvertrag: `.impeccable/surfaces/src-views-home-astro.md`; Gestaltungssystem: `DESIGN.md`.
 5. **Vorführ-Schalter „so tun, als wäre geöffnet“** auf der Bestellseite der Vorschau. Ohne ihn lässt sich die Demo außerhalb der Öffnungszeiten (z. B. am Dienstag) nicht vorführen. Im Live-Build gibt es ihn nicht.
 6. **Zeitfalle nur mit JavaScript.** Das Ladezeitfeld füllt ein Skript. Ohne JavaScript greifen Honeypot und Ratenbegrenzung, die Zeitfalle nicht.
 7. **Live-Build blendet aus**, was im Live-Modus nicht stimmt: Sektion „Beim Vito“ (bis Inhalte bestätigt sind) und die Schritte „So bestellen Sie online“ sowie die FAQ zur Online-Bestellung, solange `ordering.mode = off`.

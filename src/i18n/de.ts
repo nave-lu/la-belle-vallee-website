@@ -147,7 +147,7 @@ const de = {
     oven: {
       h2: '*Vier* Minuten im Holzofen.',
       text: 'So lange braucht eine Pizza in unserem Ofen, je nach Belag ein paar Sekunden mehr oder weniger. Der Ofen ist von Hand gemauert und wird mit Holz geheizt – deshalb bekommt der Rand seine Blasen und der Boden bleibt knusprig.',
-      photoAlt: 'Glut und Ziegel im Inneren des Holzofens',
+      photoAlt: 'Der Holzofen der Gaststube, mit dunklen Steinplatten verkleidet: Feuer in der Öffnung, darunter das Brennholz',
     },
     menu: {
       h2: 'Aus der Speisekarte',

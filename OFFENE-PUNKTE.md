@@ -97,9 +97,9 @@ In der Vorschau trägt jedes Foto eine kleine Zeile „Stockfoto – wird durch 
 | `karte.pizza` | Angebot „Pizza“, Kopf der Speisekarte | Stock: Pizza auf Holzbrett | echtes Foto einer Pizza von oben | Kunde |
 | `angebot.pasta` | Angebot „Pasta“ | Stock: Lasagne | echtes Foto der Lasagne | Kunde |
 | `bestellen.tuete` | Angebot „Zum Mitnehmen“, Kopf der Bestellseite | Stock: Margherita mit Pizzaschneider | Foto mit Karton (keine Alufolie), sobald Kartons feststehen | Kunde, Nave (Punkt 31) |
-| `stuff.innen` | Gaststube und Terrasse | **echtes Foto** (visitluxembourg) | **Freigabe des Kunden** und Original in voller Auflösung | Kunde |
-| `bar.wein` | Angebot „In der Gaststube essen“ | **echtes Foto** (visitluxembourg, Bar mit Weinflaschen) | Freigabe des Kunden; besser ein Foto der gedeckten Tische | Kunde |
-| `ofen.feuer` | Holzofen | keins (Sektion ohne Bild) | Nahaufnahme Glut und Ofen | Kunde |
+| `stuff.innen` | Angebot „In der Gaststube essen“ | **echtes Foto** (visitluxembourg) | **Freigabe des Kunden** und Original in voller Auflösung | Kunde |
+| `bar.wein` | Gaststube und Terrasse | **echtes Foto** (visitluxembourg, Bar mit Weinflaschen) | Freigabe des Kunden | Kunde |
+| `ofen.feuer` | Holzofen | **Ausschnitt** aus dem Gaststuben-Foto (360 × 450 px, am Desktop leicht weich) | Nahaufnahme von Ofen und Glut in voller Auflösung (Fotoshooting) | Kunde |
 | `familie` | Beim Vito | keins (Sektion ohne Bild) | **nur echtes Foto** | Kunde |
 | `terrass` | Gaststube | keins | Foto der Terrasse, kein Stock | Kunde |
 | `advent` | Gaststube (Advent) | keins | **jetzt im Dezember fotografieren lassen** | Kunde |

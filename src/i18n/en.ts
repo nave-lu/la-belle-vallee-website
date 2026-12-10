@@ -120,7 +120,7 @@ const en: Dict = {
     oven: {
       h2: '*Four* minutes in the wood-fired oven.',
       text: 'That’s how long a pizza takes in our oven, a few seconds more or less depending on the toppings. The oven is built by hand and fired with wood – that’s why the crust blisters and the base stays crisp.',
-      photoAlt: 'Embers and bricks inside the wood-fired oven',
+      photoAlt: 'The wood-fired oven in the dining room, clad in dark stone, with fire in its mouth and firewood stacked below',
     },
     menu: {
       h2: 'From the menu',

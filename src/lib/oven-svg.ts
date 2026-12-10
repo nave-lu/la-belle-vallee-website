@@ -87,8 +87,14 @@ ${joints}${bricks}
 
 /** Eine Scheibe als SVG-Gruppe (Position über transform, damit sie rollen kann) */
 export function discSvg(p: DiscPos): string {
-  const fill = p.kind === 'mine' ? '#E8703A' : p.kind === 'oven' ? '#F07E48' : p.kind === 'more' ? 'none' : '#C9B8A6';
-  const stroke = p.kind === 'more' ? ' stroke="#C9B8A6" stroke-width="1.5" stroke-dasharray="3 3"' : '';
+  // Im Ofen: helle Scheibe mit Glutrand – das Feuer leuchtet, nicht die Scheibe
+  const fill = p.kind === 'mine' ? '#E8703A' : p.kind === 'oven' ? '#F1E7DA' : p.kind === 'more' ? 'none' : '#C9B8A6';
+  const stroke =
+    p.kind === 'more'
+      ? ' stroke="#C9B8A6" stroke-width="1.5" stroke-dasharray="3 3"'
+      : p.kind === 'oven'
+        ? ' stroke="#E8703A" stroke-width="2"'
+        : '';
   const label = p.label === '✓'
     ? '<path d="M-7 0.5l4.5 4.5L7.5-5" fill="none" stroke="#1B1512" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
     : p.label

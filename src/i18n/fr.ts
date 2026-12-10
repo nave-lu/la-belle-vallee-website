@@ -121,7 +121,7 @@ const fr: Dict = {
     oven: {
       h2: '*Quatre* minutes au four à bois.',
       text: 'C’est le temps qu’il faut à une pizza dans notre four, quelques secondes de plus ou de moins selon la garniture. Le four est maçonné à la main et chauffé au bois – c’est pour cela que la croûte gonfle et que le fond reste croustillant.',
-      photoAlt: 'Braises et briques à l’intérieur du four à bois',
+      photoAlt: 'Le four à bois de la salle, habillé de pierre sombre, avec le feu dans sa bouche et le bois empilé dessous',
     },
     menu: {
       h2: 'Extrait de la carte',

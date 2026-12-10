@@ -123,7 +123,7 @@ const lb: Dict = {
     oven: {
       h2: '*Véier* Minutten am Holzuewen.',
       text: 'Sou laang brauch eng Pizza an eisem Uewen, je no Beleeg e puer Sekonne méi oder manner. Den Uewen ass vun Hand gemauert a gëtt mat Holz gehëtzt – dofir kritt de Rand seng Blosen an de Buedem bleift knusprech.',
-      photoAlt: 'Glous an Zillen am Holzuewen',
+      photoAlt: 'Den Holzuewen an der Stuff, mat donkele Steeplacken verkleet: d’Feier an der Ëffnung, drënner d’Brennholz',
     },
     menu: {
       h2: 'Aus der Kaart',

@@ -49,7 +49,7 @@ const showFamily = isPreview || (!hasOpenPoint(familyText) && !people.some(hasOp
 const familyPhoto = photo('familie', lang);
 
 // Gaststube: im Advent das Adventsfoto, sonst das echte Foto der Stube; ohne Foto nur Text
-const roomSlot = advent && photo('advent', lang) ? 'advent' : 'stuff.innen';
+const roomSlot = advent && photo('advent', lang) ? 'advent' : 'bar.wein';
 const hasRoom = !!photo(roomSlot, lang);
 const ovenPhoto = photo('ofen.feuer', lang);
 
@@ -61,7 +61,7 @@ const faqItems = list(lang, 'home.faq.items')
 const offer = [
   { key: 'pizza', slot: 'karte.pizza', href: `${path(lang, 'menu')}#pizza`, text: r.t('home.offer.pizza.text') },
   { key: 'pasta', slot: 'angebot.pasta', href: `${path(lang, 'menu')}#pasta`, text: r.t('home.offer.pasta.text') },
-  { key: 'room', slot: 'bar.wein', href: path(lang, 'table'), text: r.t('home.offer.room.text'), position: '60% 50%' },
+  { key: 'room', slot: 'stuff.innen', href: path(lang, 'table'), text: r.t('home.offer.room.text'), position: '42% 60%' },
   {
     key: 'takeaway',
     slot: 'bestellen.tuete',

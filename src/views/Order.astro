@@ -303,7 +303,8 @@ const strings = {
         <!-- Aktionen: am Handy klebt die Leiste unten (Briefing C9.2) -->
         <div class="obar" data-obar>
           <div class="obar__inner">
-            <p class="obar__sum tabular" data-bar-sum aria-live="polite">{r.t('order.bar.zero')}</p>
+            <ul class="obar__list js-only" data-bar-list hidden />
+            <p class="obar__sum" data-bar-sum aria-live="polite">{r.t('order.bar.zero')}</p>
             <p class="obar__hint" data-max-hint role="status" hidden>{r.t('order.cart.max', { max: ofen.maxPizzasPerOrder, phone: phoneDisplay })}</p>
             <div class="obar__btns">
               <button type="button" class="btn btn-secondary js-only" data-back hidden>
@@ -312,6 +313,9 @@ const strings = {
               <button type="submit" class="btn btn-primary" data-next>
                 {r.t('order.buttons.pay')}
               </button>
+            </div>
+            <div class="obar__wait">
+              <WaitDisplay lang={lang} dark live={false} />
             </div>
           </div>
         </div>

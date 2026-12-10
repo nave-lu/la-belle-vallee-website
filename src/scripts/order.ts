@@ -101,6 +101,20 @@ async function init(form: HTMLFormElement) {
       const inc = li.querySelector<HTMLButtonElement>('[data-inc]');
       if (inc) inc.disabled = pizzas >= max;
     }
+    // Kurzliste in der Seitenspalte (ab 1024 px sichtbar)
+    const barList = $<HTMLElement>('[data-bar-list]');
+    barList.hidden = c.length === 0;
+    barList.replaceChildren(
+      ...c.map((i) => {
+        const li = document.createElement('li');
+        const nm = document.createElement('span');
+        nm.textContent = `${i.qty} × ${i.name}`;
+        const am = document.createElement('span');
+        am.textContent = money(d.intl, i.qty * i.unitPrice);
+        li.append(nm, am);
+        return li;
+      }),
+    );
     const list = $<HTMLElement>('[data-cart-list]');
     $<HTMLElement>('[data-cart-empty]').hidden = c.length > 0;
     $<HTMLElement>('[data-cart-total-row]').hidden = c.length === 0;

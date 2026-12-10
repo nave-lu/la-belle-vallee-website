@@ -1,7 +1,8 @@
 ---
 /**
  * Ofenbogen-Zeichnung für „So bestellen Sie online“ (Briefing C6): Ziegel-Linien 2 px in Glut,
- * zeichnet sich beim Hineinscrollen einmal nach; danach rollen drei Scheiben (Bestellungen) in den Bogen.
+ * zeichnet sich beim Hineinscrollen einmal über einer blassen Vorzeichnung nach; danach rollen drei Scheiben
+ * (Bestellungen) in den Bogen.
  * Bei reduzierter Bewegung fertig gezeichnet.
  */
 interface Props {
@@ -24,6 +25,14 @@ const courses = [210, 236].flatMap((y, i) => [
   `M${cx - rOut + 22 + i * 12} ${y} V${y + 26}`,
   `M${cx + rIn + 26 - i * 10} ${y} V${y + 26}`,
 ]);
+// Alle Linien: einmal blass als Vorzeichnung (nie leer, auch beim schnellen Scrollen), einmal zum Nachzeichnen
+const lines = [
+  `M${cx - rOut} 262 V${cy} A${rOut} ${rOut} 0 0 1 ${cx + rOut} ${cy} V262`,
+  `M${cx - rIn} 262 V${cy} A${rIn} ${rIn} 0 0 1 ${cx + rIn} ${cy} V262`,
+  ...joints,
+  ...courses,
+  'M24 262 H416',
+];
 ---
 <svg class="arch" viewBox="0 0 440 300" role="img" aria-labelledby="arch-title" data-arch>
   <title id="arch-title">{title}</title>
@@ -35,11 +44,8 @@ const courses = [210, 236].flatMap((y, i) => [
     </radialGradient>
   </defs>
   <path d={`M${cx - rIn} 262 V${cy} A${rIn} ${rIn} 0 0 1 ${cx + rIn} ${cy} V262 Z`} fill="url(#arch-fire)" class="ember" />
-  <path class="arch-line" pathLength="1" d={`M${cx - rOut} 262 V${cy} A${rOut} ${rOut} 0 0 1 ${cx + rOut} ${cy} V262`} />
-  <path class="arch-line" pathLength="1" d={`M${cx - rIn} 262 V${cy} A${rIn} ${rIn} 0 0 1 ${cx + rIn} ${cy} V262`} />
-  {joints.map((d) => <path class="arch-line" pathLength="1" d={d} />)}
-  {courses.map((d) => <path class="arch-line" pathLength="1" d={d} />)}
-  <path class="arch-line" pathLength="1" d="M24 262 H416" />
+  {lines.map((d) => <path class="arch-ghost" d={d} />)}
+  {lines.map((d) => <path class="arch-line" pathLength="1" d={d} />)}
   <g>
     <circle class="disc disc-1" cx="178" cy="246" r="15" fill="#C9B8A6" />
     <circle class="disc disc-2" cx="220" cy="246" r="15" fill="#C9B8A6" />
