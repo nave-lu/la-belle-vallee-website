@@ -47,6 +47,8 @@ export function securityHeaders(scriptHashes, siteEnv) {
     "img-src 'self' data: blob:",
     "font-src 'self'",
     "connect-src 'self'",
+    // Google Maps im Kontaktbereich, erst nach Klick eingesetzt (src/components/MapEmbed.astro)
+    "frame-src https://www.google.com",
     "form-action 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",

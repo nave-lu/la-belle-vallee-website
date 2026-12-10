@@ -10,7 +10,7 @@ import { path, withBase, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { phoneDisplay, telHref } from '@/lib/format';
 import { hoursShortLines } from '@/lib/hours';
-import { credit, isPreview } from '@/lib/env';
+import { credit, isPreview, showOpenPoints } from '@/lib/env';
 import { openMark } from '@/i18n';
 
 interface Props {
@@ -39,7 +39,7 @@ const pages = [
         <h2 data-k="footer.addressTitle">{r.t('footer.addressTitle')}</h2>
         <address data-module="business">
           La Belle Vallée<br />
-          {b.street.value}{isPreview && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise]')} />}<br />
+          {b.street.value}{showOpenPoints && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise]')} />}<br />
           L-{b.postalCode.value} {b.locality.value}
         </address>
         <p class="site-foot__phone">
@@ -73,7 +73,7 @@ const pages = [
           showCredit && (
             <span>
               <a href={credit.url} rel="nofollow">{r.t('footer.credit', { name: credit.name })}</a>
-              {isPreview && !credit.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Nave entscheidet]')} />}
+              {showOpenPoints && !credit.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Nave entscheidet]')} />}
             </span>
           )
         }

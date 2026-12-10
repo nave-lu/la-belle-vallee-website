@@ -21,7 +21,11 @@ import type { Lang } from '@/i18n/config';
 const BUILT_IN = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
 const UPLOADS = import.meta.glob<{ default: ImageMetadata }>('/src/assets/upload/*.{jpg,jpeg,png,webp}', { eager: true });
 
-export type PhotoSource = 'client' | 'stock';
+/**
+ * client: Foto des Restaurants (visitluxembourg, Freigabe offen); stock: Stockfoto; own: von Nave im Restaurant
+ * aufgenommen; review: Foto eines Gastes aus den Google-Rezensionen, nur als Vorschau bis zum eigenen Foto
+ */
+export type PhotoSource = 'client' | 'stock' | 'own' | 'review';
 
 export interface SlotDef {
   /** Datei in src/assets/photos/ oder null (Foto fehlt) */
@@ -38,11 +42,12 @@ export interface SlotDef {
 
 export const PHOTO_SLOTS = {
   'hero.pizza': {
-    // freigestellte Pizza (Hintergrund entfernt, WebP mit Transparenz) aus dem Stockfoto `pizza-margherita-pizzaschneider.jpg`.
-    // Ein neues Foto für diesen Platz muss ebenfalls freigestellt sein (Nave), sonst steht ein Rechteck auf dem Rot.
-    file: 'pizza-margherita-freigestellt.webp',
+    // freigestellte Pizza (Hintergrund und Tellerrand entfernt, WebP mit Transparenz) aus einem Foto, das Nave am
+    // 10.12.2026 im Restaurant aufgenommen hat (Salami, Schinken, Champignons). Ein neues Foto für diesen Platz muss
+    // ebenfalls freigestellt sein (Nave), sonst steht ein Rechteck auf dem Rot.
+    file: 'pizza-salami-schinken-champignons-freigestellt.webp',
     altKey: 'home.hero.photoAlt',
-    source: 'stock',
+    source: 'own',
     stockAllowed: true,
     where: 'Startseite, Hero; Bestellseite, Kopf; Seite 404 (überall freigestellt)',
   },
@@ -99,7 +104,15 @@ export const PHOTO_SLOTS = {
     stockAllowed: false,
     where: 'Startseite, Gaststube und Terrasse',
   },
-  familie: { file: null, altKey: 'home.family.photoAlt', source: null, stockAllowed: false, where: 'Startseite, Beim Vito' },
+  familie: {
+    // NUR VORSCHAU: Foto eines Gastes aus den Google-Rezensionen (Pizzabäcker am Holzofen), Ausschnitt aus einem
+    // Bildschirmfoto. Wird durch ein eigenes Foto ersetzt, bevor die Seite live geht (OFFENE-PUNKTE.md).
+    file: 'pizzabaecker-holzofen-teig.jpg',
+    altKey: 'home.family.photoAlt',
+    source: 'review',
+    stockAllowed: false,
+    where: 'Startseite, Beim Vito',
+  },
   'stuff.innen': {
     file: 'gaststube-naturstein-holzofen.jpg',
     altKey: 'home.room.insideAlt',

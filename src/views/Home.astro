@@ -17,7 +17,7 @@ import DishItem from '@/components/DishItem.astro';
 import OvenArch from '@/components/OvenArch.astro';
 import Faq from '@/components/Faq.astro';
 import HoursTable from '@/components/HoursTable.astro';
-import MapSketch from '@/components/MapSketch.astro';
+import MapEmbed from '@/components/MapEmbed.astro';
 import TableForm from '@/components/TableForm.astro';
 import MobileBar from '@/components/MobileBar.astro';
 import Icon from '@/components/Icon.astro';
@@ -28,7 +28,7 @@ import { business } from '@/data/business';
 import { list, hasOpenPoint, stripOpenPoints, t, openMark } from '@/i18n';
 import { path, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
-import { isPreview, orderingMode } from '@/lib/env';
+import { isPreview, orderingMode, showOpenPoints } from '@/lib/env';
 import { phoneDisplay, telHref } from '@/lib/format';
 import { hasExampleData, houseSpecials } from '@/lib/menu';
 import { photo } from '@/lib/photos';
@@ -168,7 +168,7 @@ const offer = [
           </p>
         </div>
         <div class="sheet menu-sheet">
-          {hasExampleData && isPreview && <p class="example-note">{r.t('menu.exampleNotice')}</p>}
+          {hasExampleData && showOpenPoints && <p class="example-note">{r.t('menu.exampleNotice')}</p>}
           <ul class="dishes">
             {houseSpecials.map((d) => <DishItem dish={d} lang={lang} hideHouse />)}
           </ul>
@@ -263,9 +263,9 @@ const offer = [
               <ul class="people" data-list="home.family.people">
                 {people.map((p, i) => <li data-i={i} data-k={`home.family.people.${i}`} set:html={r.raw(p)} />)}
               </ul>
-              {!familyPhoto && isPreview && <p class="small muted" set:html={r.h('home.family.photoMissing')} />}
+              {!familyPhoto && showOpenPoints && <p class="small muted" set:html={r.h('home.family.photoMissing')} />}
             </div>
-            {familyPhoto && <Photo slot="familie" lang={lang} sizes="(min-width: 900px) 40vw, 100vw" />}
+            {familyPhoto && <Photo slot="familie" lang={lang} sizes="(min-width: 900px) 40vw, 100vw" position="78% 50%" />}
           </div>
         </section>
       )
@@ -292,7 +292,7 @@ const offer = [
           <h3 data-k="home.contact.addressTitle">{r.t('home.contact.addressTitle')}</h3>
           <address data-module="business">
             La Belle Vallée<br />
-            <span>{b.street.value}</span>{isPreview && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise der Straße]')} />}<br />
+            <span>{b.street.value}</span>{showOpenPoints && !b.street.confirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — Schreibweise der Straße]')} />}<br />
             L-{b.postalCode.value} {b.locality.value}
           </address>
           <p>
@@ -301,7 +301,7 @@ const offer = [
               <span class="sr-only"> {r.t('a11y.newTab')}</span>
             </a>
           </p>
-          <MapSketch lang={lang} />
+          <MapEmbed lang={lang} />
           <h3 data-k="home.contact.phoneTitle">{r.t('home.contact.phoneTitle')}</h3>
           <p><a class="contact__phone" href={telHref}>{phoneDisplay}</a></p>
           <p class="hand-note contact__dogs" data-k="home.contact.dogs">{r.t('home.contact.dogs')}</p>

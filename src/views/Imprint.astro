@@ -8,7 +8,7 @@ import PageHead from '@/components/PageHead.astro';
 import { business, type Fact } from '@/data/business';
 import type { Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
-import { isPreview, credit } from '@/lib/env';
+import { credit, showOpenPoints } from '@/lib/env';
 import { phoneIntl, telHref } from '@/lib/format';
 import { breadcrumbs } from '@/lib/jsonld';
 import { trail } from '@/lib/seo';
@@ -22,8 +22,8 @@ const r = renderer(lang);
 const b = business;
 function val(f: Fact<unknown>, text?: string): string {
   const shown = text ?? (Array.isArray(f.value) ? f.value.join(', ') : f.value == null ? '' : String(f.value));
-  if (f.value == null || shown === '') return isPreview ? openMark(f.open || '[FEHLT]') : '';
-  const mark = !f.confirmed && isPreview ? ' ' + openMark(`[UNBESTÄTIGT — ${f.open ?? 'bestätigen'}]`) : '';
+  if (f.value == null || shown === '') return showOpenPoints ? openMark(f.open || '[FEHLT]') : '';
+  const mark = !f.confirmed && showOpenPoints ? ' ' + openMark(`[UNBESTÄTIGT — ${f.open ?? 'bestätigen'}]`) : '';
   return escapeHtml(shown) + mark;
 }
 const rows: { key: Parameters<typeof r.t>[0]; html: string }[] = [

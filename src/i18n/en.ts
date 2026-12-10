@@ -144,7 +144,7 @@ const en: Dict = {
       h2: 'Beim Vito',
       text: '[FEHLT — wer ist wer, seit wann, nicht erfinden]',
       people: ['[FEHLT — Namen mit Rolle]'],
-      photoAlt: 'The family at the wood-fired oven',
+      photoAlt: 'The pizzaiolo kneading dough at the counter, next to the wood-fired oven with glowing embers and firewood stacked below',
       photoMissing: '[FEHLT] Foto der Familie oder des Chefs am Ofen – nur echtes Foto, kein Stock',
     },
     room: {
@@ -215,6 +215,10 @@ const en: Dict = {
       directions: 'Directions',
       mapAlt: 'Location sketch: La Belle Vallée in Fouhren, between Vianden to the north and Diekirch to the south',
       mapLink: 'Open the map in Google Maps',
+      mapLoad: 'Show Google Maps here',
+      mapConsent: 'The map only loads from Google when you press this button; Google then receives your IP address. {privacyLink}',
+      mapPrivacy: 'Privacy',
+      mapFrameTitle: 'Google Maps: La Belle Vallée in Fouhren',
       phoneTitle: 'Phone',
       hoursTitle: 'Opening hours',
       dogs: 'Dogs are welcome inside.',
@@ -521,7 +525,7 @@ const en: Dict = {
         body: [
           'When you open this website, our hosting provider Cloudflare processes technically necessary data: IP address, date and time, the page you open, browser and operating system. This is needed to deliver the pages and protect them from attacks (Art. 6(1)(f) GDPR, legitimate interest in a secure, working website). These logs are deleted automatically after a short time.',
           'We use no cookies and no analytics or advertising services for visitors. Fonts and images are hosted on our own server; no data is sent to Google or other third parties when you visit.',
-          'The map on the home page is an image. Google Maps only opens in a new tab when you tap “Open the map in Google Maps” or “Directions”; Google’s privacy policy then applies.',
+          'The map on the home page is at first an image from our own server. Only when you tap “Show Google Maps here” does the page load the map from Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland); Google then receives your IP address and technical details about your browser and may set cookies. The legal basis is your consent given by that tap (Art. 6(1)(a) GDPR); it applies to this page visit only. If you tap “Open the map in Google Maps” or “Directions”, Google Maps opens in a new tab. In both cases Google’s privacy policy applies.',
         ],
       },
       {
@@ -627,6 +631,8 @@ const en: Dict = {
     client: 'Restaurant photo (visitluxembourg) – approval pending',
     stockShort: 'Stock photo',
     clientShort: 'Approval pending',
+    review: 'Guest photo from the Google reviews – preview only, will be replaced',
+    reviewShort: 'Preview only',
   },
 };
 

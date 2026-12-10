@@ -145,7 +145,7 @@ const fr: Dict = {
       h2: 'Beim Vito',
       text: '[FEHLT — wer ist wer, seit wann, nicht erfinden]',
       people: ['[FEHLT — Namen mit Rolle]'],
-      photoAlt: 'La famille devant le four à bois',
+      photoAlt: 'Le pizzaiolo pétrit la pâte sur le plan de travail, à côté du four à bois avec ses braises et le bois rangé dessous',
       photoMissing: '[FEHLT] Foto der Familie oder des Chefs am Ofen – nur echtes Foto, kein Stock',
     },
     room: {
@@ -216,6 +216,10 @@ const fr: Dict = {
       directions: 'Itinéraire',
       mapAlt: 'Plan de situation : La Belle Vallée à Fouhren, entre Vianden au nord et Diekirch au sud',
       mapLink: 'Ouvrir la carte dans Google Maps',
+      mapLoad: 'Afficher Google Maps ici',
+      mapConsent: 'La carte n’est chargée depuis Google qu’avec ce bouton ; Google reçoit alors votre adresse IP. {privacyLink}',
+      mapPrivacy: 'Protection des données',
+      mapFrameTitle: 'Google Maps : La Belle Vallée à Fouhren',
       phoneTitle: 'Téléphone',
       hoursTitle: 'Horaires',
       dogs: 'Les chiens sont les bienvenus.',
@@ -522,7 +526,7 @@ const fr: Dict = {
         body: [
           'Lorsque vous consultez ce site, notre hébergeur Cloudflare traite les données techniquement nécessaires : adresse IP, date et heure, page consultée, navigateur et système d’exploitation. C’est nécessaire pour afficher les pages et les protéger contre les attaques (art. 6, par. 1, point f du RGPD, intérêt légitime à un site sûr et fonctionnel). Ces journaux sont supprimés automatiquement après peu de temps.',
           'Nous n’utilisons pour les visiteurs ni cookies ni services d’analyse ou de publicité. Les polices et les images sont hébergées sur notre propre serveur ; aucune donnée n’est transmise à Google ou à d’autres tiers lors de la visite.',
-          'La carte de la page d’accueil est une image. Google Maps ne s’ouvre dans un nouvel onglet que si vous touchez « Ouvrir la carte dans Google Maps » ou « Itinéraire » ; la politique de confidentialité de Google s’applique alors.',
+          'La carte de la page d’accueil est d’abord une image servie par notre serveur. Ce n’est que si vous touchez « Afficher Google Maps ici » que la page charge la carte depuis Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande) ; Google reçoit alors votre adresse IP et des informations techniques sur votre navigateur et peut déposer des cookies. La base juridique est votre consentement par ce clic (art. 6, par. 1, point a du RGPD) ; il ne vaut que pour cette visite de la page. Si vous touchez « Ouvrir la carte dans Google Maps » ou « Itinéraire », Google Maps s’ouvre dans un nouvel onglet. Dans les deux cas, la politique de confidentialité de Google s’applique.',
         ],
       },
       {
@@ -628,6 +632,8 @@ const fr: Dict = {
     client: 'Photo du restaurant (visitluxembourg) – accord en attente',
     stockShort: 'Photo d’illustration',
     clientShort: 'Accord en attente',
+    review: 'Photo d’un client tirée des avis Google – aperçu seulement, sera remplacée',
+    reviewShort: 'Aperçu seulement',
   },
 };
 

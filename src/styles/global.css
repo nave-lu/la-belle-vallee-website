@@ -516,9 +516,6 @@ mark.open-point {
   font-style: normal;
   vertical-align: 0.1em;
 }
-html[data-hide-open] mark.open-point {
-  display: none;
-}
 
 /* ------------------------------------------------------------------
    Knöpfe: ganz rund, Plakatschrift, ein kurzer Schatten wie bei einem aufgedruckten Etikett.
@@ -746,9 +743,6 @@ input {
   letter-spacing: 0.012em;
   padding: 6px 8px;
   border-radius: 4px;
-}
-html[data-hide-open] .foto-badge {
-  display: none;
 }
 
 /* Abzug: Foto mit hellem Rand, aufgeklebt, leicht schief. Beim Überfahren hebt er sich und richtet sich auf. */
@@ -1249,8 +1243,9 @@ html[data-hide-open] .foto-badge {
   top: auto;
   bottom: 4%;
 }
+/* die Pizza ist von oben fotografiert (quadratisch): schmaler als das flache Stockfoto vorher, sonst ragt sie unter die Kopfleiste */
 .hero__pizza {
-  width: 108%;
+  width: 100%;
 }
 /* die Neigung zur Maus nur mit feinem Zeiger: eine 3D-Ebene ohne Grund macht das Foto auf Handys weich */
 @media (hover: hover) and (pointer: fine) {
@@ -1440,7 +1435,7 @@ html[data-hide-open] .foto-badge {
     margin: 0 calc(-1 * max(var(--gutter), (100vw - var(--maxw)) / 2 + var(--gutter))) 0 -18%;
   }
   .hero__pizza {
-    width: 124%;
+    width: 96%;
   }
   .hero__art .foto-badge {
     left: 14%;
@@ -1912,9 +1907,6 @@ html[data-hide-open] .foto-badge {
   padding: 10px 14px;
   font-size: 0.875rem;
   font-weight: 500;
-}
-html[data-hide-open] .example-note {
-  display: none;
 }
 
 /* ------------------------------------------------------------------
@@ -2588,6 +2580,43 @@ svg.arch .ember {
   display: block;
   width: 100%;
   height: auto;
+}
+/* Google Maps erst nach Klick: Knopf und Hinweis auf der Skizze, danach das iframe im selben Rahmen */
+.map-embed {
+  position: relative;
+}
+.map-embed__consent {
+  position: absolute;
+  inset: auto 8px 8px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-radius: 3px;
+  background: rgb(255 253 248 / 0.94);
+  text-align: center;
+}
+.map-embed__consent[hidden] {
+  display: none;
+}
+.map-embed__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-tinte);
+}
+.map-embed.is-loaded {
+  margin-top: 16px;
+  border: 8px solid #fffdf8;
+  border-radius: 3px;
+  box-shadow: var(--paper-shadow);
+  background: var(--color-grau);
+}
+.map-embed__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border: 0;
 }
 .hours-table {
   width: 100%;
@@ -3427,92 +3456,6 @@ main:has(> .status-slate, > .nf-slate) + .site-foot {
   }
 }
 
-/* Vorschau-Schalter: offene Punkte ein-/ausblenden */
-.preview-pill {
-  position: fixed;
-  left: 12px;
-  bottom: 12px;
-  z-index: 80;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 0 12px 0 10px;
-  border-radius: var(--r-md);
-  background: #fff3cd;
-  color: #5c3d00;
-  font: 700 0.75rem/1 var(--font-sans);
-  box-shadow: 0 8px 20px -12px rgb(25 24 23 / 0.6);
-  opacity: 0.94;
-}
-.preview-pill:hover {
-  opacity: 1;
-}
-/* tritt zurück, solange ein Blatt (Menü, Warenkorb) offen ist */
-html:has(.mnav[data-open], .obar[data-raised]) .preview-pill {
-  opacity: 0;
-  pointer-events: none;
-}
-html[data-hide-open] .preview-pill {
-  background: var(--color-grau);
-  color: var(--color-text-2);
-}
-/* kleiner Schalter statt Symbol: an = offene Punkte sichtbar */
-.preview-pill__switch {
-  position: relative;
-  flex: none;
-  width: 26px;
-  height: 15px;
-  border-radius: 999px;
-  background: #7a5200;
-  transition: background-color 200ms var(--ease-out);
-}
-.preview-pill__switch::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 13px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 200ms var(--ease-out);
-}
-html[data-hide-open] .preview-pill__switch {
-  background: #8c8781;
-}
-html[data-hide-open] .preview-pill__switch::after {
-  transform: translateX(-11px);
-}
-@media (max-width: 899px) {
-  .preview-pill {
-    bottom: 76px;
-    left: 10px;
-  }
-}
-body.has-demo-bar .preview-pill {
-  bottom: 76px;
-}
-@media (max-width: 899px) {
-  .preview-pill,
-  body.has-demo-bar .preview-pill {
-    bottom: auto;
-    top: calc(var(--head-h) + 10px);
-    left: auto;
-    right: 8px;
-    width: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-  .preview-pill__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-}
 
 /* ------------------------------------------------------------------
    Tisch anfragen

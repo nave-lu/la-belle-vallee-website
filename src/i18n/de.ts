@@ -172,7 +172,7 @@ const de = {
       h2: 'Beim Vito',
       text: '[FEHLT — wer ist wer, seit wann, nicht erfinden]',
       people: ['[FEHLT — Namen mit Rolle]'],
-      photoAlt: 'Die Familie am Holzofen',
+      photoAlt: 'Der Pizzabäcker knetet an der Arbeitsfläche den Teig, daneben der Holzofen mit Glut und darunter das Brennholz',
       photoMissing: '[FEHLT] Foto der Familie oder des Chefs am Ofen – nur echtes Foto, kein Stock',
     },
     room: {
@@ -243,6 +243,10 @@ const de = {
       directions: 'Weg zu uns',
       mapAlt: 'Lageskizze: La Belle Vallée in Fouhren, zwischen Vianden im Norden und Diekirch im Süden',
       mapLink: 'Karte in Google Maps öffnen',
+      mapLoad: 'Google Maps hier anzeigen',
+      mapConsent: 'Erst mit diesem Knopf lädt die Karte von Google; dabei erhält Google Ihre IP-Adresse. {privacyLink}',
+      mapPrivacy: 'Datenschutz',
+      mapFrameTitle: 'Google Maps: La Belle Vallée in Fouhren',
       phoneTitle: 'Telefon',
       hoursTitle: 'Öffnungszeiten',
       dogs: 'Hunde dürfen mit rein.',
@@ -549,7 +553,7 @@ const de = {
         body: [
           'Wenn Sie diese Website aufrufen, verarbeitet unser Hosting-Anbieter Cloudflare technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das ist nötig, um die Seiten auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einer sicheren, funktionierenden Website). Die Protokolle werden nach kurzer Zeit automatisch gelöscht.',
           'Wir setzen für Besucher keine Cookies und keine Analyse- oder Werbedienste ein. Schriften und Bilder liegen auf unserem eigenen Server; beim Aufruf werden keine Daten an Google oder andere Dritte übertragen.',
-          'Die Karte auf der Startseite ist ein Bild. Erst wenn Sie auf „Karte in Google Maps öffnen“ oder „Weg zu uns“ tippen, öffnet sich Google Maps in einem neuen Tab; dann gilt die Datenschutzerklärung von Google.',
+          'Die Karte auf der Startseite ist zunächst ein Bild von unserem Server. Erst wenn Sie auf „Google Maps hier anzeigen“ tippen, lädt die Seite die Karte von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland); dabei erhält Google Ihre IP-Adresse und technische Angaben zu Ihrem Browser und kann Cookies setzen. Rechtsgrundlage ist Ihre Einwilligung durch diesen Klick (Art. 6 Abs. 1 lit. a DSGVO); sie gilt nur für diesen Seitenaufruf. Tippen Sie auf „Karte in Google Maps öffnen“ oder „Weg zu uns“, öffnet sich Google Maps in einem neuen Tab. In beiden Fällen gilt die Datenschutzerklärung von Google.',
         ],
       },
       {
@@ -655,6 +659,8 @@ const de = {
     client: 'Foto des Restaurants (visitluxembourg) – Freigabe offen',
     stockShort: 'Stockfoto',
     clientShort: 'Freigabe offen',
+    review: 'Foto eines Gastes aus den Google-Rezensionen – nur Vorschau, wird ersetzt',
+    reviewShort: 'Nur Vorschau',
   },
 };
 

@@ -13,7 +13,7 @@ import Icon from '@/components/Icon.astro';
 import OrderClient from '@/components/OrderClient.astro';
 import { path, withBase, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
-import { demoEnabled, isPreview, orderingMode } from '@/lib/env';
+import { demoEnabled, isPreview, orderingMode, showOpenPoints } from '@/lib/env';
 import { categories, description, hasExampleData, isOvenLoad, name, priceOf, soldOutOn } from '@/lib/menu';
 import { price, phoneDisplay, telHref } from '@/lib/format';
 import { buildDay } from '@/lib/build';
@@ -138,7 +138,7 @@ const strings = {
             {r.t('order.steps.choose')}
           </h2>
           <p class="hint" style="margin-top:8px" data-k="order.choose.wishHint">{r.t('order.choose.wishHint')}</p>
-          {hasExampleData && isPreview && <p class="example-note" style="margin-top:16px">{r.t('menu.exampleNotice')}</p>}
+          {hasExampleData && showOpenPoints && <p class="example-note" style="margin-top:16px">{r.t('menu.exampleNotice')}</p>}
           {categories.map((c) => (
             <section class="cat" aria-labelledby={`o-${c.id}-h`}>
               <div class="cat__head">

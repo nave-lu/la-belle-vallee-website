@@ -9,7 +9,7 @@
  */
 import { Picture } from 'astro:assets';
 import { photo as resolve, lqip, photoWidths, type PhotoSlot } from '@/lib/photos';
-import { isPreview } from '@/lib/env';
+import { showOpenPoints } from '@/lib/env';
 import { t } from '@/i18n';
 import type { Lang } from '@/i18n/config';
 
@@ -27,6 +27,13 @@ const { slot, lang, sizes, priority = false, class: cls, position = 'center', cu
 const p = resolve(slot, lang);
 const preview = p && !cutout ? await lqip(p.path) : '';
 const widths = p ? photoWidths(p.img) : [];
+// Schild in der Vorschau je Herkunft (eigene Fotos von Nave tragen keins)
+const BADGES = {
+  stock: { long: 'photo.stock', short: 'photo.stockShort' },
+  client: { long: 'photo.client', short: 'photo.clientShort' },
+  review: { long: 'photo.review', short: 'photo.reviewShort' },
+} as const;
+const badge = p && p.source && p.source !== 'own' ? BADGES[p.source] : null;
 ---
 {
   p && (
@@ -44,10 +51,10 @@ const widths = p ? photoWidths(p.img) : [];
         decoding={priority ? 'sync' : 'async'}
         style={cutout ? undefined : `object-position:${position};position:relative`}
       />
-      {isPreview && p.source && (
-        <span class="foto-badge" data-open-badge title={t(lang, p.source === 'stock' ? 'photo.stock' : 'photo.client')}>
-          <span aria-hidden="true">{t(lang, p.source === 'stock' ? 'photo.stockShort' : 'photo.clientShort')}</span>
-          <span class="sr-only">{t(lang, p.source === 'stock' ? 'photo.stock' : 'photo.client')}</span>
+      {showOpenPoints && badge && (
+        <span class="foto-badge" data-open-badge title={t(lang, badge.long)}>
+          <span aria-hidden="true">{t(lang, badge.short)}</span>
+          <span class="sr-only">{t(lang, badge.long)}</span>
         </span>
       )}
     </figure>

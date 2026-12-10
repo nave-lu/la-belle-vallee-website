@@ -127,7 +127,7 @@ const clientData = {
     <meta name="bellevallee-commit" content={buildCommit} />
     {refresh && <noscript><meta http-equiv="refresh" content={String(refresh)} /></noscript>}
     <script type="application/ld+json" set:html={ld} />
-    <script is:inline>document.documentElement.classList.replace('no-js','js');try{localStorage.getItem('lbv-hide-open')==='1'&&document.documentElement.setAttribute('data-hide-open','')}catch(e){}</script>
+    <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#main" data-k="a11y.skip">{r.t('a11y.skip')}</a>
@@ -144,14 +144,6 @@ const clientData = {
     </main>
     <Footer lang={lang} alternates={alternates} />
     <slot name="after" />
-    {
-      isPreview && (
-        <button class="preview-pill" type="button" data-preview-toggle aria-pressed="true" title={t(lang, 'meta.openPointsToggle')}>
-          <span class="preview-pill__switch" aria-hidden="true" />
-          <span class="preview-pill__label">{t(lang, 'meta.previewNote')}</span>
-        </button>
-      )
-    }
     <script type="application/json" id="lbv-data" set:html={JSON.stringify(clientData).replace(/</g, '\\u003c')} />
     <script>
       import '@/scripts/site';

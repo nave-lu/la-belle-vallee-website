@@ -6,7 +6,7 @@
 import type { Dish } from '@/lib/menu';
 import { description, name, priceOf } from '@/lib/menu';
 import { price } from '@/lib/format';
-import { isPreview } from '@/lib/env';
+import { isPreview, showOpenPoints } from '@/lib/env';
 import { renderer } from '@/lib/render';
 import { openMark } from '@/i18n';
 import type { Lang } from '@/i18n/config';
@@ -57,6 +57,6 @@ const allergens = dish.allergens;
     {allergens && allergens.length > 0 && <span>{r.t('menu.allergensLabel')}: {allergens.join(', ')}</span>}
     {allergens && allergens.length === 0 && <span>{r.t('menu.allergensNone')}</span>}
     {allergens === null && isPreview && desc && <Fragment set:html={r.h('menu.allergensMissing')} />}
-    {dish.example && isPreview && dish.exampleNote && <Fragment set:html={' ' + openMark(dish.exampleNote)} />}
+    {dish.example && showOpenPoints && dish.exampleNote && <Fragment set:html={' ' + openMark(dish.exampleNote)} />}
   </p>
 </li>

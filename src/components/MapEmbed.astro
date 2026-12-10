@@ -1,0 +1,30 @@
+---
+/**
+ * Google Maps im Kontaktbereich, erst nach Klick (CLAUDE.md „Karten, Videos und Schriften selbst hosten oder erst
+ * nach Klick laden“): Bis zum Klick steht die eigene Lageskizze da, und es geht kein Byte an Google. Der Knopf
+ * setzt das iframe ein (src/scripts/site.ts); die Einwilligung gilt nur für diesen Seitenaufruf.
+ * Ohne JavaScript bleibt die Skizze mit dem Link zu Google Maps im neuen Tab.
+ */
+import MapSketch from '@/components/MapSketch.astro';
+import { business } from '@/data/business';
+import { path, type Lang } from '@/i18n/config';
+import { renderer } from '@/lib/render';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const r = renderer(lang);
+const g = business.geo.value;
+// Google Maps kennt kein Luxemburgisch in der Oberfläche; dort Deutsch
+const hl = lang === 'lb' ? 'de' : lang;
+const embedSrc = `https://www.google.com/maps?q=${g.lat},${g.lng}&z=13&hl=${hl}&output=embed`;
+const privacyLink = `<a class="link" href="${path(lang, 'privacy')}#p-visit">${r.esc(r.t('home.contact.mapPrivacy'))}</a>`;
+---
+<div class="map-embed" data-map-embed data-src={embedSrc} data-title={r.t('home.contact.mapFrameTitle')}>
+  <MapSketch lang={lang} />
+  <div class="map-embed__consent" hidden data-map-consent>
+    <button type="button" class="btn btn-primary map-embed__btn" data-map-load data-k="home.contact.mapLoad">{r.t('home.contact.mapLoad')}</button>
+    <p class="map-embed__hint" data-k="home.contact.mapConsent" set:html={r.h('home.contact.mapConsent', {}, { privacyLink })} />
+  </div>
+</div>

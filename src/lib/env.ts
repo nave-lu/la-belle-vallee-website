@@ -13,6 +13,12 @@ const raw = (typeof process !== 'undefined' ? process.env.SITE_ENV : undefined) 
 export const SITE_ENV: SiteEnv = raw === 'live' ? 'live' : 'preview';
 export const isPreview = SITE_ENV === 'preview';
 export const isLive = SITE_ENV === 'live';
+/**
+ * Offene Punkte ([FEHLT], [UNBESTÄTIGT], Foto-Schilder, Hinweis auf Beispieldaten) erscheinen nicht auf der Website,
+ * auch nicht in der Vorschau (Wunsch Nave, 10.12.2026). Sie stehen nur in OFFENE-PUNKTE.md (`npm run open-points`).
+ * Auf `isPreview` setzen, um sie in der Vorschau wieder zu markieren.
+ */
+export const showOpenPoints = false;
 
 export type OrderingMode = 'demo' | 'off' | 'live';
 export const orderingMode: OrderingMode = config.ordering.mode[SITE_ENV] as OrderingMode;

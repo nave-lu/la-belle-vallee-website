@@ -67,7 +67,7 @@ for (const s of shots) {
   await settle(p);
   mkdirSync(join(OUT, String(s.w)), { recursive: true });
   // feste Leisten erscheinen im Ganzseiten-Foto sonst mitten im Inhalt
-  await p.addStyleTag({ content: '.preview-pill,.mbar{visibility:hidden!important}' });
+  await p.addStyleTag({ content: '.mbar{visibility:hidden!important}' });
   await p.screenshot({ path: join(OUT, String(s.w), `${s.name}.png`), fullPage: true });
   const status = res?.status() ?? 0;
   const ok = (s.page === '404' ? status === 404 : status === 200) && !errors.length;

@@ -7,7 +7,7 @@ import AllergenLegend from '@/components/AllergenLegend.astro';
 import { path, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { categories, hasExampleData } from '@/lib/menu';
-import { isPreview, orderingMode } from '@/lib/env';
+import { orderingMode, showOpenPoints } from '@/lib/env';
 import { breadcrumbs, menu } from '@/lib/jsonld';
 import { trail } from '@/lib/seo';
 import { openMark } from '@/i18n';
@@ -35,8 +35,8 @@ const r = renderer(lang);
 
   <div class="wrap menu-page">
     <div class="menu-page__list">
-    {hasExampleData && isPreview && <p class="example-note" style="margin-bottom:28px">{r.t('menu.exampleNotice')}</p>}
-    {isPreview && !menuData.categoriesConfirmed && <p class="small" style="margin-bottom:20px" set:html={openMark('[UNBESTÄTIGT — Kategorien und Karte liefert der Kunde]')} />}
+    {hasExampleData && showOpenPoints && <p class="example-note" style="margin-bottom:28px">{r.t('menu.exampleNotice')}</p>}
+    {showOpenPoints && !menuData.categoriesConfirmed && <p class="small" style="margin-bottom:20px" set:html={openMark('[UNBESTÄTIGT — Kategorien und Karte liefert der Kunde]')} />}
     <div class="menu-cols">
     {
       categories.map((c) => (

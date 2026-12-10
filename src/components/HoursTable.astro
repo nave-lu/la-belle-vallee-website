@@ -1,6 +1,6 @@
 ---
 /** Öffnungszeiten-Tabelle mit Sondertagen, aus der einen Quelle (src/lib/hours.ts). Heute markiert der Browser. */
-import { isPreview } from '@/lib/env';
+import { showOpenPoints } from '@/lib/env';
 import { hoursConfirmed, kitchenCloseMin, upcomingSpecials, weekRows, windowsText } from '@/lib/hours';
 import { buildDay } from '@/lib/build';
 import { longDate } from '@/lib/format';
@@ -21,7 +21,7 @@ const specials = upcomingSpecials(buildDay);
   <table class="hours-table">
     <caption class:list={[!caption && 'sr-only']}>
       <span data-k="hours.caption">{r.t('hours.caption')}</span>
-      {isPreview && !hoursConfirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — beim Kunden bestätigen]')} />}
+      {showOpenPoints && !hoursConfirmed && <Fragment set:html={' ' + openMark('[UNBESTÄTIGT — beim Kunden bestätigen]')} />}
     </caption>
     <thead class="sr-only">
       <tr><th scope="col">{r.t('hours.day')}</th><th scope="col">{r.t('hours.times')}</th></tr>

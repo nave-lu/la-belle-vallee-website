@@ -147,7 +147,7 @@ const lb: Dict = {
       h2: 'Beim Vito',
       text: '[FEHLT — wer ist wer, seit wann, nicht erfinden]',
       people: ['[FEHLT — Namen mit Rolle]'],
-      photoAlt: 'D’Famill um Holzuewen',
+      photoAlt: 'De Pizzabäcker knet den Deeg op der Aarbechtsplack, nieft dem Holzuewen mat der Glut an dem Brennholz drënner',
       photoMissing: '[FEHLT] Foto der Familie oder des Chefs am Ofen – nur echtes Foto, kein Stock',
     },
     room: {
@@ -218,6 +218,10 @@ const lb: Dict = {
       directions: 'Wee bei eis',
       mapAlt: 'Skizz: La Belle Vallée zu Furen, tëscht Veianen am Norden an Dikrech am Süden',
       mapLink: 'Kaart a Google Maps opmaachen',
+      mapLoad: 'Google Maps hei uweisen',
+      mapConsent: 'Eréischt mat dësem Knäppchen lued d’Kaart vu Google; dobäi kritt Google Är IP-Adress. {privacyLink}',
+      mapPrivacy: 'Dateschutz',
+      mapFrameTitle: 'Google Maps: La Belle Vallée zu Furen',
       phoneTitle: 'Telefon',
       hoursTitle: 'Ëffnungszäiten',
       dogs: 'Hunn däerfe mat eran.',
@@ -524,7 +528,7 @@ const lb: Dict = {
         body: [
           'Wann Dir dës Websäit opmaacht, veraarbecht eisen Hosting-Ubidder Cloudflare technesch néideg Donnéeën: IP-Adress, Datum an Auerzäit, opgeruffe Säit, Browser a Betriebssystem. Dat ass néideg, fir d’Säiten auszeliwweren a se virun Ugrëffer ze schützen (Art. 6 Abs. 1 Buschtaf f DSGVO, berechtegten Interessi un enger sécherer Websäit, déi funktionéiert). D’Protokoller ginn no kuerzer Zäit automatesch geläscht.',
           'Fir Besicher setze mir keng Cookien a keng Analys- oder Reklammsdéngschter an. Schrëften a Biller leien op eisem eegene Server; beim Opruff ginn keng Donnéeën u Google oder aner Drëtt iwwerdroen.',
-          'D’Kaart op der Startsäit ass e Bild. Eréischt wann Dir op „Kaart a Google Maps opmaachen“ oder „Wee bei eis“ tippt, geet Google Maps an engem neien Tab op; da gëllt d’Dateschutzerklärung vu Google.',
+          'D’Kaart op der Startsäit ass fir d’éischt e Bild vun eisem Server. Eréischt wann Dir op „Google Maps hei uweisen“ tippt, lued d’Säit d’Kaart vu Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland); dobäi kritt Google Är IP-Adress an technesch Informatiounen iwwer Äre Browser a kann Cookien setzen. Rechtsgrondlag ass Är Awëllegung duerch dëse Klick (Art. 6 Abs. 1 Bst. a DSGVO); se gëllt nëmme fir dësen Opruff vun der Säit. Tippt Dir op „Kaart a Google Maps opmaachen“ oder „Wee bei eis“, geet Google Maps an engem neien Tab op. A béide Fäll gëllt d’Dateschutzerklärung vu Google.',
         ],
       },
       {
@@ -630,6 +634,8 @@ const lb: Dict = {
     client: 'Foto vum Restaurant (visitluxembourg) – Fräigab nach op',
     stockShort: 'Stockfoto',
     clientShort: 'Fräigab nach op',
+    review: 'Foto vun engem Gaascht aus de Google-Bewäertungen – nëmme Virschau, gëtt ersat',
+    reviewShort: 'Nëmme Virschau',
   },
 };
 

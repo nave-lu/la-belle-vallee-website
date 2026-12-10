@@ -369,25 +369,27 @@ if (
   });
 }
 
-/* ---------------- Vorschau: offene Punkte ein-/ausblenden ---------------- */
-const pill = document.querySelector<HTMLButtonElement>('[data-preview-toggle]');
-if (pill) {
-  const sync = () => pill.setAttribute('aria-pressed', root.hasAttribute('data-hide-open') ? 'false' : 'true');
-  sync();
-  pill.addEventListener('click', () => {
-    const hide = !root.hasAttribute('data-hide-open');
-    if (hide) root.setAttribute('data-hide-open', '');
-    else root.removeAttribute('data-hide-open');
-    try {
-      localStorage.setItem('lbv-hide-open', hide ? '1' : '0');
-    } catch {
-      /* ignorieren */
-    }
-    sync();
-  });
-}
-
 /* ---------------- Wartezeit-Anzeige: Demo-Code nur in Vorschau-Builds ---------------- */
 if (import.meta.env.SITE_ENV !== 'live' && d.orderingMode === 'demo' && document.querySelector('[data-wait]')) {
   void import('./wait');
+}
+
+/* ---------------- Google Maps erst nach Klick (CLAUDE.md: Karten erst nach Klick laden) ---------------- */
+for (const box of document.querySelectorAll<HTMLElement>('[data-map-embed]')) {
+  const consent = box.querySelector<HTMLElement>('[data-map-consent]');
+  const btn = box.querySelector<HTMLButtonElement>('[data-map-load]');
+  if (!consent || !btn || !box.dataset.src) continue;
+  consent.hidden = false;
+  btn.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.className = 'map-embed__frame';
+    frame.src = box.dataset.src!;
+    frame.title = box.dataset.title || '';
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('is-loaded');
+    frame.focus();
+  });
 }

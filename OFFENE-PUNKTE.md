@@ -2,7 +2,9 @@
 
 Wofür: jede Angabe, die fehlt oder noch nicht bestätigt ist, mit „Wer liefert“ und „Wo eintragen“.
 Pflege: der obere Teil von Hand (Nave), der Abschnitt „Automatisch gefunden im Code“ von `npm run check`.
-Regel: Nichts davon wird erfunden. In der Vorschau ist jede dieser Stellen gelb markiert (`<mark data-open-point>`).
+Regel: Nichts davon wird erfunden. **Auf der Website wird nichts davon angezeigt**, auch nicht in der Vorschau: keine gelben
+Markierungen, keine Foto-Schilder, kein Schalter „offene Punkte“ (Wunsch Nave, 10.12.2026). Diese Datei ist die einzige Liste.
+Wieder einschalten: `showOpenPoints` in `src/lib/env.ts`.
 Der Live-Build bricht ab, solange Domain oder Impressumsangaben unbestätigt sind.
 
 Stand: 10.12.2026 (Redesign „Gaststube aus Stein und Holz“)
@@ -26,6 +28,7 @@ Stand: 10.12.2026 (Redesign „Gaststube aus Stein und Holz“)
 | 11 | **Mailversand-Dienst** mit Servern in der EU; Absenderdomain mit SPF, DKIM, DMARC | Nave | Worker-Secrets `MAIL_API_KEY`, `MAIL_FROM` (Etappe 5) |
 | 12 | **Empfänger der Tischanfragen** | Kunde | Worker-Secret `MAIL_TO_RESERVATION` |
 | 13 | **Datenschutzerklärung**: Mailversand-Dienst und Übersetzungsdienst namentlich nennen, sobald festgelegt | Nave | `src/i18n/*.ts` → `privacy.*` |
+| 14 | **Foto aus der Google-Rezension** (`familie`, `pizzabaecker-holzofen-teig.jpg`) ist nur Vorschau: durch ein eigenes Foto ersetzen oder schriftliche Erlaubnis des Urhebers einholen | Kunde / Nave | `src/lib/photos.ts` → `familie`; `src/assets/CREDITS.md` |
 
 ## 2. Inhalte vom Kunden
 
@@ -89,12 +92,12 @@ Name, Adresse und Telefon stehen überall genau wie auf der Website (Quelle: `sr
 
 Seit dem Redesign vom 10.12.2026 gibt es **keine gezeichneten Platzhalter mehr**. Auf der Website stehen zwei echte Fotos des Restaurants
 (von visitluxembourg.com, „©La Belle Vallée Sàrl“) und vier Stockfotos von Unsplash ohne Personen. Herkunft und Lizenzen: `src/assets/CREDITS.md`.
-In der Vorschau trägt jedes Foto eine kleine Zeile „Stockfoto – wird durch ein eigenes Foto ersetzt“ beziehungsweise „Foto vom Restaurant (visitluxembourg) – Freigabe offen“.
+Auf der Website tragen die Fotos kein Schild mehr; welches Foto Stock, nur freigabepflichtig oder nur Vorschau ist, steht ausschließlich in der Tabelle unten.
 
 | Foto-Platz | Sektion | Heute | Was fehlt | Wer |
 |---|---|---|---|---|
 | `hero.ofen` | Startseite, Hero | Stock: Margherita vor dem Holzfeuer | echtes Foto der Ofenöffnung mit Pizza auf dem Schieber | Kunde |
-| `hero.pizza` | Startseite, Hero; Kopf der Bestellseite; 404 | Stock, **freigestellt**: Margherita (aus `bestellen.tuete`) | echtes Foto einer eigenen Pizza von oben, das Nave freistellt | Kunde, Nave |
+| `hero.pizza` | Startseite, Hero; Kopf der Bestellseite; 404 | **eigenes Foto, freigestellt**: Pizza mit Salami, Schinken und Champignons (Nave, 10.12.2026, Abendlicht, ~1040 px) | beim Fotoshooting dieselbe Pizza von oben bei Tageslicht in voller Auflösung, Nave stellt frei | Kunde, Nave |
 | `karte.pizza` | Angebot „Pizza“ | Stock: Pizza auf Holzbrett | echtes Foto einer Pizza von oben | Kunde |
 | `karte.teller` | Kopf der Speisekarte und von Tisch anfragen | Stock, **freigestellt**: Teller Lasagne | echtes Foto eines Tellers (Lasagne oder Pasta) von schräg oben, das Nave freistellt | Kunde, Nave |
 | `angebot.pasta` | Angebot „Pasta“ | Stock: Lasagne | echtes Foto der Lasagne | Kunde |
@@ -103,7 +106,7 @@ In der Vorschau trägt jedes Foto eine kleine Zeile „Stockfoto – wird durch 
 | `angebot.gaststube` | Angebot „In der Gaststube essen“ | **Ausschnitt** aus dem Gaststuben-Foto (Tische und Theke, 600 × 700 px) | Foto der gedeckten Tische am Abend (Fotoshooting) | Kunde |
 | `bar.wein` | zurzeit auf keiner Seite | **echtes Foto** (visitluxembourg, Bar mit Weinflaschen) | Freigabe des Kunden; wird erst gezeigt, wenn ein Text dazu passt | Kunde |
 | `ofen.feuer` | Holzofen | **Ausschnitt** aus dem Gaststuben-Foto (360 × 450 px, am Desktop leicht weich) | Nahaufnahme von Ofen und Glut in voller Auflösung (Fotoshooting) | Kunde |
-| `familie` | Beim Vito | keins (Sektion ohne Bild) | **nur echtes Foto** | Kunde |
+| `familie` | Beim Vito | **nur Vorschau**: Pizzabäcker am Holzofen, Foto eines Gastes aus den Google-Rezensionen (Ausschnitt, 858 × 542 px) | **echtes eigenes Foto** der Familie oder des Chefs am Ofen; das Rezensionsfoto vor dem Livegang entfernen (Abschnitt 1, Punkt 14) | Kunde |
 | `terrass` | Gaststube | keins | Foto der Terrasse, kein Stock | Kunde |
 | `advent` | Gaststube (Advent) | keins | **jetzt im Dezember fotografieren lassen** | Kunde |
 | `og.default` | Vorschaubild beim Teilen | aus dem Hero-Foto erzeugt (`npm run assets`) | wird mit dem echten Hero-Foto neu erzeugt | Nave |
@@ -117,7 +120,7 @@ Vor dem Livegang Zahlen aktualisieren und den Link auf das bestätigte Google-Pr
 ## Automatisch gefunden im Code
 
 <!-- AUTO:BEGIN – von scripts/open-points.mjs erzeugt, nicht von Hand ändern -->
-Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10, FEHLT: 58, UNBESTÄTIGT: 13).
+Stand: automatisch bei jedem `npm run check`. 83 Vermerke (confirmed: false: 10, FEHLT: 59, UNBESTÄTIGT: 14).
 
 | Art | Vermerk | Stelle | × |
 |---|---|---|---|
@@ -135,43 +138,44 @@ Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10,
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/de.ts:173` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/de.ts:174` | 1 |
 | FEHLT | – | `src/i18n/de.ts:176` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/de.ts:265` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/de.ts:267` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:268` | 1 |
-| FEHLT | Phase 2 | `src/i18n/de.ts:353` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:619` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:620` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:621` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/de.ts:269` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/de.ts:271` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:272` | 1 |
+| FEHLT | Phase 2 | `src/i18n/de.ts:357` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:623` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:624` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:625` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/en.ts:145` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/en.ts:146` | 1 |
 | FEHLT | – | `src/i18n/en.ts:148` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/en.ts:237` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/en.ts:239` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:240` | 1 |
-| FEHLT | Phase 2 | `src/i18n/en.ts:325` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:591` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:592` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:593` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/en.ts:241` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/en.ts:243` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:244` | 1 |
+| FEHLT | Phase 2 | `src/i18n/en.ts:329` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:595` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:596` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:597` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/fr.ts:146` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/fr.ts:147` | 1 |
 | FEHLT | – | `src/i18n/fr.ts:149` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/fr.ts:238` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/fr.ts:240` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:241` | 1 |
-| FEHLT | Phase 2 | `src/i18n/fr.ts:326` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:592` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:593` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:594` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/fr.ts:242` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/fr.ts:244` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:245` | 1 |
+| FEHLT | Phase 2 | `src/i18n/fr.ts:330` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:596` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:597` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:598` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/lb.ts:148` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/lb.ts:149` | 1 |
 | FEHLT | – | `src/i18n/lb.ts:151` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/lb.ts:240` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/lb.ts:242` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:243` | 1 |
-| FEHLT | Phase 2 | `src/i18n/lb.ts:328` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:594` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:595` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:596` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/lb.ts:244` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/lb.ts:246` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:247` | 1 |
+| FEHLT | Phase 2 | `src/i18n/lb.ts:332` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:598` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:599` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:600` | 1 |
+| FEHLT | – | `src/lib/env.ts:17` | 1 |
 | FEHLT | – | `src/views/Imprint.astro:25` | 1 |
 | FEHLT | Phase 2 | `src/views/Privacy.astro:2` | 1 |
 | UNBESTÄTIGT | Schreibweise | `src/components/Footer.astro:42` | 1 |
@@ -184,6 +188,7 @@ Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10,
 | UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/en.ts:139` | 1 |
 | UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/fr.ts:140` | 1 |
 | UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/lb.ts:142` | 1 |
+| UNBESTÄTIGT | – | `src/lib/env.ts:17` | 1 |
 | UNBESTÄTIGT | Schreibweise der Straße | `src/views/Home.astro:295` | 1 |
 | UNBESTÄTIGT | ${f.open ?? 'bestätigen'} | `src/views/Imprint.astro:26` | 1 |
 | UNBESTÄTIGT | Kategorien und Karte liefert der Kunde | `src/views/Menu.astro:39` | 1 |
