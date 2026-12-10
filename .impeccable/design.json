@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T14:03:28.443Z",
+  "title": "Design System: La Belle Vallée – Beim Vito",
+  "extensions": {
+    "colorMeta": {
+      "glut": {
+        "role": "primary",
+        "displayName": "Ember Orange",
+        "canonical": "oklch(67.8% 0.164 43.1)",
+        "tonalRamp": [
+          "#1d0200",
+          "#470a00",
+          "#771800",
+          "#a43000",
+          "#c75c2b",
+          "#dc8e6e",
+          "#eebfac",
+          "#ffe6d9"
+        ]
+      },
+      "glut-hell": {
+        "role": "primary",
+        "displayName": "Fanned Ember",
+        "canonical": "oklch(71.2% 0.156 44.6)",
+        "tonalRamp": [
+          "#1c0300",
+          "#460d00",
+          "#741c00",
+          "#a03500",
+          "#c45f2d",
+          "#d99070",
+          "#ecbfac",
+          "#ffe7da"
+        ]
+      },
+      "glut-dunkel": {
+        "role": "primary",
+        "displayName": "Banked Ember",
+        "canonical": "oklch(52.6% 0.152 40.2)",
+        "tonalRamp": [
+          "#1c0300",
+          "#460d00",
+          "#741c00",
+          "#a03400",
+          "#c45e39",
+          "#da8f75",
+          "#ecbfaf",
+          "#ffe7dc"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Kiln Rust",
+        "canonical": "oklch(50.5% 0.146 40.3)",
+        "tonalRamp": [
+          "#1b0300",
+          "#440f00",
+          "#721f00",
+          "#9e3706",
+          "#c1603d",
+          "#d79077",
+          "#eac0b0",
+          "#ffe7dc"
+        ]
+      },
+      "buche": {
+        "role": "secondary",
+        "displayName": "Light Beech",
+        "canonical": "oklch(73.9% 0.087 78.0)",
+        "tonalRamp": [
+          "#120900",
+          "#322002",
+          "#553a04",
+          "#78571a",
+          "#9b7a46",
+          "#b8a17d",
+          "#d6c8b4",
+          "#f7eddf"
+        ]
+      },
+      "putz": {
+        "role": "neutral",
+        "displayName": "Lime Plaster",
+        "canonical": "oklch(95.7% 0.012 79.8)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#433f3a",
+          "#615d56",
+          "#848079",
+          "#a7a49f",
+          "#cccac7",
+          "#efeeec"
+        ]
+      },
+      "putz-2": {
+        "role": "neutral",
+        "displayName": "Plaster Shadow",
+        "canonical": "oklch(93.3% 0.018 81.3)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#27241e",
+          "#443f37",
+          "#635d53",
+          "#857f75",
+          "#a8a49d",
+          "#cdcac6",
+          "#f0eeeb"
+        ]
+      },
+      "stein": {
+        "role": "neutral",
+        "displayName": "Quartzite",
+        "canonical": "oklch(91.2% 0.021 81.8)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#27241d",
+          "#443f35",
+          "#645d51",
+          "#867f74",
+          "#a9a49b",
+          "#cdcac5",
+          "#f0eeeb"
+        ]
+      },
+      "stein-tief": {
+        "role": "neutral",
+        "displayName": "Deep Quartzite",
+        "canonical": "oklch(83.2% 0.031 78.8)",
+        "tonalRamp": [
+          "#0e0b07",
+          "#29231a",
+          "#473e30",
+          "#675c4a",
+          "#8a7f6e",
+          "#aba397",
+          "#cfcac2",
+          "#f1eee9"
+        ]
+      },
+      "weiss": {
+        "role": "neutral",
+        "displayName": "Whitewash",
+        "canonical": "oklch(99.4% 0.006 84.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252422",
+          "#41403d",
+          "#5f5d5a",
+          "#82807d",
+          "#a6a4a2",
+          "#cbcac9",
+          "#efeeed"
+        ]
+      },
+      "schiefer": {
+        "role": "neutral",
+        "displayName": "Oven Slate",
+        "canonical": "oklch(27.5% 0.007 67.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#423f3c",
+          "#605d59",
+          "#837f7c",
+          "#a6a4a2",
+          "#cccac9",
+          "#efeeed"
+        ]
+      },
+      "schiefer-2": {
+        "role": "neutral",
+        "displayName": "Slate Edge",
+        "canonical": "oklch(31.2% 0.009 67.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262421",
+          "#433f3b",
+          "#615d58",
+          "#847f7b",
+          "#a7a4a1",
+          "#cccac8",
+          "#efeeed"
+        ]
+      },
+      "russ": {
+        "role": "neutral",
+        "displayName": "Soot",
+        "canonical": "oklch(20.2% 0.011 48.1)",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#272321",
+          "#443e3b",
+          "#635c58",
+          "#867e7b",
+          "#a9a3a1",
+          "#cdcac8",
+          "#f0eeed"
+        ]
+      },
+      "teig": {
+        "role": "neutral",
+        "displayName": "Dark Dough",
+        "canonical": "oklch(43.7% 0.029 58.8)",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2b221c",
+          "#4a3d33",
+          "#6a5a4e",
+          "#8d7d71",
+          "#aea299",
+          "#d0c9c4",
+          "#f2edea"
+        ]
+      },
+      "mehl": {
+        "role": "neutral",
+        "displayName": "Flour",
+        "canonical": "oklch(93.2% 0.020 74.7)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28231e",
+          "#453f36",
+          "#655c51",
+          "#877f74",
+          "#aaa49c",
+          "#cdcac5",
+          "#f0eeeb"
+        ]
+      },
+      "asche": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "oklch(79.2% 0.032 68.9)",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2a221a",
+          "#493d30",
+          "#6a5b4b",
+          "#8c7d6e",
+          "#ada397",
+          "#d0c9c3",
+          "#f2eee9"
+        ]
+      },
+      "ziegel": {
+        "role": "neutral",
+        "displayName": "Oven Brick",
+        "canonical": "oklch(35.5% 0.071 42.4)",
+        "tonalRamp": [
+          "#140804",
+          "#351d13",
+          "#5a3525",
+          "#7f503d",
+          "#a27461",
+          "#be9c8e",
+          "#dac5bd",
+          "#faebe5"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Worn Stone Stroke",
+        "canonical": "oklch(64.5% 0.031 62.1)",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2b221b",
+          "#4a3d32",
+          "#6b5a4c",
+          "#8d7d6f",
+          "#aea298",
+          "#d0c9c3",
+          "#f2ede9"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Signal Red",
+        "canonical": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4b0001",
+          "#7d0002",
+          "#ac1d17",
+          "#d05043",
+          "#e3887b",
+          "#f3bbb2",
+          "#ffe4de"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home H1 only; Schibsted Grotesk 700, balanced."
+      },
+      "headline-page": {
+        "displayName": "Page headline",
+        "purpose": "H1 of inner pages on plaster."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2 on plaster and stone."
+      },
+      "headline-slate": {
+        "displayName": "Slate headline",
+        "purpose": "H1/H2 on slate only, Flour, optical sizing auto; smaller step clamp(2rem, 4.2vw, 3.25rem)."
+      },
+      "numeral-slate": {
+        "displayName": "Slate numeral",
+        "purpose": "Big queue line on the Ofenplan status page; step numbers in the oven band (2.5rem)."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "House name; 1.6875rem from 768px, footer clamp(2.25rem, 5vw, 3.5rem). No logo exists, the wordmark is the identity."
+      },
+      "title-panel": {
+        "displayName": "Panel title",
+        "purpose": "Headings inside white Operate panels (order steps, forms)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3, offer niche titles, FAQ questions; 1.375rem from 768px."
+      },
+      "dish": {
+        "displayName": "Dish",
+        "purpose": "Dish name and price on the menu list, lining proportional figures."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Sentence under a headline, Dark Dough (Ash on slate), max 58ch; 1.25rem from 768px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 62ch; 1.125rem from 768px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Hints, allergens, legends, breadcrumbs."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Every button label, sentence case, no trailing arrow."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ember-contact",
+        "value": "0 1px 0 rgb(255 255 255 / 0.35) inset, 0 6px 14px -10px rgb(122 46 14 / 0.7)",
+        "purpose": "Primary button at rest: 1px top highlight plus a soft blurred contact shadow (not a hard offset)."
+      },
+      {
+        "name": "ember-contact-hover",
+        "value": "0 1px 0 rgb(255 255 255 / 0.35) inset, 0 12px 22px -14px rgb(122 46 14 / 0.8)",
+        "purpose": "Primary button hover."
+      },
+      {
+        "name": "panel-rest",
+        "value": "0 22px 44px -34px rgb(42 39 36 / 0.45)",
+        "purpose": "White Operate panels on plaster, with a 1px rgb(27 21 18 / 0.09) border."
+      },
+      {
+        "name": "panel-on-slate",
+        "value": "0 30px 60px -36px rgb(0 0 0 / 0.7)",
+        "purpose": "White panels placed on slate, no border."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 24px 40px -24px rgb(42 39 36 / 0.5)",
+        "purpose": "Language menu."
+      },
+      {
+        "name": "floating-bar",
+        "value": "0 18px 36px -18px rgb(42 39 36 / 0.8)",
+        "purpose": "Mobile action bar and order bar."
+      },
+      {
+        "name": "order-column",
+        "value": "0 24px 48px -30px rgb(42 39 36 / 0.9)",
+        "purpose": "Sticky order column from 1024px."
+      },
+      {
+        "name": "niche-lip",
+        "value": "inset 0 2px 0 rgb(255 255 255 / 0.6)",
+        "purpose": "Stone arch behind the hero photo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for every state change and reveal."
+      },
+      {
+        "name": "state",
+        "value": "160ms–200ms",
+        "purpose": "Color, border and background changes on buttons, links, fields, segments."
+      },
+      {
+        "name": "underline-draw",
+        "value": "320ms (nav, footer) / 420ms (offer titles)",
+        "purpose": "Ember underline drawing from the left on hover or current page."
+      },
+      {
+        "name": "niche-zoom",
+        "value": "900ms, scale(1.055)",
+        "purpose": "Offer photo moving inside its still arch on hover (hover: hover only)."
+      },
+      {
+        "name": "faq-toggle",
+        "value": "260ms fill, 380ms bar fold",
+        "purpose": "Plus becoming minus while the answer unfolds in height."
+      },
+      {
+        "name": "arch-draw",
+        "value": "1600ms stroke-dashoffset over a 26% ghost",
+        "purpose": "The one authored scroll moment in the oven band; once, never on scroll back."
+      },
+      {
+        "name": "disc-roll-in",
+        "value": "900ms, delays 1300/1500/1700ms",
+        "purpose": "Order discs rolling into the drawn arch."
+      },
+      {
+        "name": "steps-stagger",
+        "value": "800ms, delays 0/140/320ms, 16px from left/below/right, from 0.32 opacity",
+        "purpose": "The three \"So bestellen\" steps."
+      },
+      {
+        "name": "queue-advance",
+        "value": "600ms transform",
+        "purpose": "Ofenplan discs rolling into the oven when the queue advances."
+      },
+      {
+        "name": "fire-flicker",
+        "value": "3.2s ease-in-out alternate, opacity 0.85–1",
+        "purpose": "Fire inside the Ofenplan oven; off under prefers-reduced-motion."
+      },
+      {
+        "name": "bar-slide",
+        "value": "360ms translateY",
+        "purpose": "Mobile action bar entering after the hero."
+      },
+      {
+        "name": "step-in",
+        "value": "420ms, 8px rise",
+        "purpose": "Order wizard step appearing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "480px",
+        "purpose": "Below: buttons in a row go full width."
+      },
+      {
+        "name": "sm",
+        "value": "560px",
+        "purpose": "Two-column field pairs; order bar layout."
+      },
+      {
+        "name": "md",
+        "value": "640px",
+        "purpose": "Offer niche spacing; dish row layout; legal dl grid."
+      },
+      {
+        "name": "tablet",
+        "value": "768px",
+        "purpose": "Gutter 40px, larger body and lead, arch rise 96px, section spacing steps up."
+      },
+      {
+        "name": "wide",
+        "value": "900px",
+        "purpose": "Mobile action bar hides; family and page-head photo grids."
+      },
+      {
+        "name": "desktop",
+        "value": "1024px",
+        "purpose": "12-column grid, desktop navigation, sticky order column."
+      },
+      {
+        "name": "menu-columns",
+        "value": "1100px",
+        "purpose": "Full menu in two columns."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one Ember action per screen (\"Online bestellen\"); Soot text, soft contact shadow, no arrow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Online bestellen</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 54px; padding: 0 28px; border-radius: 999px; background: var(--color-glut, #e8703a); color: var(--color-russ, #1b1512); font: 700 1.0625rem/1 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.005em; text-decoration: none; box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 6px 14px -10px rgb(122 46 14 / 0.7); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--color-glut-hell, #f07e48); box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 12px 22px -14px rgb(122 46 14 / 0.8); } .ds-btn-primary:active { background: #dc6330; } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-russ, #1b1512); outline-offset: 3px; }"
+    },
+    {
+      "name": "Call Button (Secondary)",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline pill with the phone icon; the button stays still, the icon tilts on hover.",
+      "html": "<a class=\"ds-btn-call\" href=\"tel:+352834413\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.6l1.4 3.9-2 1.4a12.4 12.4 0 0 0 6.6 6.6l1.4-2 3.9 1.4v2.6a1.9 1.9 0 0 1-2 1.9A16.6 16.6 0 0 1 4.6 5.5a1.9 1.9 0 0 1 2-2Z\"/></svg><span>Anrufen: 83 44 13</span></a>",
+      "css": ".ds-btn-call { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 54px; padding: 0 28px; border-radius: 999px; background: transparent; color: var(--color-russ, #1b1512); font: 700 1.0625rem/1 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--color-russ, #1b1512); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-call svg { flex: none; transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-call:hover { background: rgb(27 21 18 / 0.05); } .ds-btn-call:hover svg { transform: rotate(-14deg); } .ds-btn-call:focus-visible { outline: 3px solid var(--color-russ, #1b1512); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, Whitewash field with a 1.5px worn-stone stroke, hint below; focus adds an Ember ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Telefon</span><input class=\"ds-input\" type=\"tel\" autocomplete=\"tel\" placeholder=\"z. B. 621 123 456\"><span class=\"ds-field__hint\">Wir rufen Sie zur Bestätigung an.</span></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); max-width: 360px; } .ds-field__label { font-weight: 700; font-size: 1rem; } .ds-field__hint { font-size: 0.875rem; line-height: 1.45; color: var(--color-teig, #5e4e42); } .ds-input { width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #9c8a7b; background: var(--color-weiss, #fffdf9); color: var(--color-russ, #1b1512); font: 400 16px/1.4 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-input::placeholder { color: #7a6a5d; } .ds-input:hover { border-color: var(--color-teig, #5e4e42); } .ds-input:focus-visible { outline: none; border-color: var(--color-russ, #1b1512); box-shadow: 0 0 0 3px rgb(232 112 58 / 0.45); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Bodoni wordmark with tagline at left; Schibsted links whose Ember underline draws on hover and stays for the current page; call number as a compact secondary pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__mark\" href=\"#\"><span class=\"ds-nav__name\">La Belle Vallée</span><span class=\"ds-nav__tag\">Pizzeria in Fouhren</span></a><div class=\"ds-nav__links\"><a href=\"#\" aria-current=\"page\">Speisekarte</a><a href=\"#\">Bestellen</a><a href=\"#\">Tisch anfragen</a><a class=\"ds-nav__call\" href=\"tel:+352834413\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.6l1.4 3.9-2 1.4a12.4 12.4 0 0 0 6.6 6.6l1.4-2 3.9 1.4v2.6a1.9 1.9 0 0 1-2 1.9A16.6 16.6 0 0 1 4.6 5.5a1.9 1.9 0 0 1 2-2Z\"/></svg><span>83 44 13</span></a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 0 20px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); background: var(--color-putz, #f5f0e8); } .ds-nav__mark { display: inline-grid; gap: 3px; text-decoration: none; color: inherit; } .ds-nav__name { font: 600 1.6875rem/1 'Bodoni Moda', 'Bodoni 72', Didot, 'Times New Roman', serif; letter-spacing: -0.01em; } .ds-nav__tag { font-size: 0.8125rem; font-weight: 500; color: var(--color-teig, #5e4e42); } .ds-nav__links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; } .ds-nav__links a:not(.ds-nav__call) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 500; color: inherit; text-decoration: none; background-image: linear-gradient(var(--color-glut, #e8703a), var(--color-glut, #e8703a)); background-repeat: no-repeat; background-position: 12px calc(100% - 9px); background-size: 0 2px; transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav__links a:not(.ds-nav__call):hover, .ds-nav__links a[aria-current='page'] { background-size: calc(100% - 24px) 2px; } .ds-nav__call { display: inline-flex; align-items: center; gap: 0.5em; min-height: 46px; padding: 0 18px; margin-left: 8px; border-radius: 999px; font-weight: 700; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--color-russ, #1b1512); } .ds-nav__call:hover { background: rgb(27 21 18 / 0.05); } .ds-nav a:focus-visible { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Offer Niche",
+      "kind": "custom",
+      "refersTo": "photo-arch",
+      "description": "Signature: photo in an arch window, title is the link over the whole niche; on hover the photo moves inside its still arch while the title underline draws.",
+      "html": "<div class=\"ds-niche\"><div class=\"ds-niche__photo\"><div class=\"ds-niche__img\"></div></div><h3 class=\"ds-niche__title\"><a href=\"#\">Pizza aus dem Holzofen</a></h3><p class=\"ds-niche__text\">Margherita, Capricciosa, Scampi und mehr.</p></div>",
+      "css": ".ds-niche { position: relative; width: 220px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); } .ds-niche__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 9999px 9999px 0 0; background: var(--color-stein-tief, #d3c6b2); } .ds-niche__img { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 100%, #f07e48 0%, #b04315 32%, #5a2e1c 58%, #2a2724 100%); filter: saturate(0.94) contrast(1.04); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 900ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-niche__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(232 112 58 / 0.12) 0%, rgb(27 21 18 / 0) 50%); mix-blend-mode: soft-light; } .ds-niche__title { margin: 14px 0 0; font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; } .ds-niche__title a { color: inherit; text-decoration: none; padding-bottom: 2px; background-image: linear-gradient(var(--color-glut, #e8703a), var(--color-glut, #e8703a)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; transition: background-size 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-niche__title a::after { content: ''; position: absolute; inset: 0; } .ds-niche__text { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--color-teig, #5e4e42); } .ds-niche:has(a:focus-visible) { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 6px; border-radius: 12px; } .ds-niche a:focus-visible { outline: none; } @media (hover: hover) { .ds-niche:hover .ds-niche__img { transform: scale(1.055); filter: saturate(1.04) contrast(1.06); } .ds-niche:hover .ds-niche__title a { background-size: 100% 2px; } }"
+    },
+    {
+      "name": "Menu Row",
+      "kind": "custom",
+      "refersTo": "dish-row",
+      "description": "Board-style list, not cards: name, dotted beech leader, price; topping and allergens beneath; category opens over a 2px Soot rule.",
+      "html": "<section class=\"ds-menu\"><h3 class=\"ds-menu__cat\">Pizza</h3><div class=\"ds-dish\"><div class=\"ds-dish__row\"><span class=\"ds-dish__name\">Margherita</span><span class=\"ds-dish__leader\"></span><span class=\"ds-dish__price\">9,00 €</span></div><p class=\"ds-dish__desc\">Tomate, Mozzarella, Basilikum</p><p class=\"ds-dish__meta\"><span class=\"ds-dish__feat\">vegetarisch</span>. Allergene: 1, 7</p></div></section>",
+      "css": ".ds-menu { max-width: 520px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); } .ds-menu__cat { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--color-russ, #1b1512); font-weight: 700; font-size: 1.375rem; line-height: 1.25; } .ds-dish__row { display: flex; align-items: baseline; gap: 10px; } .ds-dish__name, .ds-dish__price { font-weight: 700; font-size: 1.125rem; line-height: 1.3; font-variant-numeric: lining-nums proportional-nums; } .ds-dish__price { white-space: nowrap; } .ds-dish__leader { flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--color-buche, #c9a46a); transform: translateY(-0.3em); } .ds-dish__desc { margin: 2px 0 0; font-size: 1rem; line-height: 1.5; color: var(--color-teig, #5e4e42); } .ds-dish__meta { margin: 4px 0 0; font-size: 0.875rem; font-weight: 500; color: var(--color-teig, #5e4e42); }  .ds-dish__feat { font-style: italic; }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq-toggle",
+      "description": "Native details row on hairlines; a ringed plus folds into a filled minus as the answer opens.",
+      "html": "<details class=\"ds-faq\"><summary>Darf mein Hund mit?<span class=\"ds-pm\" aria-hidden=\"true\"></span></summary><p>Ja, Hunde dürfen mit rein.</p></details>",
+      "css": ".ds-faq { max-width: 560px; border-top: 1px solid rgb(27 21 18 / 0.16); border-bottom: 1px solid rgb(27 21 18 / 0.16); font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); } .ds-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 64px; padding: 16px 0; font-weight: 700; font-size: 1.1875rem; line-height: 1.35; transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:hover { color: var(--color-link, #a63f13); } .ds-faq summary:focus-visible { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 3px; border-radius: 6px; } .ds-faq p { margin: 0; padding: 0 56px 24px 0; line-height: 1.6; } .ds-pm { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(27 21 18 / 0.28); transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pm::before, .ds-pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 2px; background: currentColor; transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pm::after { transform: rotate(90deg); } .ds-faq summary:hover .ds-pm { box-shadow: inset 0 0 0 1.5px currentColor; } .ds-faq[open] .ds-pm { background: var(--color-russ, #1b1512); color: var(--color-weiss, #fffdf9); box-shadow: none; } .ds-faq[open] .ds-pm::after { transform: rotate(90deg) scaleX(0); }"
+    },
+    {
+      "name": "Pickup Time Segment",
+      "kind": "chip",
+      "refersTo": "segment-option-selected",
+      "description": "Two-option segmented control on a plaster track; the chosen option fills Soot.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Abholzeit\"><label><input type=\"radio\" name=\"ds-pick\" checked>So schnell wie möglich (ca. 25 Min.)</label><label><input type=\"radio\" name=\"ds-pick\">Später</label></div>",
+      "css": ".ds-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 460px; padding: 6px; border-radius: 18px; background: var(--color-putz-2, #efe8dc); box-shadow: inset 0 0 0 1px rgb(27 21 18 / 0.08); font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); } .ds-seg label { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 12px; border-radius: 13px; font-weight: 700; font-size: 0.9375rem; line-height: 1.25; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-seg label:hover { background: rgb(27 21 18 / 0.05); } .ds-seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-seg label:has(input:checked) { background: var(--color-russ, #1b1512); color: var(--color-putz, #f5f0e8); } .ds-seg label:has(input:focus-visible) { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quantity Stepper",
+      "kind": "button",
+      "refersTo": "qty-increment",
+      "description": "Two 48px circles around a tabular count: minus as a Soot ring, plus filled Soot.",
+      "html": "<div class=\"ds-qty\"><button class=\"ds-qty__btn\" type=\"button\" aria-label=\"Margherita: eine Pizza weniger\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><span class=\"ds-qty__n\">2</span><button class=\"ds-qty__btn ds-qty__btn--inc\" type=\"button\" aria-label=\"Margherita: eine Pizza mehr\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></div>",
+      "css": ".ds-qty { display: inline-flex; align-items: center; gap: 4px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; } .ds-qty__btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--color-russ, #1b1512); box-shadow: inset 0 0 0 1.5px var(--color-russ, #1b1512); cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-qty__btn:hover { background: rgb(27 21 18 / 0.06); } .ds-qty__btn:active { transform: scale(0.94); } .ds-qty__btn:focus-visible { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 2px; } .ds-qty__btn--inc { background: var(--color-russ, #1b1512); color: var(--color-putz, #f5f0e8); } .ds-qty__btn--inc:hover { background: var(--color-schiefer-2, #34302c); } .ds-qty__n { width: 3.25rem; text-align: center; font: 700 1.25rem/1 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--color-russ, #1b1512); }"
+    },
+    {
+      "name": "Ofenplan Stages",
+      "kind": "custom",
+      "refersTo": "slate-band",
+      "description": "Signature, on slate: the queue line in Bodoni and the four stages; done = Ember fill with check, current = Ember ring with dot and Flour label.",
+      "html": "<div class=\"ds-plan\"><p class=\"ds-plan__big\">Vor Ihnen: 2 Bestellungen</p><ol class=\"ds-stages\"><li data-state=\"done\"><span class=\"ds-stages__mark\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg></span>Bezahlt</li><li data-state=\"now\"><span class=\"ds-stages__mark\"></span>Wartet</li><li><span class=\"ds-stages__mark\"></span>Im Ofen</li><li><span class=\"ds-stages__mark\"></span>Abholbereit</li></ol></div>",
+      "css": ".ds-plan { padding: 40px 20px; text-align: center; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-mehl, #f1e7da); background: radial-gradient(ellipse 70% 42% at 50% 112%, rgb(232 112 58 / 0.2), transparent 72%), linear-gradient(180deg, var(--color-schiefer, #2a2724) 0%, #24211f 100%); } .ds-plan__big { margin: 0; font: 500 clamp(2rem, 7vw, 3.25rem)/1.05 'Bodoni Moda', 'Bodoni 72', Didot, 'Times New Roman', serif; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; } .ds-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 560px; margin: 32px auto 0; padding: 0; list-style: none; } .ds-stages li { position: relative; display: grid; justify-items: center; gap: 8px; font-size: 0.875rem; line-height: 1.25; color: var(--color-asche, #c9b8a6); } .ds-stages li + li::before { content: ''; position: absolute; top: 17px; right: calc(50% + 22px); width: calc(100% - 38px); height: 2px; background: rgb(201 184 166 / 0.28); } .ds-stages li[data-state='done'] + li::before { background: var(--color-glut, #e8703a); } .ds-stages__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgb(201 184 166 / 0.45); color: transparent; } .ds-stages li[data-state='done'] .ds-stages__mark { background: var(--color-glut, #e8703a); box-shadow: none; color: var(--color-russ, #1b1512); } .ds-stages li[data-state='now'] .ds-stages__mark { box-shadow: inset 0 0 0 2px var(--color-glut, #e8703a); background: radial-gradient(circle, var(--color-glut, #e8703a) 0 6px, transparent 7px); } .ds-stages li[data-state='now'] { color: var(--color-mehl, #f1e7da); font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Gaststube aus Stein und Holz",
+    "overview": "The site is the real dining room of the pizzeria in daylight: lime-washed plaster walls, quartzite stone, a little light beech, and at the centre the slate-clad oven with live fire. You walk through it in the order you would walk through the room. Plaster carries everything you read and operate, stone bands mark a change of subject, and only when you reach the oven does the ground turn to slate, with firelight rising from its foot. Every first screen answers the same question before anything else: wood-fired pizza and pasta in Fouhren, open today until a given hour, order online or call 83 44 13.\n\nThe system is light, calm and plain-spoken so that an older regular on a phone can order without help. Type is large, buttons are large, and each screen has one action in Ember Orange. Character comes from material and one recurring shape, not from ornament. The arch of the oven mouth and of the wall niche is the only silhouette: photographs sit in arch windows, the slate bands rise like an oven vault, and the Ofenplan draws the oven mouth itself. Photographs are real (the client's own where released, labelled stock otherwise) and share one grading so later client photos fit.\n\nThe world deliberately refuses the dark mood-board restaurant page: no dark page ground, no glowing orange halos or pointer lights, no boxed card grids, no drawings standing in for photographs, no badges.",
+    "keyCharacteristics": [
+      "Light lime-plaster ground with soft mottling and grain; never a flat fill.",
+      "Slate appears only where the oven is: oven band, Ofenplan, 404, footer, and the bars that carry the order.",
+      "One shape: the arch. Photos live in arch windows; interactive controls are pills and circles.",
+      "Schibsted Grotesk 700 heads everything on light grounds; Bodoni Moda is the wordmark and the voice on slate.",
+      "Ember Orange only for actions and fire; orange text on light grounds is Kiln Rust.",
+      "Lists, not cards: the menu, FAQ and legal text stand directly on plaster or stone with hairline rules.",
+      "Motion is quiet and earned: one hover (photo moves inside its still arch), one authored scroll moment (the oven arch draws itself)."
+    ],
+    "rules": [
+      {
+        "name": "The Glut Is Fire Rule",
+        "body": "Ember Orange marks what you can press and what burns. It never fills a section, never sits behind content as a halo, never follows the pointer. The only orange light in the room is firelight at the foot of a slate band and inside an oven drawing.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slate Is the Oven Rule",
+        "body": "The ground is plaster. Slate appears only where the oven is or where the order is being carried: oven band, Ofenplan status page, 404, footer, notice strip, order bar, mobile action bar. There is no dark mode and no dark page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rust for Words Rule",
+        "body": "When text must read as orange on a light ground, it is Kiln Rust (#a63f13), not Ember.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bodoni-on-Slate Rule",
+        "body": "Bodoni Moda appears only as the wordmark and on slate. On plaster and stone every heading is Schibsted Grotesk 700 with negative tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Italic Rule",
+        "body": "The only italic display word on the site is the number in the oven headline (\"Vier\" / \"Véier\" Minuten), because the four minutes are the statement. Dish features (\"vegetarisch\") are small italic body words, not display emphasis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Honest Figures Rule",
+        "body": "Fixed times, prices and phone numbers use lining proportional figures (Schibsted's tabular colon and comma are too wide). Tabular figures only where a number changes live: the queue count, the quantity field, the order-step counter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lime Wash Rule",
+        "body": "No ground is ever a flat fill. Plaster carries three soft radial clouds and 5% multiply grain; slate carries a linear deepening, 6% overlay grain and firelight at its foot (`radial-gradient(ellipse 70% 42% at 50% 112%, rgb(232 112 58 / 0.2), transparent 72%)`). At most two background layers plus grain.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Contact Rule",
+        "body": "Every drop shadow is blurred with a negative spread and tinted warm. No hard offset shadows, no grey ambient glows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Arch Rule",
+        "body": "Photographs sit in arch windows. A photo is never a rounded-rectangle card; where a frame must be wide, the arch flattens.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page ground Lime Plaster (#f5f0e8) with its radial clouds and 5% grain, and let stone bands fade in and out over 80px (120px from 768px).",
+      "**Do** put every photograph in an arch window (`9999px 9999px 0 0`, or the flattened `50% 50% 0 0 / 22% 22% 0 0` when wide) with the shared grading.",
+      "**Do** set every heading on plaster or stone in Schibsted Grotesk 700 with negative tracking, and keep Bodoni Moda for the wordmark and the slate.",
+      "**Do** give each screen exactly one Ember primary button (54px pill, Soot text); the call button is the secondary outline with the phone icon.",
+      "**Do** use Kiln Rust (#a63f13) for orange text on light grounds and Banked Ember (#b04315) for focus outlines.",
+      "**Do** answer hover with a drawn Ember underline (2px; 1.5px in the footer) and, in offer niches, a slow zoom of the photo inside its still arch.",
+      "**Do** use lining proportional figures for fixed times, prices and phone numbers; tabular figures only where numbers change live.",
+      "**Do** keep controls at least 44px tall (footer links 36px), fields and segment options 52px, quantity buttons 48px, and animate only transform and opacity, once per element, with a complete reduced-motion state."
+    ],
+    "donts": [
+      "**Don't** use a dark page ground or a dark mode; slate belongs to the oven band, the Ofenplan, the 404, the footer and the order bars.",
+      "**Don't** draw glowing orange circles, blurred halos or pointer-following light; orange light exists only as firelight at the foot of the slate and inside oven drawings.",
+      "**Don't** box content into card grids; the menu, FAQ and legal text stand on plaster or stone with hairline rules.",
+      "**Don't** set Ember Orange as text on plaster or stone (2.7:1).",
+      "**Don't** let a drawing stand in for a missing photograph; without a real photo the section runs as text only.",
+      "**Don't** add badges or coloured tags to dishes; features are small italic words.",
+      "**Don't** put an arrow after a button label or tracked uppercase labels above headings.",
+      "**Don't** use hard offset shadows; every shadow is blurred, negative-spread and warm.",
+      "**Don't** italicise display words other than the number in the oven headline."
+    ]
+  }
+}

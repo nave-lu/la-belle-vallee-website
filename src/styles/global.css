@@ -2728,15 +2728,34 @@ body.has-demo-bar .preview-pill {
 .odish__wish summary::-webkit-details-marker {
   display: none;
 }
-.odish__wish summary::before {
-  content: '+';
-  font-size: 1.1em;
-  text-decoration: none;
-  display: inline-block;
-  width: 0.8em;
+/* Plus aus zwei Balken wie bei den häufigen Fragen; offen klappt der senkrechte weg (kein Textzeichen als Symbol) */
+.odish__wish summary {
+  position: relative;
+  padding-left: 20px;
 }
-.odish__wish[open] summary::before {
-  content: '–';
+.odish__wish summary::before,
+.odish__wish summary::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 300ms var(--ease-out);
+}
+.odish__wish summary::after {
+  transform: rotate(90deg);
+}
+.odish__wish[open] summary::after {
+  transform: rotate(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .odish__wish summary::after {
+    transition: none;
+  }
 }
 .odish__wish .input {
   margin-top: 6px;
