@@ -44,13 +44,19 @@ const allergens = dish.allergens;
       }
     </span>
   </div>
-  {desc ? <p class="dish__desc">{desc}</p> : isPreview && <p class="dish__desc" set:html={r.h('menu.descriptionMissing')} />}
+  {
+    desc ? (
+      <p class="dish__desc">{desc}</p>
+    ) : (
+      isPreview && <p class="dish__desc" set:html={r.h(allergens === null ? 'menu.bothMissing' : 'menu.descriptionMissing')} />
+    )
+  }
   <p class="dish__meta small">
     {features.length > 0 && <span class="dish__feat">{features.join(', ')}</span>}
-    {features.length > 0 && (allergens?.length || allergens === null) ? <span aria-hidden="true">. </span> : null}
+    {features.length > 0 && (allergens?.length || (allergens === null && isPreview && desc)) ? <span aria-hidden="true">. </span> : null}
     {allergens && allergens.length > 0 && <span>{r.t('menu.allergensLabel')}: {allergens.join(', ')}</span>}
     {allergens && allergens.length === 0 && <span>{r.t('menu.allergensNone')}</span>}
-    {allergens === null && isPreview && <Fragment set:html={r.h('menu.allergensMissing')} />}
+    {allergens === null && isPreview && desc && <Fragment set:html={r.h('menu.allergensMissing')} />}
     {dish.example && isPreview && dish.exampleNote && <Fragment set:html={' ' + openMark(dish.exampleNote)} />}
   </p>
 </li>

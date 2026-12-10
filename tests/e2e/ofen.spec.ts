@@ -96,17 +96,21 @@ test('Wartezeit-Anzeige auf der Startseite zeigt eine Spanne oder den Öffnungsh
 
 test.describe('ohne JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  // Ohne JavaScript meldet Playwright Elemente nie als „stabil“ (rAF fehlt) – daher force
+  // Ohne JavaScript meldet Playwright Elemente nie als „stabil“ (rAF fehlt) – daher force.
+  // Vorher in die Mitte scrollen: sonst liegt das Feld manchmal unter der festen Leiste unten.
+  const center = (page: Page, sel: string) => page.locator(sel).evaluate((el) => el.scrollIntoView({ block: 'center' }));
 
   test('Formular → Demo-Zahlung → Statusseite vom Worker, mit Meta-Refresh', async ({ page }) => {
     await page.goto('/de/bestellen/');
     const qty = page.locator('[data-dish] input[type=number]').first();
     await qty.fill('2');
+    await center(page, 'input[name=pickup][value=later]');
     await page.check('input[name=pickup][value=later]', { force: true });
     await page.selectOption('#pickup-time', { index: 1 });
     await page.fill('#o-first', 'Marie');
     await page.fill('#o-phone', '621 123 456');
     await page.fill('#o-email', 'marie@example.lu');
+    await center(page, '#o-consent');
     await page.check('#o-consent', { force: true });
     await page.locator('[data-next]').click({ force: true });
     await expect(page.locator('[data-pay-items] li')).toHaveCount(1);

@@ -857,9 +857,11 @@ html[data-hide-open] .foto-badge {
   .hero__photo {
     grid-column: 8 / span 5;
     grid-row: 1;
-    aspect-ratio: 4 / 5;
+    /* Breite aus der Spalte bis an den rechten Rand, Höhe aus der Zeile (nicht umgekehrt: sonst ragt es hinaus) */
+    aspect-ratio: auto;
     margin-inline: 0 calc(-1 * max(var(--gutter), (100vw - var(--maxw)) / 2 + var(--gutter)));
     align-self: stretch;
+    min-height: min(36rem, 70svh);
     max-height: 82svh;
   }
 }
@@ -944,7 +946,10 @@ html[data-hide-open] .foto-badge {
   }
 }
 .today__status {
-  font-size: 1.125rem;
+  margin-top: 6px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
 }
 .today__note {
   margin-top: 14px;
@@ -955,15 +960,12 @@ html[data-hide-open] .foto-badge {
   color: var(--color-teig);
 }
 
-/* Wartezeit-Anzeige (Ofenplan, Briefing C9.1) */
-.wait {
-  border-left: 3px solid var(--color-glut);
-  padding: 2px 0 2px 16px;
-}
+/* Wartezeit-Anzeige (Ofenplan, Briefing C9.1): schlichter Text, die Knöpfe darunter tragen die Aktion */
 .wait__line {
   font-weight: 700;
-  font-size: 1.1875rem;
-  line-height: 1.35;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 /* Platz für den im Browser berechneten Text reservieren (sonst springt der Inhalt darunter, CLS) */
 .js .wait[data-wait] {
@@ -978,11 +980,6 @@ html[data-hide-open] .foto-badge {
   margin-top: 4px;
   color: var(--color-teig);
   font-size: 0.9375rem;
-}
-.wait[data-state='full'],
-.wait[data-state='closed'],
-.wait[data-state='paused'] {
-  border-left-color: var(--color-teig);
 }
 .on-dark .demo-chip {
   background: rgb(241 231 218 / 0.12);
@@ -1014,9 +1011,9 @@ html[data-hide-open] .foto-badge {
 }
 .oven__media {
   position: relative;
-  height: 92svh;
-  min-height: 560px;
-  max-height: 900px;
+  height: 68svh;
+  min-height: 460px;
+  max-height: 720px;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
 }
@@ -1226,7 +1223,7 @@ html[data-hide-open] .example-note {
 .steps li {
   counter-increment: step;
   display: grid;
-  grid-template-columns: 52px 1fr;
+  grid-template-columns: 44px 1fr;
   gap: 16px;
   align-items: start;
 }
@@ -1234,15 +1231,15 @@ html[data-hide-open] .example-note {
   content: counter(step);
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.625rem;
-  color: var(--color-russ);
-  background: var(--color-glut);
-  box-shadow: 0 10px 26px -12px rgb(232 112 58 / 0.8);
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--color-glut);
+  border: 1.5px solid rgb(232 112 58 / 0.55);
 }
 .steps h3 {
   margin-top: 6px;
@@ -1567,6 +1564,14 @@ html[data-hide-open] .example-note {
   font-size: 0.8125rem;
   margin-left: 8px;
   color: var(--color-asche);
+}
+.hours-win {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 14px;
+}
+.hours-win:last-child {
+  margin-right: 0;
 }
 .hours-table .rest {
   color: var(--color-asche);
@@ -2045,56 +2050,45 @@ body.has-demo-bar .preview-pill {
 /* ------------------------------------------------------------------
    Online bestellen (Ofenplan, Briefing C9.2)
 ------------------------------------------------------------------- */
+/* Schrittleiste: eine ruhige Fortschrittsleiste in vier Teilen, Schritte darunter benannt.
+   Am Handy steht nur der Name des aktuellen Schritts da (die anderen bleiben für Screenreader). */
 .order-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 6px;
-  margin-top: 26px;
-  counter-reset: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+  max-width: 640px;
 }
 .order-steps li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 4px 14px 4px 5px;
-  border-radius: 999px;
-  background: rgb(241 231 218 / 0.06);
-  box-shadow: inset 0 0 0 1px rgb(241 231 218 / 0.14);
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+  box-shadow: inset 0 3px 0 rgb(241 231 218 / 0.16);
   color: var(--color-asche);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  line-height: 1.2;
-}
-.order-steps__n {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgb(241 231 218 / 0.1);
-  color: var(--color-mehl);
-  font-weight: 700;
   font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.order-steps li[aria-current='step'],
+.order-steps li[data-done] {
+  box-shadow: inset 0 3px 0 var(--color-glut);
 }
 .order-steps li[aria-current='step'] {
-  background: var(--color-mehl);
-  color: var(--color-russ);
-  box-shadow: none;
+  color: var(--color-mehl);
   font-weight: 700;
 }
-.order-steps li[aria-current='step'] .order-steps__n {
-  background: var(--color-glut);
-  color: var(--color-russ);
-}
-.order-steps li[data-done] .order-steps__n {
-  background: var(--color-glut);
-  color: var(--color-russ);
+.order-steps__n {
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 559px) {
-  /* am Handy: nur Nummern, der aktuelle Schritt mit Namen */
-  .order-steps li:not([aria-current='step']) > span:not(.order-steps__n):not(.sr-only) {
+  .order-steps li {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .order-steps__n {
+    display: none;
+  }
+  .order-steps li:not([aria-current='step']) > span:not(.sr-only) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -2102,8 +2096,11 @@ body.has-demo-bar .preview-pill {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
   }
-  .order-steps li:not([aria-current='step']) {
-    padding: 4px;
+}
+/* Bestellseite am Handy: ohne Kopf-Foto, die Karte beginnt gleich unter der Wartezeit */
+@media (max-width: 899px) {
+  .is-order .page-head__grid > .foto {
+    display: none;
   }
 }
 .demo-strip {
@@ -2209,6 +2206,37 @@ body.has-demo-bar .preview-pill {
   margin-inline: -12px;
   padding-inline: 12px;
   border-radius: 14px;
+}
+/* Mit JavaScript: Solange nichts gewählt ist, nur „+“. „−“ und Zahl halten ihren Platz (nichts springt) */
+.js .odish:not([data-chosen]) [data-dec],
+.js .odish:not([data-chosen]) .qty__input {
+  visibility: hidden;
+}
+/* Am Handy: Mengenwahl rechts neben Merkmalen und Allergenen statt in eigener Zeile */
+@media (max-width: 639px) {
+  .odish {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 6px;
+  }
+  .odish__main {
+    display: contents;
+  }
+  .odish .dish__row,
+  .odish .dish__desc,
+  .odish__wish {
+    grid-column: 1 / -1;
+  }
+  .odish .dish__meta {
+    grid-column: 1;
+    align-self: center;
+    margin: 0;
+  }
+  .odish .qty {
+    grid-column: 2;
+    justify-self: end;
+    align-self: center;
+  }
 }
 @media (min-width: 640px) {
   .odish {

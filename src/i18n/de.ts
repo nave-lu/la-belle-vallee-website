@@ -94,7 +94,6 @@ const de = {
     closedNext: 'Jetzt geschlossen. Wieder geöffnet {day} ab {time}.',
     tomorrow: 'morgen',
     closedToday: 'Heute geschlossen.',
-    todayLine: 'Heute: {times}',
     fallback: 'Öffnungszeiten',
   },
   wait: {
@@ -248,6 +247,7 @@ const de = {
     descriptionMissing: '[FEHLT — Belag laut Karte]',
     allergensLabel: 'Allergene',
     allergensMissing: '[FEHLT — Allergene laut Karte]',
+    bothMissing: '[FEHLT — Belag und Allergene laut Karte]',
     allergensNone: 'keine der 14 Allergene',
     allergensTitle: 'Allergene erklärt',
     allergensIntro: 'Die Ziffern hinter jedem Gericht stehen für diese Allergene:',

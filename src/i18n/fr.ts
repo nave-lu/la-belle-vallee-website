@@ -68,7 +68,6 @@ const fr: Dict = {
     closedNext: 'Fermé pour le moment. De nouveau ouvert {day} dès {time}.',
     tomorrow: 'demain',
     closedToday: 'Fermé aujourd’hui.',
-    todayLine: 'Aujourd’hui : {times}',
     fallback: 'Horaires',
   },
   wait: {
@@ -222,6 +221,7 @@ const fr: Dict = {
     descriptionMissing: '[FEHLT — Belag laut Karte]',
     allergensLabel: 'Allergènes',
     allergensMissing: '[FEHLT — Allergene laut Karte]',
+    bothMissing: '[FEHLT — Belag und Allergene laut Karte]',
     allergensNone: 'aucun des 14 allergènes',
     allergensTitle: 'Les allergènes expliqués',
     allergensIntro: 'Les chiffres après chaque plat correspondent à ces allergènes :',

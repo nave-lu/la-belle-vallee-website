@@ -35,8 +35,8 @@ const specials = upcomingSpecials(buildDay);
               {row.windows.length
                 ? row.windows.map((w, i) => (
                     <>
-                      {i > 0 && ` ${r.t('hours.and')} `}
-                      <span class="nowrap">{`${w.from}–${w.to}`}</span>
+                      {i > 0 && <span class="sr-only">{` ${r.t('hours.and')} `}</span>}
+                      <span class="hours-win">{`${w.from}–${w.to}`}</span>
                     </>
                   ))
                 : r.t('hours.restDay')}

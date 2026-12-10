@@ -11,25 +11,26 @@ const root = document.documentElement;
 const mq = (q: string) => window.matchMedia(q).matches;
 
 /* ---------------- Statuszeile (Briefing C8.1) ---------------- */
-function statusSentence(now: Date): { text: string; state: string; today: string | null } {
+function statusSentence(now: Date): { text: string; state: string; times: string } {
   const st = statusAt(now, d.hours);
   const z = zoned(now, d.tz);
   const { windows } = windowsOn(z.iso, d.hours);
-  const today = windows.length ? fill(d.s.todayLine, { times: windows.map((w) => `${w.from}–${w.to}`).join(` ${d.s.and} `) }) : null;
+  // Die heutigen Zeiten für die lange Form (Brett „Heute“): Der Satz mit Stimme steht schon im Hero
+  const times = windows.map((w) => `${w.from}–${w.to}`).join(` ${d.s.and} `);
   const closedNext = (next: { daysAhead: number; dow: number; at: string } | null) =>
     next ? fill(d.s.closedNext, { day: next.daysAhead === 1 ? d.s.tomorrow : d.days[DOW_KEYS[next.dow]], time: next.at }) : d.s.closedToday;
   switch (st.kind) {
     case 'open':
-      return { text: fill(d.s.open, { time: st.until }), state: 'open', today };
+      return { text: fill(d.s.open, { time: st.until }), state: 'open', times };
     case 'later':
-      return { text: fill(d.s.later, { time: st.at }), state: 'later', today };
+      return { text: fill(d.s.later, { time: st.at }), state: 'later', times };
     case 'restDay':
       // Der Satz nennt den Dienstag: nur dann, sonst die nächste Öffnung
-      return { text: z.dow === 2 ? d.s.restDay : closedNext(st.next), state: 'restDay', today: null };
+      return { text: z.dow === 2 ? d.s.restDay : closedNext(st.next), state: 'restDay', times: '' };
     case 'special':
-      return { text: st.special.text?.[d.lang] || closedNext(st.next), state: 'special', today: null };
+      return { text: st.special.text?.[d.lang] || closedNext(st.next), state: 'special', times: '' };
     default:
-      return { text: closedNext(st.next), state: 'closed', today };
+      return { text: closedNext(st.next), state: 'closed', times };
   }
 }
 
@@ -40,7 +41,8 @@ function renderStatus() {
     el.dataset.state = s.state;
     const target = el.querySelector<HTMLElement>('[data-status-text]');
     if (!target) continue;
-    const text = el.dataset.status === 'long' && s.today && s.state !== 'open' ? `${s.text} ${s.today}` : s.text;
+    // lang: nur die heutigen Zeiten (die Überschrift „Heute“ steht darüber); ohne Zeiten der Satz
+    const text = el.dataset.status === 'long' ? s.times || s.text : s.text;
     if (target.textContent !== text) target.textContent = text;
   }
   // heutigen Tag in der Tabelle markieren

@@ -129,8 +129,10 @@ async function init(form: HTMLFormElement) {
       rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
       rm.addEventListener('click', () => {
         const input = form.querySelector<HTMLInputElement>(`#qty_${CSS.escape(i.id)}`);
-        if (input) input.value = '0';
-        update();
+        if (input) {
+          input.value = '0';
+          input.dispatchEvent(new Event('change'));
+        } else update();
       });
       li.append(main, amount, rm);
       list.append(li);
@@ -151,7 +153,11 @@ async function init(form: HTMLFormElement) {
       update();
     };
     li.querySelector('[data-inc]')?.addEventListener('click', () => set(Number(input.value || 0) + 1));
-    li.querySelector('[data-dec]')?.addEventListener('click', () => set(Number(input.value || 0) - 1));
+    li.querySelector('[data-dec]')?.addEventListener('click', () => {
+      set(Number(input.value || 0) - 1);
+      // Bei 0 verschwinden „−“ und Zahl: Fokus bleibt am „+“ statt im Nichts
+      if (Number(input.value) === 0) li.querySelector<HTMLButtonElement>('[data-inc]')?.focus();
+    });
     input.addEventListener('change', () => set(Number(input.value || 0)));
     if (wish) wish.hidden = Number(input.value || 0) === 0;
     li.toggleAttribute('data-chosen', Number(input.value || 0) > 0);

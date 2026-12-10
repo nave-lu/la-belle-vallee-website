@@ -70,7 +70,6 @@ const lb: Dict = {
     closedNext: 'Elo zou. Erëm op {day} vun {time} un.',
     tomorrow: 'muer',
     closedToday: 'Haut zou.',
-    todayLine: 'Haut: {times}',
     fallback: 'Ëffnungszäiten',
   },
   wait: {
@@ -224,6 +223,7 @@ const lb: Dict = {
     descriptionMissing: '[FEHLT — Belag laut Karte]',
     allergensLabel: 'Allergener',
     allergensMissing: '[FEHLT — Allergene laut Karte]',
+    bothMissing: '[FEHLT — Belag und Allergene laut Karte]',
     allergensNone: 'keng vun de 14 Allergener',
     allergensTitle: 'Allergener erkläert',
     allergensIntro: 'D’Zuelen hannert all Plat stinn fir dës Allergener:',
