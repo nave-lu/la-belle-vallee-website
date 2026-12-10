@@ -4,8 +4,8 @@
  *
  *   node scripts/assets/build-assets.mjs
  *
- * Gestaltung wie die Website („Gaststube aus Stein und Holz“, Redesign 10.12.2026): Kalkputz als Grund,
- * das Foto im Rundbogen wie in der Wandnische, Wortmarke in Bodoni Moda, Überschrift in Schibsted Grotesk.
+ * Gestaltung wie die Website („Klassisch“, dritte Runde 10.12.2026): das Foto über die ganze Fläche, links ein
+ * dunkler Verlauf, darauf Wortmarke in Bodoni Moda und Überschrift in Schibsted Grotesk, weiß.
  * Quelle des Fotos: src/assets/photos/holzofen-pizza-margherita-feuer.jpg (Stockfoto, siehe src/assets/CREDITS.md).
  * Kommt das echte Foto des Kunden, Datei tauschen und das Skript erneut laufen lassen.
  *
@@ -24,12 +24,10 @@ const HERO = join(ROOT, 'src/assets/photos/holzofen-pizza-margherita-feuer.jpg')
 mkdirSync(join(PUBLIC, 'og'), { recursive: true });
 
 const C = {
-  putz: '#F5F0E8',
-  stein: '#E9E1D3',
-  schiefer: '#2A2724',
-  russ: '#1B1512',
-  teig: '#5E4E42',
-  glut: '#E8703A',
+  nacht: '#191817',
+  rot: '#A82418',
+  weiss: '#FFFFFF',
+  hell: '#E9E6E2',
 };
 
 /* Text als Pfad */
@@ -45,8 +43,6 @@ const OG_TEXT = {
   en: ['Pizza from the', 'wood-fired oven,', 'in Fouhren.'],
 };
 
-/* Rundbogen: oben Halbkreis, unten gerade (wie die Fotos auf der Website) */
-const archPath = (x, y, w, h) => `M${x} ${y + h} V${y + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2} V${y + h} Z`;
 
 async function main() {
   const jobs = [
@@ -58,12 +54,12 @@ async function main() {
   const tp = textPaths(jobs);
   const placed = (id, x, baseline, size, fill) => `<path transform="translate(${x} ${baseline}) scale(${size / 100})" d="${tp[id].d}" fill="${fill}"/>`;
 
-  /* Favicon: Initiale der Wortmarke in Glut auf Schiefer (der Ofen), kein erfundenes Bildzeichen */
+  /* Favicon: Initiale der Wortmarke weiß auf Tomatenrot, kein erfundenes Bildzeichen */
   const B = tp.B;
   const favSvg = (size, radius) => {
     const s = (size * 0.74) / 100;
     const gx = (size - B.width * s) / 2;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${C.schiefer}"/><path transform="translate(${gx.toFixed(2)} ${(size * 0.79).toFixed(2)}) scale(${s.toFixed(4)})" d="${B.d}" fill="${C.glut}"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${C.rot}"/><path transform="translate(${gx.toFixed(2)} ${(size * 0.79).toFixed(2)}) scale(${s.toFixed(4)})" d="${B.d}" fill="${C.weiss}"/></svg>`;
   };
   writeFileSync(join(PUBLIC, 'favicon.svg'), favSvg(64, 14));
   await sharp(Buffer.from(favSvg(48, 10))).png().toFile(join(PUBLIC, 'favicon-48.png'));
@@ -71,40 +67,36 @@ async function main() {
   await sharp(Buffer.from(favSvg(32, 7))).resize(32, 32).toFormat('png').toFile(join(PUBLIC, 'favicon-32.png'));
   console.log('Favicons');
 
-  /* Open Graph 1200×630: Putz, rechts das Foto im Bogen vor einer Steinnische, links Wortmarke und Satz */
-  const AW = 440;
-  const AH = 560;
-  const AX = 1200 - 72 - AW;
-  const AY = 630 - AH;
-  const photo = await sharp(HERO).resize(AW * 2, AH * 2, { fit: 'cover', position: 'centre' }).jpeg({ quality: 88 }).toBuffer();
+  /* Open Graph 1200×630: das Foto über die ganze Fläche, links dunkel verlaufend, darauf Wortmarke und Satz */
+  const photo = await sharp(HERO).resize(2400, 1260, { fit: 'cover', position: 'centre' }).jpeg({ quality: 88 }).toBuffer();
   const photoData = `data:image/jpeg;base64,${photo.toString('base64')}`;
   const ogBase = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <radialGradient id="wash" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 -40) scale(900 620)"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <clipPath id="arch"><path d="${archPath(AX, AY, AW, AH)}"/></clipPath>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0"/></filter>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${C.nacht}" stop-opacity=".86"/>
+      <stop offset=".38" stop-color="${C.nacht}" stop-opacity=".66"/>
+      <stop offset=".66" stop-color="${C.nacht}" stop-opacity=".1"/>
+      <stop offset=".8" stop-color="${C.nacht}" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="${C.putz}"/>
-  <rect width="1200" height="630" fill="url(#wash)"/>
-  <path d="${archPath(AX - 20, AY - 20, AW + 40, AH + 20)}" fill="${C.stein}"/>
-  <image x="${AX}" y="${AY}" width="${AW}" height="${AH}" xlink:href="${photoData}" clip-path="url(#arch)" preserveAspectRatio="xMidYMid slice"/>
+  <image x="0" y="0" width="1200" height="630" xlink:href="${photoData}" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="1200" height="630" fill="url(#shade)"/>
   ${inner}
-  <rect width="1200" height="630" filter="url(#grain)" opacity=".05" style="mix-blend-mode:multiply"/>
   </svg>`;
 
   // Standardbild: Wortmarke
   {
-    const inner = `${placed('mark', 72, 318, 76, C.russ)}${placed('place', 76, 384, 26, C.teig)}`;
+    const inner = `${placed('mark', 72, 318, 76, C.weiss)}${placed('place', 76, 384, 26, C.hell)}`;
     await sharp(Buffer.from(ogBase(inner))).jpeg({ quality: 86, mozjpeg: true }).toFile(join(PUBLIC, 'og/og-default.jpg'));
   }
   for (const [lang, lines] of Object.entries(OG_TEXT)) {
     const widest = Math.max(...lines.map((_, i) => tp[`${lang}-${i}`].width));
-    const size = Math.min(76, Math.floor((560 / widest) * 100));
-    const lh = size * 1.04;
+    const size = Math.min(72, Math.floor((540 / widest) * 100));
+    const lh = size * 1.06;
     const top = 210 + size * 0.75;
-    let inner = placed('mark', 72, 120, 36, C.russ);
-    lines.forEach((_, i) => (inner += placed(`${lang}-${i}`, 70, top + i * lh, size, C.russ)));
-    inner += placed('place', 72, 562, 24, C.teig);
+    let inner = placed('mark', 72, 120, 36, C.weiss);
+    lines.forEach((_, i) => (inner += placed(`${lang}-${i}`, 70, top + i * lh, size, C.weiss)));
+    inner += placed('place', 72, 562, 24, C.hell);
     await sharp(Buffer.from(ogBase(inner))).jpeg({ quality: 86, mozjpeg: true }).toFile(join(PUBLIC, `og/og-${lang}.jpg`));
   }
   console.log('Open-Graph-Bilder');

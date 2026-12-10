@@ -107,6 +107,7 @@ const lb: Dict = {
     },
     today: {
       h2: 'Haut',
+      pickup: 'Online ofhuelen',
       order: 'Online bestellen',
       call: 'Uruffen: {phone}',
       note: 'Kaart a bar · Zum Mataholen',

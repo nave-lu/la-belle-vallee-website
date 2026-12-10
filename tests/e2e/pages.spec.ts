@@ -9,8 +9,10 @@ import { builtPages, collectErrors } from './util';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function axe(page: import('@playwright/test').Page) {
-  // einmal durchscrollen: Einblendungen und verzögerte Bilder sind dann im Endzustand
+  // einmal durchscrollen: Einblendungen und verzögerte Bilder sind dann im Endzustand.
+  // Sofort springen statt weich scrollen, sonst kommt die Schleife auf langen Seiten nicht bis unten.
   await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = 'auto';
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
       scrollTo(0, y);
       await new Promise((r) => setTimeout(r, 60));

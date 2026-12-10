@@ -425,14 +425,15 @@ if (reveal.length) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          // wer schnell scrollt, sieht trotzdem alles: auch bereits überscrollte Elemente sofort zeigen
-          if (e.isIntersecting || e.boundingClientRect.bottom < 0) {
+          // wer schnell scrollt, sieht trotzdem alles: auch bereits überscrollte Elemente sofort zeigen.
+          // Schwelle 0 zusätzlich, damit auch ein Sprung von „kaum sichtbar“ zu „schon vorbei“ gemeldet wird.
+          if (e.intersectionRatio >= 0.25 || e.boundingClientRect.bottom < 0) {
             e.target.classList.add('is-in');
             io.unobserve(e.target);
           }
         }
       },
-      { threshold: 0.25 },
+      { threshold: [0, 0.25] },
     );
     reveal.forEach((el) => io.observe(el));
   }

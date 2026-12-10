@@ -104,6 +104,7 @@ const en: Dict = {
     },
     today: {
       h2: 'Today',
+      pickup: 'Online pickup',
       order: 'Order online',
       call: 'Call {phone}',
       note: 'Card and cash · Takeaway',

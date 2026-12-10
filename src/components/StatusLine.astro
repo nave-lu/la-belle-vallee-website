@@ -14,6 +14,5 @@ interface Props {
 const { lang, long = false, class: cls } = Astro.props;
 ---
 <p class:list={['status', cls]} data-status={long ? 'long' : 'short'} data-module="hours" aria-live="off">
-  <span class="status__dot" aria-hidden="true"></span>
   <span data-status-text><a class="link" href={`${path(lang, 'home')}#zeiten`}>{t(lang, 'status.fallback')}</a></span>
 </p>

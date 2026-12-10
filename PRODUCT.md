@@ -36,7 +36,8 @@ Der **Ofenplan**: wer online bestellt, sieht live, wie viele Bestellungen vor ih
 ## Brand Commitments
 
 - Name „La Belle Vallée“, Zusatz „Beim Vito“ (unbestätigt). Kein Logo vorhanden: Wortmarke in der Display-Schrift, kein erfundenes Bildzeichen.
-- Schriften laut Briefing: Bodoni Moda (Display) und Schibsted Grotesk (Text). Palette laut Briefing (Ruß, Rauch, Ziegel, Glut, Mehl, Asche).
+- Schriften laut Briefing: Bodoni Moda (nur Wortmarke und eine Überschrift im dunklen Ofenband) und Schibsted Grotesk (Text und Überschriften).
+- Feste Vorliebe (Nave, 10.12.2026): die klassische Restaurant-Website, sauber umgesetzt. Großes echtes Essensfoto über die ganze Breite, weißer Grund, dunkle Schrift, ruhige Ordnung. Ein Akzent: Tomatenrot #A82418 für Knöpfe und Links. Dunkle Bänder (#191817) nur für Ofen, Ofenplan und Fußzeile. Die Briefing-Palette (Ruß, Mehl, Glut usw.) und der Cremegrund sind damit abgelöst. Bleiben: echte Fotos, die Ofenbogen-Zeichnung, der Bodoni-Schriftzug.
 - Kunde wünscht: clean, schön, freundlich, einfach zu benutzen. Nave am 10.12.2026: deutlich freundlicher und heller als der erste Entwurf, echte Fotos statt Illustrationen, „nichts, was nach KI aussieht“, keine leuchtenden Kreise und keine Kistenflut.
 - Ton: freundlich, direkt, kurz; LB „Dir/Iech“, DE „Sie“, FR „vous“; keine Ausrufezeichen, keine Emojis.
 

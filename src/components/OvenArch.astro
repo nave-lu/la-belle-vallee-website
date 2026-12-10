@@ -1,6 +1,6 @@
 ---
 /**
- * Ofenbogen-Zeichnung für „So bestellen Sie online“ (Briefing C6): Ziegel-Linien 2 px in Glut,
+ * Ofenbogen-Zeichnung für „So bestellen Sie online“ (Briefing C6): Linien 2 px in hellem Grau, Feuer und eigene Bestellung in Tomatenrot,
  * zeichnet sich beim Hineinscrollen einmal über einer blassen Vorzeichnung nach; danach rollen drei Scheiben
  * (Bestellungen) in den Bogen.
  * Bei reduzierter Bewegung fertig gezeichnet.
@@ -38,17 +38,17 @@ const lines = [
   <title id="arch-title">{title}</title>
   <defs>
     <radialGradient id="arch-fire" cx="50%" cy="100%" r="80%">
-      <stop offset="0" stop-color="#E8703A" stop-opacity="0.85" />
-      <stop offset="0.45" stop-color="#E8703A" stop-opacity="0.32" />
-      <stop offset="1" stop-color="#E8703A" stop-opacity="0" />
+      <stop offset="0" stop-color="#E2564B" stop-opacity="0.85" />
+      <stop offset="0.45" stop-color="#E2564B" stop-opacity="0.32" />
+      <stop offset="1" stop-color="#E2564B" stop-opacity="0" />
     </radialGradient>
   </defs>
   <path d={`M${cx - rIn} 262 V${cy} A${rIn} ${rIn} 0 0 1 ${cx + rIn} ${cy} V262 Z`} fill="url(#arch-fire)" class="ember" />
   {lines.map((d) => <path class="arch-ghost" d={d} />)}
   {lines.map((d) => <path class="arch-line" pathLength="1" d={d} />)}
   <g>
-    <circle class="disc disc-1" cx="178" cy="246" r="15" fill="#C9B8A6" />
-    <circle class="disc disc-2" cx="220" cy="246" r="15" fill="#C9B8A6" />
-    <circle class="disc disc-3" cx="262" cy="246" r="15" fill="#E8703A" />
+    <circle class="disc disc-1" cx="178" cy="246" r="15" fill="#8C8781" />
+    <circle class="disc disc-2" cx="220" cy="246" r="15" fill="#8C8781" />
+    <circle class="disc disc-3" cx="262" cy="246" r="15" fill="#E2564B" />
   </g>
 </svg>

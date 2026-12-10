@@ -6,6 +6,8 @@
  * - Angebot als Reihe großer Fotos zum Wischen direkt unter dem Hero
  * - Holzofen und „So bestellen Sie online“ teilen sich ein Schiefer-Band (der Ofen)
  * Zweite Runde (Apple-Grundsätze): keine Bogenfenster, Desktop-Hero mit Foto über die ganze Breite, Google-Siegel nur in der Fußzeile.
+ * Dritte Runde „Klassisch“: Foto über die ganze Breite mit Titel darauf, darunter eine Leiste „auf einen Blick“
+ * (heute, Abholung, Adresse, Telefon). Angebot als Raster, kein Schiebe-Regal mehr am Desktop.
  */
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
@@ -40,7 +42,7 @@ const r = renderer(lang);
 const online = orderingMode !== 'off';
 const advent = adventActive(buildDay);
 const b = business;
-const HERO_SIZES = '(min-width: 1280px) 1200px, (min-width: 1024px) 94vw, 100vw';
+const HERO_SIZES = '100vw';
 
 // Beim Vito: ohne bestätigte Inhalte nur in der Vorschau (mit Markierung), live ausgeblendet
 const familyText = t(lang, 'home.family.text');
@@ -72,43 +74,56 @@ const offer = [
 ] as const;
 ---
 <Base lang={lang} page="home" jsonld={[faqPage(lang, faqItems)]} preload={{ slot: 'hero.ofen', sizes: HERO_SIZES }}>
-  <!-- Hero: was, wo, heute, bestellen -->
+  <!-- Hero: ein großes Foto über die ganze Breite, darauf was und wo, eine Hauptaktion -->
   <section class="hero" data-hero aria-labelledby="hero-h1">
-    <div class="wrap hero__grid">
+    <Photo slot="hero.ofen" lang={lang} class="hero__photo" sizes={HERO_SIZES} priority position="50% 62%" />
+    <div class="wrap hero__inner">
       <div class="hero__text">
         <h1 id="hero-h1" class="display" data-k="home.hero.h1" set:html={r.h('home.hero.h1')} />
-        <p class="lead hero__lead" data-k="home.hero.lead" set:html={r.h('home.hero.lead')} />
-        <StatusLine lang={lang} class="hero__status" />
+        <p class="hero__lead" data-k="home.hero.lead" set:html={r.h('home.hero.lead')} />
         <div class="btn-row hero__actions">
           {
             online ? (
               <a class="btn btn-primary" href={path(lang, 'order')} data-k="home.today.order">{r.t('home.today.order')}</a>
             ) : (
-              <a class="btn btn-primary" href={telHref}>
-                <Icon name="phone" />
-                <span>{r.t('home.today.call', { phone: phoneDisplay })}</span>
-              </a>
+              <a class="btn btn-primary" href={path(lang, 'menu')} data-k="home.today.menuLink">{r.t('home.today.menuLink')}</a>
             )
           }
-          {
-            online ? (
-              <a class="call-link" href={telHref}>
-                <Icon name="phone" />
-                <span data-k="home.today.call">{r.t('home.today.call', { phone: phoneDisplay })}</span>
-              </a>
-            ) : (
-              <a class="call-link" href={path(lang, 'menu')}>
-                <span data-k="home.today.menuLink">{r.t('home.today.menuLink')}</span>
-              </a>
-            )
-          }
+          <a class="btn btn-light" href={telHref}>
+            <Icon name="phone" />
+            <span data-k="home.today.call">{r.t('home.today.call', { phone: phoneDisplay })}</span>
+          </a>
         </div>
-        <WaitDisplay lang={lang} />
-      </div>
-      <div class="hero__media">
-        <Photo slot="hero.ofen" lang={lang} class="hero__photo" sizes={HERO_SIZES} priority position="50% 64%" />
       </div>
     </div>
+  </section>
+
+  <!-- Auf einen Blick: heute, Abholung, Adresse, Telefon – direkt unter dem Foto -->
+  <section class="facts" aria-label={r.t('home.today.h2')}>
+    <ul class="wrap facts__list">
+      <li class="fact">
+        <p class="fact__label" data-k="home.today.h2">{r.t('home.today.h2')}</p>
+        <StatusLine lang={lang} class="fact__value" />
+      </li>
+      <li class="fact">
+        <p class="fact__label" data-k={online ? 'home.today.pickup' : 'home.offer.takeaway.title'}>{online ? r.t('home.today.pickup') : r.t('home.offer.takeaway.title')}</p>
+        <WaitDisplay lang={lang} />
+      </li>
+      <li class="fact">
+        <p class="fact__label" data-k="home.contact.addressTitle">{r.t('home.contact.addressTitle')}</p>
+        <p class="fact__value">{b.street.value}<br />L-{b.postalCode.value} {b.locality.value}</p>
+        <p class="fact__more">
+          <a class="link" href={`https://www.google.com/maps/dir/?api=1&destination=${b.geo.value.lat},${b.geo.value.lng}`} target="_blank" rel="noopener">
+            <span data-k="home.contact.directions">{r.t('home.contact.directions')}</span>
+            <span class="sr-only"> {r.t('a11y.newTab')}</span>
+          </a>
+        </p>
+      </li>
+      <li class="fact">
+        <p class="fact__label" data-k="home.contact.phoneTitle">{r.t('home.contact.phoneTitle')}</p>
+        <p class="fact__value"><a class="fact__phone" href={telHref}>{phoneDisplay}</a></p>
+      </li>
+    </ul>
   </section>
 
   <!-- Angebot: in fünf Sekunden sehen, was es gibt – eine Reihe großer Fotos zum Wischen -->

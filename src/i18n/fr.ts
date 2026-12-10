@@ -105,6 +105,7 @@ const fr: Dict = {
     },
     today: {
       h2: 'Aujourd’hui',
+      pickup: 'À emporter en ligne',
       order: 'Commander en ligne',
       call: 'Appeler le {phone}',
       note: 'Carte et espèces · À emporter',

@@ -131,6 +131,7 @@ const de = {
     },
     today: {
       h2: 'Heute',
+      pickup: 'Abholung online',
       order: 'Online bestellen',
       call: 'Anrufen: {phone}',
       note: 'Karte und bar · Zum Mitnehmen',
