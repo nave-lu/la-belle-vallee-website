@@ -20,7 +20,7 @@ const { lang } = Astro.props;
 const r = renderer(lang);
 ---
 <Base lang={lang} page="menu" jsonld={[menu(lang), breadcrumbs(trail(lang, 'menu'))]}>
-  <PageHead lang={lang} page="menu" h1Key="menu.h1" leadKey="menu.lead" photo="karte.pizza">
+  <PageHead lang={lang} page="menu" h1Key="menu.h1" leadKey="menu.lead" art="karte.teller" artShape="plate">
     <nav class="cat-nav" style="margin-top:24px" aria-label={r.t('menu.categoriesNav')}>
       {categories.map((c) => <a href={`#${c.id}`}>{c.name[lang]}</a>)}
     </nav>

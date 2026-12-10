@@ -1,31 +1,44 @@
 ---
 /**
- * Kopf der Unterseiten auf Tomatenrot (vierte Runde): Brotkrumen, H1 in Plakatschrift, Einleitung,
- * optional ein Foto als aufgeklebter Abzug rechts. Darunter reißt das Papier der Seite in das Rot hinein.
+ * Kopf der Unterseiten auf Tomatenrot, im Stil des Hero der Startseite: Brotkrumen, H1 in Handschrift mit
+ * einem großen Wort in Plakatschrift (*Wort* im Text), darunter der Kreidestrich, Einleitung, optional
+ * ein freigestelltes Foto mit zwei Kirschtomaten rechts. Darunter reißt das Papier der Seite in das Rot hinein.
+ *
+ * Das große Wort passt sich der Spaltenbreite an: --len ist die Länge seines längsten Stücks (Wörter und
+ * weiche Trennstellen), damit „Dateschutzerklärung“ am Handy umbricht statt aus dem Bild zu laufen.
  */
 import Photo from './Photo.astro';
+import Scribble from './Scribble.astro';
+import { Image } from 'astro:assets';
+import tomato from '@/assets/cutouts/kirschtomate-freigestellt.webp';
 import { renderer } from '@/lib/render';
 import { trail } from '@/lib/seo';
+import { t, type TKey } from '@/i18n';
 import type { Lang, PageKey } from '@/i18n/config';
-import type { PhotoSlot } from '@/lib/photos';
-import { photo as resolvePhoto } from '@/lib/photos';
-import type { TKey } from '@/i18n';
+import { photo as resolvePhoto, type PhotoSlot } from '@/lib/photos';
 
 interface Props {
   lang: Lang;
   page: PageKey;
   h1Key: TKey;
   leadKey?: TKey;
-  photo?: PhotoSlot;
+  /** freigestelltes Foto (Foto-Platz mit Transparenz) rechts neben dem Titel */
+  art?: PhotoSlot;
+  /** Form des Freistellers: runde Pizza oder flacher Teller */
+  artShape?: 'pizza' | 'plate';
+  /** Freisteller spiegeln */
+  artFlip?: boolean;
 }
-const { lang, page, h1Key, leadKey, photo } = Astro.props;
+const { lang, page, h1Key, leadKey, art, artShape = 'pizza', artFlip = false } = Astro.props;
 const r = renderer(lang);
 const crumbs = trail(lang, page);
-const hasPhoto = !!photo && !!resolvePhoto(photo, lang);
+const hasArt = !!art && !!resolvePhoto(art, lang);
+const big = /\*([^*]+)\*/.exec(t(lang, h1Key))?.[1] ?? '';
+const len = Math.max(4, ...big.split(/[\s\u00ad-]+/).map((w) => w.length));
 ---
 <div class="page-head on-red">
-  <div class:list={['wrap', 'page-head__grid', hasPhoto && 'has-photo']}>
-    <div>
+  <div class:list={['wrap', 'page-head__grid', hasArt && 'has-art']}>
+    <div class="page-head__text">
       {
         crumbs.length > 0 && (
           <nav class="crumbs" aria-label={r.t('a11y.breadcrumb')}>
@@ -37,16 +50,21 @@ const hasPhoto = !!photo && !!resolvePhoto(photo, lang);
           </nav>
         )
       }
-      <h1 class="page-title measure-9" data-k={h1Key} set:html={r.h(h1Key)} />
-      {leadKey && <p class="lead" data-k={leadKey} set:html={r.h(leadKey)} />}
-      <slot />
+      <h1 class="page-h1" style={`--len:${len}`} data-k={h1Key} set:html={r.h(h1Key)} />
+      <Scribble name="underline" class="page-head__stroke" />
+      <div class="page-head__more">
+        {leadKey && <p class="lead" data-k={leadKey} set:html={r.h(leadKey)} />}
+        <slot />
+      </div>
     </div>
     {
-      hasPhoto && photo && (
-        <div class="print page-head__print">
-          <div class="print__frame">
-            <Photo slot={photo} lang={lang} class="print__photo" sizes="(min-width: 900px) 36vw, 92vw" priority />
+      hasArt && art && (
+        <div class:list={['page-head__art', `page-head__art--${artShape}`, artFlip && 'page-head__art--flip']}>
+          <div class="page-head__cutout">
+            <Photo slot={art} lang={lang} cutout decorative priority sizes="(min-width: 900px) 46vw, 80vw" />
           </div>
+          <Image src={tomato} alt="" class="page-head__tomato page-head__tomato--a" widths={[120]} sizes="60px" loading="eager" />
+          <Image src={tomato} alt="" class="page-head__tomato page-head__tomato--b" widths={[96]} sizes="46px" loading="eager" />
         </div>
       )
     }

@@ -17,7 +17,7 @@ const { lang } = Astro.props;
 const r = renderer(lang);
 ---
 <Base lang={lang} page="table" jsonld={[breadcrumbs(trail(lang, 'table'))]}>
-  <PageHead lang={lang} page="table" h1Key="table.h1" leadKey="table.intro">
+  <PageHead lang={lang} page="table" h1Key="table.h1" leadKey="table.intro" art="karte.teller" artShape="plate" artFlip>
     <p style="margin-top:16px">
       <a class="link" href={path(lang, 'menu')} data-k="table.menuLink">{r.t('table.menuLink')}</a>
     </p>

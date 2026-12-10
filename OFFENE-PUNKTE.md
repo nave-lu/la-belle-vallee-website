@@ -53,7 +53,7 @@ Stand: 10.12.2026 (Redesign „Gaststube aus Stein und Holz“)
 | 28 | **Niederländisch** als fünfte Sprache | Struktur ist vorbereitet (`src/i18n/config.ts`: `LANGS`, Prüfskript, Umschalter); noch keine NL-Seiten |
 | 29 | Zeile **„Website: Nave“** in der Fußzeile | zurzeit sichtbar mit `rel="nofollow"`, markiert; `src/data/config.json` → `credit` |
 | 30 | **Zahlungsanbieter** (Vorschlag Mollie, EU) und **Bestelldaten** (Supabase, Region EU) | Phase 2; Schnittstellen `OrderSource` und `PaymentProvider` in `src/lib/orders/` stehen |
-| 31 | **Kartons statt Alufolie** und Abläufe in der Küche | Kritik aus den Bewertungen; Foto `bestellen.tuete` zeigt bewusst einen Karton |
+| 31 | **Kartons statt Alufolie** und Abläufe in der Küche | Kritik aus den Bewertungen; das künftige Foto für `bestellen.tuete` zeigt einen Karton |
 | 32 | **Küchenansicht** | weicht vom Admin-Standard ab, braucht eigene Freigabe (Briefing I9) |
 | 33 | **Übersetzungsdienst** für den Admin (muss Luxemburgisch können) | Worker-Secret `TRANSLATE_API_KEY` (Etappe 6) |
 | 34 | **Nave-Konto** für den Admin (E-Mail-Adresse) | Etappe 6 |
@@ -94,9 +94,11 @@ In der Vorschau trägt jedes Foto eine kleine Zeile „Stockfoto – wird durch 
 | Foto-Platz | Sektion | Heute | Was fehlt | Wer |
 |---|---|---|---|---|
 | `hero.ofen` | Startseite, Hero | Stock: Margherita vor dem Holzfeuer | echtes Foto der Ofenöffnung mit Pizza auf dem Schieber | Kunde |
-| `karte.pizza` | Angebot „Pizza“, Kopf der Speisekarte | Stock: Pizza auf Holzbrett | echtes Foto einer Pizza von oben | Kunde |
+| `hero.pizza` | Startseite, Hero; Kopf der Bestellseite; 404 | Stock, **freigestellt**: Margherita (aus `bestellen.tuete`) | echtes Foto einer eigenen Pizza von oben, das Nave freistellt | Kunde, Nave |
+| `karte.pizza` | Angebot „Pizza“ | Stock: Pizza auf Holzbrett | echtes Foto einer Pizza von oben | Kunde |
+| `karte.teller` | Kopf der Speisekarte und von Tisch anfragen | Stock, **freigestellt**: Teller Lasagne | echtes Foto eines Tellers (Lasagne oder Pasta) von schräg oben, das Nave freistellt | Kunde, Nave |
 | `angebot.pasta` | Angebot „Pasta“ | Stock: Lasagne | echtes Foto der Lasagne | Kunde |
-| `bestellen.tuete` | Angebot „Zum Mitnehmen“, Kopf der Bestellseite | Stock: Margherita mit Pizzaschneider | Foto mit Karton (keine Alufolie), sobald Kartons feststehen | Kunde, Nave (Punkt 31) |
+| `bestellen.tuete` | zurzeit auf keiner Seite (Vorlage von `hero.pizza`) | Stock: Margherita mit Pizzaschneider | Foto mit Karton (keine Alufolie), sobald Kartons feststehen | Kunde, Nave (Punkt 31) |
 | `stuff.innen` | Gaststube und Terrasse | **echtes Foto** (visitluxembourg) | **Freigabe des Kunden** und Original in voller Auflösung | Kunde |
 | `angebot.gaststube` | Angebot „In der Gaststube essen“ | **Ausschnitt** aus dem Gaststuben-Foto (Tische und Theke, 600 × 700 px) | Foto der gedeckten Tische am Abend (Fotoshooting) | Kunde |
 | `bar.wein` | zurzeit auf keiner Seite | **echtes Foto** (visitluxembourg, Bar mit Weinflaschen) | Freigabe des Kunden; wird erst gezeigt, wenn ein Text dazu passt | Kunde |
@@ -136,40 +138,40 @@ Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10,
 | FEHLT | Belag laut Karte | `src/i18n/de.ts:265` | 1 |
 | FEHLT | Allergene laut Karte | `src/i18n/de.ts:267` | 1 |
 | FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:268` | 1 |
-| FEHLT | Phase 2 | `src/i18n/de.ts:352` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:618` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:619` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:620` | 1 |
+| FEHLT | Phase 2 | `src/i18n/de.ts:353` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:619` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:620` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:621` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/en.ts:145` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/en.ts:146` | 1 |
 | FEHLT | – | `src/i18n/en.ts:148` | 1 |
 | FEHLT | Belag laut Karte | `src/i18n/en.ts:237` | 1 |
 | FEHLT | Allergene laut Karte | `src/i18n/en.ts:239` | 1 |
 | FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:240` | 1 |
-| FEHLT | Phase 2 | `src/i18n/en.ts:324` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:590` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:591` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:592` | 1 |
+| FEHLT | Phase 2 | `src/i18n/en.ts:325` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:591` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:592` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:593` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/fr.ts:146` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/fr.ts:147` | 1 |
 | FEHLT | – | `src/i18n/fr.ts:149` | 1 |
 | FEHLT | Belag laut Karte | `src/i18n/fr.ts:238` | 1 |
 | FEHLT | Allergene laut Karte | `src/i18n/fr.ts:240` | 1 |
 | FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:241` | 1 |
-| FEHLT | Phase 2 | `src/i18n/fr.ts:325` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:591` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:592` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:593` | 1 |
+| FEHLT | Phase 2 | `src/i18n/fr.ts:326` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:592` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:593` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:594` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/lb.ts:148` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/lb.ts:149` | 1 |
 | FEHLT | – | `src/i18n/lb.ts:151` | 1 |
 | FEHLT | Belag laut Karte | `src/i18n/lb.ts:240` | 1 |
 | FEHLT | Allergene laut Karte | `src/i18n/lb.ts:242` | 1 |
 | FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:243` | 1 |
-| FEHLT | Phase 2 | `src/i18n/lb.ts:327` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:593` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:594` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:595` | 1 |
+| FEHLT | Phase 2 | `src/i18n/lb.ts:328` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:594` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:595` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:596` | 1 |
 | FEHLT | – | `src/views/Imprint.astro:25` | 1 |
 | FEHLT | Phase 2 | `src/views/Privacy.astro:2` | 1 |
 | UNBESTÄTIGT | Schreibweise | `src/components/Footer.astro:42` | 1 |

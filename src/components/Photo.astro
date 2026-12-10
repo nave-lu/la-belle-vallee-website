@@ -4,6 +4,7 @@
  * gemeinsames Grading über .foto (Briefing F). Stock- und noch nicht freigegebene Fotos tragen in der Vorschau
  * ein kleines Schild oben links (kurz sichtbar, der ganze Satz für Screenreader; ausblendbar über den Vorschau-Schalter).
  * cutout: freigestelltes Foto mit Transparenz (AVIF/WebP mit Alpha, PNG als Rückfall), ohne Unschärfe-Fläche und ohne Rahmen.
+ *   Schärfe kommt aus der Quelldatei (nachgeschärft beim Freistellen), nicht aus höherer Qualität: die kostet am Handy Ladezeit.
  * decorative: alt="" (das Bild wiederholt nur, was daneben steht).
  */
 import { Picture } from 'astro:assets';

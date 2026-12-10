@@ -273,7 +273,7 @@ Warm, saturated and printed: red and kraft for surfaces, cream for paper, espres
 - **Button** (Anton, uppercase, 1.1875rem, tracking 0.035em).
 
 ### Named Rules
-**The One Shout Rule.** A page has one poster word. Section headlines are posters too, but only the hero word goes to giant size.
+**The One Shout Rule.** A page has one poster word. Section headlines are posters too, but only the hero word goes to giant size. On subpages the giant word is the one marked in the H1 ("Unsere *Karte*"), capped a size below the home hero (8rem against 10.5rem) and fitted to its column, so long compounds break at their soft hyphen instead of running out of the frame.
 
 **The Plain Numbers Rule.** Fixed times, prices and phone numbers use proportional lining figures. Tabular figures are only for numbers that change live (the wait and the queue).
 
@@ -289,7 +289,7 @@ Sections differ in what they are:
 - **Oven:** a full-width photo with a hand-written note and arrow, and a paper note overlapping its bottom edge.
 - **How to order** (red): the drawn oven arch and three numbered steps on dashed rules.
 - **Room** (kraft), **FAQ** (red) and **Contact** (kraft): the contact section holds a pinned form sheet and the map as a print.
-- **Subpages:** a red page head with an optional taped photo print, which tears into a kraft body that carries the cream sheets.
+- **Subpages:** a red page head built like the hero (hand-written H1 with one poster word, the gold underline, and on the menu, order and table pages a cut-out with two tomatoes bleeding off the right edge), which tears into a kraft body that carries the cream sheets. Text-only pages (legal, thanks, demo payment) keep the H1 and the underline without a picture.
 
 Seams are 18px torn edges (an SVG mask), never straight lines across the full width. Vertical padding varies between about 80px and 150px; it never repeats one value.
 
@@ -319,6 +319,9 @@ Prints are nearly square-cornered (2px), and sheets are 4px. Fields are 12px. Bu
 
 ### Receipt (signature)
 Cream with a zigzag top and bottom, tilted, with dashed separators. On the home page it holds today's status and the Ofenplan wait. In the order flow (from 1024px) it holds the cart, its total in tomato poster type, and the next-step button.
+
+### Page Head
+The hero's language for subpages. Breadcrumbs, then the H1 in the hand font with its marked word in Anton capitals as a block, the gold scribble underline, the lead and the page's own controls. With a cut-out (`art`), desktop splits 7:5 and the cut-out bleeds off the right edge; mobile stacks H1, underline, cut-out, then the rest. The cut-out rolls in once (pizza) or slides in (plate); the tomatoes drop in after it. Cut-outs are decorative (`alt=""`) because the H1 already says what there is.
 
 ### Taped Print
 A photo inside a 10px Print White border, tilted with `--tilt` and held by a strip of tape. Hover (pointer devices only) straightens and lifts the print.

@@ -172,8 +172,13 @@ export function hasOpenPoint(s: string): boolean {
   return OPEN_POINT_RE.test(s);
 }
 
+/** reiner Text: offene Punkte und die Hervorhebungs-Sternchen (*Wort*) entfernt – für Titel, Brotkrumen, JSON-LD */
 export function stripOpenPoints(s: string): string {
-  return s.replace(OPEN_POINT_RE, '').replace(/\s{2,}/g, ' ').trim();
+  return s
+    .replace(OPEN_POINT_RE, '')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 export interface RichOpts {

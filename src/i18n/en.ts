@@ -227,7 +227,7 @@ const en: Dict = {
       description:
         'All our wood-fired pizzas, pasta, desserts and drinks with prices and allergens. Pizzeria La Belle Vallée in Fouhren near Vianden, closed on Tuesdays.',
     },
-    h1: 'Our menu',
+    h1: 'Our *menu*',
     lead: 'Pizza from the wood-fired oven, pasta and more. Allergens are listed for every dish.',
     orderCta: 'Order these pizzas online',
     categoriesNav: 'Menu sections',
@@ -244,6 +244,7 @@ const en: Dict = {
     soldOut: 'sold out today',
     priceLabel: 'Price',
     photoAlt: 'A pizza with tomatoes and rosemary on a wooden board',
+    plateAlt: 'A plate of lasagne with fresh basil',
     features: {
       vegetarian: 'vegetarian',
       vegan: 'vegan',
@@ -273,7 +274,7 @@ const en: Dict = {
       description:
         'Order and pay for your pizza online and watch live how many orders are ahead of you. Pickup in Fouhren near Vianden, phone 83 44 13, closed on Tuesdays.',
     },
-    h1: 'Order pizza online and pick it up',
+    h1: '*Order* pizza online and pick it up',
     soon: 'Online ordering is coming soon. Until then: call us on {phone}.',
     soonMenu: 'Here’s our menu in the meantime.',
     paused: 'Online ordering briefly paused – call us on {phone}.',
@@ -354,7 +355,7 @@ const en: Dict = {
       description:
         'Preview of online ordering at La Belle Vallée in Fouhren: payment is only simulated here, nothing is paid and nothing is baked. Available in the preview only.',
     },
-    h1: 'Demo payment',
+    h1: 'Demo *payment*',
     note: 'Demo – nothing will be charged.',
     summary: 'Your order',
     pickup: 'Pickup',
@@ -425,7 +426,7 @@ const en: Dict = {
       description:
         'Request a table in our dining room or on the terrace in Fouhren. We call you back to confirm. Open Wednesday to Monday, lunch and dinner, near Vianden.',
     },
-    h1: 'Request a table',
+    h1: 'Request a *table*',
     intro: 'Tell us when you’d like to come and how many of you there will be. We’ll call you back to confirm.',
     menuLink: 'See the menu first',
     form: {
@@ -465,7 +466,7 @@ const en: Dict = {
       description:
         'Your table request at La Belle Vallée in Fouhren has arrived. We will call you back to confirm the table, usually on the same day. In a hurry? Call 83 44 13.',
     },
-    h1: 'Your request has arrived.',
+    h1: 'Your request has *arrived.*',
     text: 'We’ll call you on {guestPhone} to confirm the table – usually on the same day. In a hurry? Call us on {phone}.',
     textNoPhone: 'We’ll call you to confirm the table – usually on the same day. In a hurry? Call us on {phone}.',
     demo: 'Demo – nothing was sent.',
@@ -478,7 +479,7 @@ const en: Dict = {
       description:
         'Legal notice of La Belle Vallée pizzeria-restaurant in Fouhren near Vianden: company name, address, phone, trade register number and VAT number at a glance.',
     },
-    h1: 'Legal notice',
+    h1: '*Legal notice*',
     provider: 'Publisher',
     legalForm: 'Legal form',
     seat: 'Registered office',
@@ -503,7 +504,7 @@ const en: Dict = {
       description:
         'How La Belle Vallée in Fouhren handles your data for table requests and online orders, who processes it with us, and what your rights are under the GDPR.',
     },
-    h1: 'Privacy policy',
+    h1: '*Privacy policy*',
     updated: 'Last updated: {date}',
     sections: [
       {
@@ -597,7 +598,7 @@ const en: Dict = {
       description:
         'Terms for online ordering at La Belle Vallée in Fouhren: ordering, payment, pickup and cancellation. Published when online ordering starts.',
     },
-    h1: 'Order terms',
+    h1: '*Order terms*',
     text: '[FEHLT — Phase 2] Die Bestellbedingungen folgen, sobald Zahlungsanbieter und Abläufe feststehen.',
   },
   notFound: {

@@ -230,7 +230,7 @@ const lb: Dict = {
       description:
         'All Pizzaen aus dem Holzuewen, Pasta, Desserten a Gedrénks mat Präisser an Allergener. Pizzeria La Belle Vallée zu Furen bei Veianen, dënschdes Ruhdag.',
     },
-    h1: 'Eis Kaart',
+    h1: 'Eis *Kaart*',
     lead: 'Pizza aus dem Holzuewen, Pasta a méi. D’Allergener stinn bei all Plat.',
     orderCta: 'Dës Pizzaen online bestellen',
     categoriesNav: 'Kategorie vun der Kaart',
@@ -247,6 +247,7 @@ const lb: Dict = {
     soldOut: 'haut ausverkaaft',
     priceLabel: 'Präis',
     photoAlt: 'Eng Pizza mat Tomaten a Rosmarin op engem Holzbriet',
+    plateAlt: 'En Teller Lasagne mat frëschem Basilikum',
     features: {
       vegetarian: 'vegetaresch',
       vegan: 'vegan',
@@ -276,7 +277,7 @@ const lb: Dict = {
       description:
         'Bestellt a bezuelt Är Pizza online a kuckt live, wéi vill Bestellunge virun Iech sinn. Ofhuelen zu Furen bei Veianen, Telefon 83 44 13, dënschdes zou.',
     },
-    h1: 'Pizza online bestellen an ofhuelen',
+    h1: 'Pizza online *bestellen* an ofhuelen',
     soon: 'Online bestellen gëtt et geschwënn. Bis dohin: rufft eis un, {phone}.',
     soonMenu: 'Hei ass schonn eemol eis Kaart.',
     paused: 'Online-Bestellung kuerz ënnerbrach – rufft eis un: {phone}.',
@@ -357,7 +358,7 @@ const lb: Dict = {
       description:
         'Virschau vun der Online-Bestellung vu La Belle Vallée zu Furen: Hei gëtt d’Bezuelen nëmme simuléiert, et gëtt näischt bezuelt an näischt gebak.',
     },
-    h1: 'Demo-Bezuelen',
+    h1: 'Demo-*Bezuelen*',
     note: 'Demo – et gëtt näischt bezuelt.',
     summary: 'Är Bestellung',
     pickup: 'Ofhuelen',
@@ -428,7 +429,7 @@ const lb: Dict = {
       description:
         'Frot en Dësch an eiser Stuff oder op der Terrass zu Furen bei Veianen un. Mir ruffen Iech un, fir et ze confirméieren. Mëttwochs bis méindes, mëttes an owes.',
     },
-    h1: 'En Dësch ufroen',
+    h1: 'En *Dësch* ufroen',
     intro: 'Sot eis, wéini Dir komme wëllt a mat wéi ville Leit. Mir ruffen Iech un, fir et ze confirméieren.',
     menuLink: 'Virdrun d’Kaart ukucken',
     form: {
@@ -468,7 +469,7 @@ const lb: Dict = {
       description:
         'Är Dëschufro bei La Belle Vallée zu Furen ass ukomm. Mir ruffen Iech un a confirméieren den Dësch, meeschtens nach deeselwechten Dag. Telefon 83 44 13.',
     },
-    h1: 'Är Ufro ass ukomm.',
+    h1: 'Är Ufro ass *ukomm.*',
     text: 'Mir ruffen Iech op der {guestPhone} un a confirméieren den Dësch – meeschtens nach deeselwechten Dag. Ass et dréngend? Rufft eis un: {phone}.',
     textNoPhone: 'Mir ruffen Iech un a confirméieren den Dësch – meeschtens nach deeselwechten Dag. Ass et dréngend? Rufft eis un: {phone}.',
     demo: 'Demo – et gouf näischt geschéckt.',
@@ -481,7 +482,7 @@ const lb: Dict = {
       description:
         'Impressum vum Pizzeria-Restaurant La Belle Vallée zu Furen bei Veianen: Firmennumm a Rechtsform, Adress, Telefon, Handelsregister a TVA-Nummer op ee Bléck.',
     },
-    h1: 'Impressum',
+    h1: '*Impressum*',
     provider: 'Ubidder',
     legalForm: 'Rechtsform',
     seat: 'Sëtz',
@@ -506,7 +507,7 @@ const lb: Dict = {
       description:
         'Wéi La Belle Vallée zu Furen Är Donnéeë bei Dëschufroen an Online-Bestellunge veraarbecht, wien do mat schafft a wéi eng Rechter Dir no der DSGVO hutt.',
     },
-    h1: 'Dateschutzerklärung',
+    h1: '*Dateschutzerklärung*',
     updated: 'Stand: {date}',
     sections: [
       {
@@ -600,7 +601,7 @@ const lb: Dict = {
       description:
         'Bestellconditiounen fir d’Online-Bestellung bei La Belle Vallée zu Furen: Bestellung, Bezuelen, Ofhuelen an Annulatioun. Kommen, soubal d’Online-Bestellung ufänkt.',
     },
-    h1: 'Bestellconditiounen',
+    h1: '*Bestellconditiounen*',
     text: '[FEHLT — Phase 2] Die Bestellbedingungen folgen, sobald Zahlungsanbieter und Abläufe feststehen.',
   },
   notFound: {

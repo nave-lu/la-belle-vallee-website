@@ -255,7 +255,7 @@ const de = {
       description:
         'Alle Pizzen aus dem Holzofen, Pasta, Desserts und Getränke mit Preisen und Allergenen. Pizzeria La Belle Vallée in Fouhren bei Vianden, dienstags Ruhetag.',
     },
-    h1: 'Unsere Karte',
+    h1: 'Unsere *Karte*',
     lead: 'Pizza aus dem Holzofen, Pasta und mehr. Allergene stehen bei jedem Gericht.',
     orderCta: 'Diese Pizzen online bestellen',
     categoriesNav: 'Kategorien der Speisekarte',
@@ -272,6 +272,7 @@ const de = {
     soldOut: 'heute ausverkauft',
     priceLabel: 'Preis',
     photoAlt: 'Eine Pizza mit Tomaten und Rosmarin auf einem Holzbrett',
+    plateAlt: 'Ein Teller Lasagne mit frischem Basilikum',
     features: {
       vegetarian: 'vegetarisch',
       vegan: 'vegan',
@@ -301,7 +302,7 @@ const de = {
       description:
         'Bestellen und bezahlen Sie Ihre Pizza online und sehen Sie live, wie viele Bestellungen vor Ihnen sind. Abholung in Fouhren bei Vianden, Telefon 83 44 13.',
     },
-    h1: 'Pizza online bestellen und abholen',
+    h1: 'Pizza online *bestellen* und abholen',
     soon: 'Online-Bestellung kommt bald. Bis dahin: rufen Sie an, {phone}.',
     soonMenu: 'Hier ist schon einmal unsere Karte.',
     paused: 'Online-Bestellung kurz pausiert – rufen Sie an: {phone}.',
@@ -382,7 +383,7 @@ const de = {
       description:
         'Vorschau der Online-Bestellung von La Belle Vallée in Fouhren: Hier wird die Zahlung nur simuliert, es wird nichts bezahlt und nichts gebacken. Nur in der Vorschau.',
     },
-    h1: 'Demo-Zahlung',
+    h1: 'Demo-*Zahlung*',
     note: 'Demo – es wird nichts bezahlt.',
     summary: 'Ihre Bestellung',
     pickup: 'Abholung',
@@ -453,7 +454,7 @@ const de = {
       description:
         'Fragen Sie einen Tisch in unserer Gaststube oder auf der Terrasse in Fouhren an. Wir rufen Sie zur Bestätigung an. Mittwoch bis Montag mittags und abends.',
     },
-    h1: 'Einen Tisch anfragen',
+    h1: 'Einen *Tisch* anfragen',
     intro: 'Sagen Sie uns, wann Sie kommen möchten und mit wie vielen Personen. Wir rufen Sie zur Bestätigung an.',
     menuLink: 'Vorab die Karte ansehen',
     form: {
@@ -493,7 +494,7 @@ const de = {
       description:
         'Ihre Tischanfrage bei La Belle Vallée in Fouhren ist angekommen. Wir rufen Sie an und bestätigen den Tisch, meist am selben Tag. Eilt es? Telefon 83 44 13.',
     },
-    h1: 'Ihre Anfrage ist angekommen.',
+    h1: 'Ihre Anfrage ist *angekommen.*',
     text: 'Wir rufen Sie unter {guestPhone} an und bestätigen den Tisch – meist am selben Tag. Eilt es? Rufen Sie uns an: {phone}.',
     textNoPhone: 'Wir rufen Sie an und bestätigen den Tisch – meist am selben Tag. Eilt es? Rufen Sie uns an: {phone}.',
     demo: 'Demo – es wurde nichts verschickt.',
@@ -506,7 +507,7 @@ const de = {
       description:
         'Impressum des Pizzeria-Restaurants La Belle Vallée in Fouhren: Firmenname, Adresse, Telefon, Handelsregister und Mehrwertsteuernummer auf einen Blick.',
     },
-    h1: 'Impressum',
+    h1: '*Impressum*',
     provider: 'Anbieter',
     legalForm: 'Rechtsform',
     seat: 'Sitz',
@@ -531,7 +532,7 @@ const de = {
       description:
         'Wie La Belle Vallée in Fouhren Ihre Daten bei Tischanfragen und Online-Bestellungen verarbeitet, wer mitverarbeitet und welche Rechte Sie nach der DSGVO haben.',
     },
-    h1: 'Datenschutzerklärung',
+    h1: '*Datenschutzerklärung*',
     updated: 'Stand: {date}',
     sections: [
       {
@@ -625,7 +626,7 @@ const de = {
       description:
         'Bestellbedingungen für die Online-Bestellung bei La Belle Vallée in Fouhren: Bestellung, Bezahlung, Abholung und Stornierung. Folgen mit dem Start der Online-Bestellung.',
     },
-    h1: 'Bestellbedingungen',
+    h1: '*Bestellbedingungen*',
     text: '[FEHLT — Phase 2] Die Bestellbedingungen folgen, sobald Zahlungsanbieter und Abläufe feststehen.',
   },
   notFound: {

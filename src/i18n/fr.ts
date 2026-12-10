@@ -228,7 +228,7 @@ const fr: Dict = {
       description:
         'Toutes nos pizzas au feu de bois, pâtes, desserts et boissons avec prix et allergènes. Pizzeria La Belle Vallée à Fouhren près de Vianden, fermé le mardi.',
     },
-    h1: 'Notre carte',
+    h1: 'Notre *carte*',
     lead: 'Pizzas au feu de bois, pâtes et plus encore. Les allergènes sont indiqués pour chaque plat.',
     orderCta: 'Commander ces pizzas en ligne',
     categoriesNav: 'Rubriques de la carte',
@@ -245,6 +245,7 @@ const fr: Dict = {
     soldOut: 'épuisé aujourd’hui',
     priceLabel: 'Prix',
     photoAlt: 'Une pizza aux tomates et au romarin sur une planche en bois',
+    plateAlt: 'Une assiette de lasagnes au basilic frais',
     features: {
       vegetarian: 'végétarien',
       vegan: 'végane',
@@ -274,7 +275,7 @@ const fr: Dict = {
       description:
         'Commandez et payez votre pizza en ligne et voyez en direct combien de commandes passent avant vous. À emporter à Fouhren près de Vianden, tél. 83 44 13.',
     },
-    h1: 'Commander une pizza en ligne et la retirer',
+    h1: '*Commander* une pizza en ligne et la retirer',
     soon: 'La commande en ligne arrive bientôt. D’ici là : appelez-nous au {phone}.',
     soonMenu: 'Voici déjà notre carte.',
     paused: 'Commande en ligne brièvement en pause – appelez-nous au {phone}.',
@@ -355,7 +356,7 @@ const fr: Dict = {
       description:
         'Aperçu de la commande en ligne de La Belle Vallée à Fouhren : ici le paiement est seulement simulé, rien n’est payé et rien n’est cuit. Uniquement en aperçu.',
     },
-    h1: 'Paiement de démo',
+    h1: '*Paiement* de démo',
     note: 'Démo – rien n’est payé.',
     summary: 'Votre commande',
     pickup: 'Retrait',
@@ -426,7 +427,7 @@ const fr: Dict = {
       description:
         'Demandez une table en salle ou en terrasse à Fouhren. Nous vous rappelons pour la confirmer. Ouvert du mercredi au lundi, midi et soir, près de Vianden.',
     },
-    h1: 'Demander une table',
+    h1: 'Demander une *table*',
     intro: 'Dites-nous quand vous souhaitez venir et à combien. Nous vous rappelons pour confirmer.',
     menuLink: 'Voir la carte à l’avance',
     form: {
@@ -466,7 +467,7 @@ const fr: Dict = {
       description:
         'Votre demande de table chez La Belle Vallée à Fouhren est bien arrivée. Nous vous rappelons pour confirmer, le plus souvent le jour même. Tél. 83 44 13.',
     },
-    h1: 'Votre demande est bien arrivée.',
+    h1: 'Votre demande est bien *arrivée.*',
     text: 'Nous vous rappelons au {guestPhone} pour confirmer la table – le plus souvent le jour même. C’est urgent ? Appelez-nous au {phone}.',
     textNoPhone: 'Nous vous rappelons pour confirmer la table – le plus souvent le jour même. C’est urgent ? Appelez-nous au {phone}.',
     demo: 'Démo – rien n’a été envoyé.',
@@ -479,7 +480,7 @@ const fr: Dict = {
       description:
         'Mentions légales de la pizzeria-restaurant La Belle Vallée à Fouhren : raison sociale, adresse, téléphone, numéro RCS et numéro de TVA en un coup d’œil.',
     },
-    h1: 'Mentions légales',
+    h1: '*Mentions légales*',
     provider: 'Éditeur du site',
     legalForm: 'Forme juridique',
     seat: 'Siège social',
@@ -504,7 +505,7 @@ const fr: Dict = {
       description:
         'Comment La Belle Vallée à Fouhren traite vos données lors des réservations et des commandes en ligne, qui intervient et quels sont vos droits selon le RGPD.',
     },
-    h1: 'Protection des données',
+    h1: '*Protection des données*',
     updated: 'Mise à jour : {date}',
     sections: [
       {
@@ -598,7 +599,7 @@ const fr: Dict = {
       description:
         'Conditions de la commande en ligne chez La Belle Vallée à Fouhren : commande, paiement, retrait et annulation. Publiées au lancement de la commande en ligne.',
     },
-    h1: 'Conditions de commande',
+    h1: 'Conditions de *commande*',
     text: '[FEHLT — Phase 2] Die Bestellbedingungen folgen, sobald Zahlungsanbieter und Abläufe feststehen.',
   },
   notFound: {

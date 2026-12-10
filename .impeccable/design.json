@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T20:27:14Z",
+  "generatedAt": "2026-12-10T21:01:28Z",
   "title": "Design System: La Belle Vallée – Beim Vito",
   "extensions": {
     "colorMeta": {
@@ -654,7 +654,7 @@
       },
       {
         "name": "The One Shout Rule",
-        "body": "A page has one poster word. Section headlines are posters too, but only the hero word goes to giant size.",
+        "body": "A page has one poster word. Section headlines are posters too, but only the hero word goes to giant size. On subpages the giant word is the one marked in the H1 (\"Unsere *Karte*\"), capped a size below the home hero (8rem against 10.5rem) and fitted to its column, so long compounds break at their soft hyphen instead of running out of the frame.",
         "section": "typography"
       },
       {

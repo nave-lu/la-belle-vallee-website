@@ -44,7 +44,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.hero.photoAlt',
     source: 'stock',
     stockAllowed: true,
-    where: 'Startseite, Hero (freigestellt)',
+    where: 'Startseite, Hero; Bestellseite, Kopf; Seite 404 (überall freigestellt)',
   },
   'hero.ofen': {
     file: 'holzofen-pizza-margherita-feuer.jpg',
@@ -66,7 +66,16 @@ export const PHOTO_SLOTS = {
     altKey: 'menu.photoAlt',
     source: 'stock',
     stockAllowed: true,
-    where: 'Speisekarte, Kopf; Startseite, Angebot Pizza',
+    where: 'Startseite, Angebot Pizza',
+  },
+  'karte.teller': {
+    // freigestellter Teller (Hintergrund entfernt, WebP mit Transparenz) aus dem Stockfoto `lasagne-teller.jpg`.
+    // Ein neues Foto für diesen Platz muss ebenfalls freigestellt sein (Nave), sonst steht ein Rechteck auf dem Rot.
+    file: 'lasagne-teller-freigestellt.webp',
+    altKey: 'menu.plateAlt',
+    source: 'stock',
+    stockAllowed: true,
+    where: 'Speisekarte und Tisch anfragen, Kopf (freigestellt)',
   },
   'angebot.pasta': {
     file: 'lasagne-teller.jpg',
@@ -105,7 +114,7 @@ export const PHOTO_SLOTS = {
     altKey: 'order.photoAlt',
     source: 'stock',
     stockAllowed: true,
-    where: 'Bestellseite, Kopf; Startseite, Angebot Mitnehmen',
+    where: 'zurzeit auf keiner Seite; Vorlage der freigestellten Pizza (hero.pizza)',
   },
 } satisfies Record<string, SlotDef>;
 
