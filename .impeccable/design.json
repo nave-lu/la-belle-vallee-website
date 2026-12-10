@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T14:03:28.443Z",
+  "generatedAt": "2026-12-10T14:55:30+00:00",
   "title": "Design System: La Belle Vallée – Beim Vito",
   "extensions": {
     "colorMeta": {
@@ -381,12 +381,47 @@
         "purpose": "Sticky order column from 1024px."
       },
       {
-        "name": "niche-lip",
-        "value": "inset 0 2px 0 rgb(255 255 255 / 0.6)",
-        "purpose": "Stone arch behind the hero photo."
+        "name": "header-material",
+        "value": "rgb(245 240 232 / 0.74) + blur(20px) saturate(1.7), 14px fade mask at the bottom",
+        "purpose": "Sticky header once content scrolls under it; solid with reduced transparency or more contrast."
       }
     ],
     "motion": [
+      {
+        "name": "spring",
+        "value": "damping 1, response 0.4 s → linear() over 590ms",
+        "purpose": "Default spring curve for CSS transitions (press release, bars, tiles)."
+      },
+      {
+        "name": "spring-bounce",
+        "value": "damping 0.8, response 0.35 s → linear() over 470ms",
+        "purpose": "Only after a gesture carried momentum."
+      },
+      {
+        "name": "press",
+        "value": "90ms ease-out, scale(0.97)",
+        "purpose": "Feedback on pointer-down for every button and tile."
+      },
+      {
+        "name": "sheet-spring",
+        "value": "JS spring, damping 1, response 0.32–0.38 s; flick release damping 0.8",
+        "purpose": "Menu sheet and cart sheet: 1:1 drag, velocity handoff, projection (d = 0.998), rubber-band 0.55."
+      },
+      {
+        "name": "faq-spring",
+        "value": "JS spring on height, damping 1, response 0.42 s",
+        "purpose": "Answer unfolds while the plus turns into a minus; interruptible and reversible."
+      },
+      {
+        "name": "shelf-glide",
+        "value": "JS spring on scrollLeft, response 0.5 s, snap to projected tile",
+        "purpose": "Mouse drag on the offer shelf; touch scrolls natively with snap."
+      },
+      {
+        "name": "tile-zoom",
+        "value": "900ms spring curve, scale(1.045)",
+        "purpose": "Offer tile photo on hover (hover: hover only)."
+      },
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
@@ -401,16 +436,6 @@
         "name": "underline-draw",
         "value": "320ms (nav, footer) / 420ms (offer titles)",
         "purpose": "Ember underline drawing from the left on hover or current page."
-      },
-      {
-        "name": "niche-zoom",
-        "value": "900ms, scale(1.055)",
-        "purpose": "Offer photo moving inside its still arch on hover (hover: hover only)."
-      },
-      {
-        "name": "faq-toggle",
-        "value": "260ms fill, 380ms bar fold",
-        "purpose": "Plus becoming minus while the answer unfolds in height."
       },
       {
         "name": "arch-draw",
@@ -467,7 +492,7 @@
       {
         "name": "tablet",
         "value": "768px",
-        "purpose": "Gutter 40px, larger body and lead, arch rise 96px, section spacing steps up."
+        "purpose": "Gutter 40px, header 76px, larger corners (26/36px), larger body and lead, section spacing steps up."
       },
       {
         "name": "wide",
@@ -520,12 +545,12 @@
       "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 0 20px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); background: var(--color-putz, #f5f0e8); } .ds-nav__mark { display: inline-grid; gap: 3px; text-decoration: none; color: inherit; } .ds-nav__name { font: 600 1.6875rem/1 'Bodoni Moda', 'Bodoni 72', Didot, 'Times New Roman', serif; letter-spacing: -0.01em; } .ds-nav__tag { font-size: 0.8125rem; font-weight: 500; color: var(--color-teig, #5e4e42); } .ds-nav__links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; } .ds-nav__links a:not(.ds-nav__call) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 500; color: inherit; text-decoration: none; background-image: linear-gradient(var(--color-glut, #e8703a), var(--color-glut, #e8703a)); background-repeat: no-repeat; background-position: 12px calc(100% - 9px); background-size: 0 2px; transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav__links a:not(.ds-nav__call):hover, .ds-nav__links a[aria-current='page'] { background-size: calc(100% - 24px) 2px; } .ds-nav__call { display: inline-flex; align-items: center; gap: 0.5em; min-height: 46px; padding: 0 18px; margin-left: 8px; border-radius: 999px; font-weight: 700; color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--color-russ, #1b1512); } .ds-nav__call:hover { background: rgb(27 21 18 / 0.05); } .ds-nav a:focus-visible { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 3px; border-radius: 6px; }"
     },
     {
-      "name": "Offer Niche",
+      "name": "Offer Tile",
       "kind": "custom",
-      "refersTo": "photo-arch",
-      "description": "Signature: photo in an arch window, title is the link over the whole niche; on hover the photo moves inside its still arch while the title underline draws.",
+      "refersTo": "photo",
+      "description": "Signature: a tile in the horizontal offer shelf. 4:5 photo with sized corners, title is the link over the whole tile; on hover the photo zooms slowly while the title underline draws; press scales the photo down.",
       "html": "<div class=\"ds-niche\"><div class=\"ds-niche__photo\"><div class=\"ds-niche__img\"></div></div><h3 class=\"ds-niche__title\"><a href=\"#\">Pizza aus dem Holzofen</a></h3><p class=\"ds-niche__text\">Margherita, Capricciosa, Scampi und mehr.</p></div>",
-      "css": ".ds-niche { position: relative; width: 220px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); } .ds-niche__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 9999px 9999px 0 0; background: var(--color-stein-tief, #d3c6b2); } .ds-niche__img { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 100%, #f07e48 0%, #b04315 32%, #5a2e1c 58%, #2a2724 100%); filter: saturate(0.94) contrast(1.04); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 900ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-niche__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(232 112 58 / 0.12) 0%, rgb(27 21 18 / 0) 50%); mix-blend-mode: soft-light; } .ds-niche__title { margin: 14px 0 0; font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; } .ds-niche__title a { color: inherit; text-decoration: none; padding-bottom: 2px; background-image: linear-gradient(var(--color-glut, #e8703a), var(--color-glut, #e8703a)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; transition: background-size 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-niche__title a::after { content: ''; position: absolute; inset: 0; } .ds-niche__text { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--color-teig, #5e4e42); } .ds-niche:has(a:focus-visible) { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 6px; border-radius: 12px; } .ds-niche a:focus-visible { outline: none; } @media (hover: hover) { .ds-niche:hover .ds-niche__img { transform: scale(1.055); filter: saturate(1.04) contrast(1.06); } .ds-niche:hover .ds-niche__title a { background-size: 100% 2px; } }"
+      "css": ".ds-niche { position: relative; width: 220px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--color-russ, #1b1512); } .ds-niche__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: var(--color-stein-tief, #d3c6b2); } .ds-niche__img { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 100%, #f07e48 0%, #b04315 32%, #5a2e1c 58%, #2a2724 100%); filter: saturate(0.94) contrast(1.04); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 900ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-niche__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(232 112 58 / 0.12) 0%, rgb(27 21 18 / 0) 50%); mix-blend-mode: soft-light; } .ds-niche__title { margin: 14px 0 0; font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; } .ds-niche__title a { color: inherit; text-decoration: none; padding-bottom: 2px; background-image: linear-gradient(var(--color-glut, #e8703a), var(--color-glut, #e8703a)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; transition: background-size 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-niche__title a::after { content: ''; position: absolute; inset: 0; } .ds-niche__text { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--color-teig, #5e4e42); } .ds-niche:has(a:focus-visible) { outline: 3px solid var(--color-glut-dunkel, #b04315); outline-offset: 6px; border-radius: 12px; } .ds-niche a:focus-visible { outline: none; } @media (hover: hover) { .ds-niche:hover .ds-niche__img { transform: scale(1.045); filter: saturate(1.04) contrast(1.06); } .ds-niche:hover .ds-niche__title a { background-size: 100% 2px; } }"
     },
     {
       "name": "Menu Row",
@@ -570,15 +595,15 @@
   ],
   "narrative": {
     "northStar": "Gaststube aus Stein und Holz",
-    "overview": "The site is the real dining room of the pizzeria in daylight: lime-washed plaster walls, quartzite stone, a little light beech, and at the centre the slate-clad oven with live fire. You walk through it in the order you would walk through the room. Plaster carries everything you read and operate, stone bands mark a change of subject, and only when you reach the oven does the ground turn to slate, with firelight rising from its foot. Every first screen answers the same question before anything else: wood-fired pizza and pasta in Fouhren, open today until a given hour, order online or call 83 44 13.\n\nThe system is light, calm and plain-spoken so that an older regular on a phone can order without help. Type is large, buttons are large, and each screen has one action in Ember Orange. Character comes from material and one recurring shape, not from ornament. The arch of the oven mouth and of the wall niche is the only silhouette: photographs sit in arch windows, the slate bands rise like an oven vault, and the Ofenplan draws the oven mouth itself. Photographs are real (the client's own where released, labelled stock otherwise) and share one grading so later client photos fit.\n\nThe world deliberately refuses the dark mood-board restaurant page: no dark page ground, no glowing orange halos or pointer lights, no boxed card grids, no drawings standing in for photographs, no badges.",
+    "overview": "The site is the real dining room of the pizzeria in daylight: lime-washed plaster walls, quartzite stone, a little light beech, and at the centre the slate-clad oven with live fire. You walk through it in the order you would walk through the room. Plaster carries everything you read and operate, stone bands mark a change of subject, and only when you reach the oven does the ground turn to slate, with firelight rising from its foot. Every first screen answers the same question before anything else: wood-fired pizza and pasta in Fouhren, open today until a given hour, order online or call 83 44 13.\n\nThe system is light, calm and plain-spoken so that an older regular on a phone can order without help. Type is large, buttons are large, and each screen has one action in Ember Orange. Character comes from material, real photographs and behaviour, not from ornament. Surfaces share one family of soft, continuous corners (squircles where the browser can draw them); the only drawn shape is the oven mouth in the Ofenplan. The header is a frosted plaster material that appears only once content scrolls beneath it. Everything you touch answers on press and moves on springs that start from where it is, keep the finger's speed and can be caught and reversed mid-flight (Apple's fluid-interface principles, translated to the web). Photographs are real (the client's own where released, labelled stock otherwise) and share one grading so later client photos fit.\n\nThe world deliberately refuses the dark mood-board restaurant page: no dark page ground, no glowing orange halos or pointer lights, no boxed card grids, no drawings standing in for photographs, no badges.",
     "keyCharacteristics": [
       "Light lime-plaster ground with soft mottling and grain; never a flat fill.",
       "Slate appears only where the oven is: oven band, Ofenplan, 404, footer, and the bars that carry the order.",
-      "One shape: the arch. Photos live in arch windows; interactive controls are pills and circles.",
+      "One corner family: photos and panels 22/26px, large surfaces (hero photo, oven slab, footer, sheets) 28/36px, small rows 16px; controls are pills and circles. Squircle corners where supported.",
       "Schibsted Grotesk 700 heads everything on light grounds; Bodoni Moda is the wordmark and the voice on slate.",
       "Ember Orange only for actions and fire; orange text on light grounds is Kiln Rust.",
       "Lists, not cards: the menu, FAQ and legal text stand directly on plaster or stone with hairline rules.",
-      "Motion is quiet and earned: one hover (photo moves inside its still arch), one authored scroll moment (the oven arch draws itself)."
+      "Motion is physical, not decorative: press feedback on pointer-down, springs (damping 1, response 0.3–0.5 s) for every sheet, fold and glide, velocity handed over on release, momentum projected, rubber-banding at edges. One hover (photo zoom in the offer shelf), one authored scroll moment (the oven arch draws itself)."
     ],
     "rules": [
       {
@@ -622,20 +647,21 @@
         "section": "elevation"
       },
       {
-        "name": "The One Arch Rule",
-        "body": "Photographs sit in arch windows. A photo is never a rounded-rectangle card; where a frame must be wide, the arch flattens.",
+        "name": "The Sized Corner Rule",
+        "body": "Corner radius follows surface size, never a single radius everywhere: bigger surfaces read as thicker objects and take the bigger corner. No arch frames, no vault edges: the oven shape belongs to the Ofenplan alone.",
         "section": "shapes"
       }
     ],
     "dos": [
       "**Do** keep the page ground Lime Plaster (#f5f0e8) with its radial clouds and 5% grain, and let stone bands fade in and out over 80px (120px from 768px).",
-      "**Do** put every photograph in an arch window (`9999px 9999px 0 0`, or the flattened `50% 50% 0 0 / 22% 22% 0 0` when wide) with the shared grading.",
+      "**Do** size corners to the surface (16 / 22–26 / 28–36px, squircle where supported) and give every photo the shared grading.",
       "**Do** set every heading on plaster or stone in Schibsted Grotesk 700 with negative tracking, and keep Bodoni Moda for the wordmark and the slate.",
       "**Do** give each screen exactly one Ember primary button (54px pill, Soot text); the call button is the secondary outline with the phone icon.",
       "**Do** use Kiln Rust (#a63f13) for orange text on light grounds and Banked Ember (#b04315) for focus outlines.",
-      "**Do** answer hover with a drawn Ember underline (2px; 1.5px in the footer) and, in offer niches, a slow zoom of the photo inside its still arch.",
+      "**Do** answer hover with a drawn Ember underline (2px; 1.5px in the footer) and, in the offer shelf, a slow zoom of the photo.",
+      "**Do** give feedback on pointer-down, drive anything a finger can touch with a spring that starts from the on-screen value and inherits the release velocity, and let the user catch and reverse it at any moment.",
       "**Do** use lining proportional figures for fixed times, prices and phone numbers; tabular figures only where numbers change live.",
-      "**Do** keep controls at least 44px tall (footer links 36px), fields and segment options 52px, quantity buttons 48px, and animate only transform and opacity, once per element, with a complete reduced-motion state."
+      "**Do** keep controls at least 44px tall (footer links 36px), fields and segment options 52px, quantity buttons 48px, and animate transform and opacity, once per element, with a complete reduced-motion state. The FAQ height spring is the one deliberate exception (a layout property, on one element at a time)."
     ],
     "donts": [
       "**Don't** use a dark page ground or a dark mode; slate belongs to the oven band, the Ofenplan, the 404, the footer and the order bars.",
@@ -646,7 +672,10 @@
       "**Don't** add badges or coloured tags to dishes; features are small italic words.",
       "**Don't** put an arrow after a button label or tracked uppercase labels above headings.",
       "**Don't** use hard offset shadows; every shadow is blurred, negative-spread and warm.",
-      "**Don't** italicise display words other than the number in the oven headline."
+      "**Don't** italicise display words other than the number in the oven headline.",
+      "**Don't** frame photos in arches or let slate bands rise like vaults; and don't run a slate band edge to edge.",
+      "**Don't** drive draggable or interruptible UI with fixed-duration CSS keyframes, and don't lock input while something animates.",
+      "**Don't** draw a hard divider line under the header; the material fades at its edge."
     ]
   }
 }

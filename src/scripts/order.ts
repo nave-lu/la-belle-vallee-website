@@ -9,6 +9,7 @@ import { estimateQueue } from '@/lib/ofen';
 import { toHHMM, toMin, zoned } from '@/lib/hours-core';
 import { clock, data, fill, money, pluralPick } from './data';
 import { orderingState, pickupSlots, type OrderingState } from './ordering';
+import { cartSheet } from './cart-sheet';
 
 const form = document.querySelector<HTMLFormElement>('[data-order-form]');
 if (form) void init(form);
@@ -38,6 +39,7 @@ async function init(form: HTMLFormElement) {
   const time = $<HTMLSelectElement>('#pickup-time');
   const maxHint = $<HTMLElement>('[data-max-hint]');
   const max = d.ofen.maxPizzasPerOrder;
+  const sheet = cartSheet(form);
   let step = 0;
   let state: OrderingState | null = null;
   $<HTMLInputElement>('[data-ts]').value = String(Date.now());
@@ -101,7 +103,7 @@ async function init(form: HTMLFormElement) {
       const inc = li.querySelector<HTMLButtonElement>('[data-inc]');
       if (inc) inc.disabled = pizzas >= max;
     }
-    // Kurzliste in der Seitenspalte (ab 1024 px sichtbar)
+    // Kurzliste: ab 1024 px in der Seitenspalte, am Handy im Blatt der Leiste
     const barList = $<HTMLElement>('[data-bar-list]');
     barList.hidden = c.length === 0;
     barList.replaceChildren(
@@ -115,6 +117,7 @@ async function init(form: HTMLFormElement) {
         return li;
       }),
     );
+    sheet.refresh(c.length);
     const list = $<HTMLElement>('[data-cart-list]');
     $<HTMLElement>('[data-cart-empty]').hidden = c.length > 0;
     $<HTMLElement>('[data-cart-total-row]').hidden = c.length === 0;

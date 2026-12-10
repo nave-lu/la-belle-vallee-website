@@ -2,7 +2,7 @@
 /**
  * Foto mit Foto-Platz (data-photo für den Admin), AVIF/WebP in mehreren Breiten, Unschärfe-Platzhalter,
  * gemeinsames Grading über .foto (Briefing F). Stock- und noch nicht freigegebene Fotos tragen in der Vorschau
- * ein kleines Abzeichen (ausblendbar über den Vorschau-Schalter).
+ * ein kleines Schild oben links (kurz sichtbar, der ganze Satz für Screenreader; ausblendbar über den Vorschau-Schalter).
  */
 import { Picture } from 'astro:assets';
 import { photo as resolve, lqip, photoWidths, type PhotoSlot } from '@/lib/photos';
@@ -39,7 +39,12 @@ const widths = p ? photoWidths(p.img) : [];
         decoding={priority ? 'sync' : 'async'}
         style={`object-position:${position};position:relative`}
       />
-      {isPreview && p.source && <span class="foto-badge" data-open-badge>{t(lang, p.source === 'stock' ? 'photo.stock' : 'photo.client')}</span>}
+      {isPreview && p.source && (
+        <span class="foto-badge" data-open-badge title={t(lang, p.source === 'stock' ? 'photo.stock' : 'photo.client')}>
+          <span aria-hidden="true">{t(lang, p.source === 'stock' ? 'photo.stockShort' : 'photo.clientShort')}</span>
+          <span class="sr-only">{t(lang, p.source === 'stock' ? 'photo.stock' : 'photo.client')}</span>
+        </span>
+      )}
     </figure>
   )
 }

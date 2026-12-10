@@ -303,8 +303,16 @@ const strings = {
         <!-- Aktionen: am Handy klebt die Leiste unten (Briefing C9.2) -->
         <div class="obar" data-obar>
           <div class="obar__inner">
-            <ul class="obar__list js-only" data-bar-list hidden />
-            <p class="obar__sum" data-bar-sum aria-live="polite">{r.t('order.bar.zero')}</p>
+            <div class="obar__sheet" id="obar-sheet" data-obar-sheet>
+              <ul class="obar__list js-only" data-bar-list hidden />
+            </div>
+            <div class="obar__head">
+              <p class="obar__sum" data-bar-sum aria-live="polite">{r.t('order.bar.zero')}</p>
+              <button type="button" class="obar__toggle js-only" data-obar-toggle aria-expanded="false" aria-controls="obar-sheet" hidden>
+                <span class="sr-only">{r.t('order.cart.view')}</span>
+                <Icon name="chevron" />
+              </button>
+            </div>
             <p class="obar__hint" data-max-hint role="status" hidden>{r.t('order.cart.max', { max: ofen.maxPizzasPerOrder, phone: phoneDisplay })}</p>
             <div class="obar__btns">
               <button type="button" class="btn btn-secondary js-only" data-back hidden>

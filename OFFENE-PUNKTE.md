@@ -130,46 +130,46 @@ Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10,
 | confirmed: false | "confirmed": false, | `src/data/config.json:12` | 1 |
 | confirmed: false | "confirmed": false, | `src/data/ofen.json:3` | 1 |
 | FEHLT | nicht erfinden | `src/data/business.ts:68` | 4 |
-| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/de.ts:169` | 1 |
-| FEHLT | Namen mit Rolle | `src/i18n/de.ts:170` | 1 |
-| FEHLT | – | `src/i18n/de.ts:172` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/de.ts:261` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/de.ts:263` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:264` | 1 |
-| FEHLT | Phase 2 | `src/i18n/de.ts:347` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:613` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:614` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:615` | 1 |
-| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/en.ts:142` | 1 |
-| FEHLT | Namen mit Rolle | `src/i18n/en.ts:143` | 1 |
-| FEHLT | – | `src/i18n/en.ts:145` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/en.ts:234` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/en.ts:236` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:237` | 1 |
-| FEHLT | Phase 2 | `src/i18n/en.ts:320` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:586` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:587` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:588` | 1 |
-| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/fr.ts:143` | 1 |
-| FEHLT | Namen mit Rolle | `src/i18n/fr.ts:144` | 1 |
-| FEHLT | – | `src/i18n/fr.ts:146` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/fr.ts:235` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/fr.ts:237` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:238` | 1 |
-| FEHLT | Phase 2 | `src/i18n/fr.ts:321` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:587` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:588` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:589` | 1 |
-| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/lb.ts:145` | 1 |
-| FEHLT | Namen mit Rolle | `src/i18n/lb.ts:146` | 1 |
-| FEHLT | – | `src/i18n/lb.ts:148` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/lb.ts:237` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/lb.ts:239` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:240` | 1 |
-| FEHLT | Phase 2 | `src/i18n/lb.ts:323` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:589` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:590` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:591` | 1 |
+| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/de.ts:171` | 1 |
+| FEHLT | Namen mit Rolle | `src/i18n/de.ts:172` | 1 |
+| FEHLT | – | `src/i18n/de.ts:174` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/de.ts:263` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/de.ts:265` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:266` | 1 |
+| FEHLT | Phase 2 | `src/i18n/de.ts:350` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:616` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:617` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:618` | 1 |
+| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/en.ts:144` | 1 |
+| FEHLT | Namen mit Rolle | `src/i18n/en.ts:145` | 1 |
+| FEHLT | – | `src/i18n/en.ts:147` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/en.ts:236` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/en.ts:238` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:239` | 1 |
+| FEHLT | Phase 2 | `src/i18n/en.ts:323` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:589` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:590` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:591` | 1 |
+| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/fr.ts:145` | 1 |
+| FEHLT | Namen mit Rolle | `src/i18n/fr.ts:146` | 1 |
+| FEHLT | – | `src/i18n/fr.ts:148` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/fr.ts:237` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/fr.ts:239` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:240` | 1 |
+| FEHLT | Phase 2 | `src/i18n/fr.ts:324` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:590` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:591` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:592` | 1 |
+| FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/lb.ts:147` | 1 |
+| FEHLT | Namen mit Rolle | `src/i18n/lb.ts:148` | 1 |
+| FEHLT | – | `src/i18n/lb.ts:150` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/lb.ts:239` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/lb.ts:241` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:242` | 1 |
+| FEHLT | Phase 2 | `src/i18n/lb.ts:326` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:592` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:593` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:594` | 1 |
 | FEHLT | – | `src/views/Imprint.astro:25` | 1 |
 | FEHLT | Phase 2 | `src/views/Privacy.astro:2` | 1 |
 | UNBESTÄTIGT | Schreibweise | `src/components/Footer.astro:42` | 1 |
@@ -178,11 +178,11 @@ Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10,
 | UNBESTÄTIGT | Nave entscheidet | `src/data/config.json:10` | 1 |
 | UNBESTÄTIGT | nur als Beispiel | `src/data/menu.json:148` | 1 |
 | UNBESTÄTIGT | Nave klärt mit dem Kunden | `src/i18n/config.ts:6` | 1 |
-| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/de.ts:163` | 1 |
-| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/en.ts:136` | 1 |
-| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/fr.ts:137` | 1 |
-| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/lb.ts:139` | 1 |
-| UNBESTÄTIGT | Schreibweise der Straße | `src/views/Home.astro:243` | 1 |
+| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/de.ts:165` | 1 |
+| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/en.ts:138` | 1 |
+| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/fr.ts:139` | 1 |
+| UNBESTÄTIGT | Lieferung wird mit dem Kunden geklärt | `src/i18n/lb.ts:141` | 1 |
+| UNBESTÄTIGT | Schreibweise der Straße | `src/views/Home.astro:254` | 1 |
 | UNBESTÄTIGT | ${f.open ?? 'bestätigen'} | `src/views/Imprint.astro:26` | 1 |
 | UNBESTÄTIGT | Kategorien und Karte liefert der Kunde | `src/views/Menu.astro:39` | 1 |
 <!-- AUTO:END -->

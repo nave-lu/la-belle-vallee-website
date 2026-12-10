@@ -224,15 +224,22 @@ Jede ist begründet und mit Nave abzustimmen.
 4. **Redesign 10.12.2026 „Gaststube aus Stein und Holz“ statt des dunklen Ofen-Konzepts aus Briefing C2–C7.** Auf Wunsch des Kunden (über Nave): heller, freundlicher, keine Kistenstapel, keine leuchtenden orangenen Kreise, echte Fotos. Was sich ändert:
    - Grund ist heller Kalkputz (`#F5F0E8`) mit weichen Wolken und Korn, Bänder in Natursteinfarbe; Schiefer (`#2A2724`) nur für das Ofen-Band, die Statusseite, die 404 und die Fußzeile. Es gibt keinen dunklen Seitengrund mehr.
    - Das Glutlicht (Ebene 2 mit Blur, Atmen, Advent-Lichtpunkt) und der Glutschein unter dem Mauszeiger im Hero sind entfernt. Die Scroll-Leitidee heißt jetzt „durch die Gaststube zum Ofen“: Putz, dann Stein, dann das Schiefer-Band mit flachem Bogen wie die Ofenöffnung, in dem sich die Ofenzeichnung einmal über einer blassen Vorzeichnung nachzeichnet und die drei Schritte gestaffelt erscheinen. Die Schritte starten halb sichtbar, damit das Band auch beim schnellen Scrollen nie leer ist.
-   - Die eine Maus-Interaktion ist jetzt das Zoomen der Fotos in den Angebots-Nischen (das Foto bewegt sich im stillen Bogen, der Titel unterstreicht sich), nur unter `hover: hover`.
+   - Die eine Maus-Interaktion ist jetzt das Zoomen der Fotos in der Angebotsreihe (der Titel unterstreicht sich dabei), nur unter `hover: hover`.
    - Die „Mehlbretter“ entfallen; helle Tafeln (`#FFFDF9`) gibt es nur noch für Formulare und Bestellschritte. Speisekarte und Rechtstexte stehen ohne Kasten auf dem Putz.
-   - Eine Form: der Rundbogen der Ofenöffnung. Fotos sitzen in Bogenfenstern.
+   - Ecken nach Flächengröße statt einer Form (zweite Runde, siehe Punkt 8); den Rundbogen der Ofenöffnung zeichnet nur noch der Ofenplan.
    - Glut (`#E8703A`) nur für Knöpfe und Feuer; Ziffern, Hervorhebungen und „heute“ in der Öffnungszeiten-Tabelle sind dunkel beziehungsweise Mehl.
    - Bestellseite ab 1024 px mit mitlaufender rechter Spalte (Kurzliste, Summe, Weiter-Knopf, Wartezeit); am Handy bleibt die feste Leiste unten.
-   - Hero mit Bestell- und Anrufknopf, Wartezeit und Google-Siegel (Briefing C5 sah keine Knöpfe im Hero vor; Ziel des Kunden: in fünf Sekunden sehen, was es gibt, und bestellen können).
+   - Hero mit Bestellknopf, Anruf-Link und Wartezeit (Briefing C5 sah keine Knöpfe im Hero vor; Ziel des Kunden: in fünf Sekunden sehen, was es gibt, und bestellen können).
    - Neue Sektion „Was es bei uns gibt“ (Pizza, Pasta, In der Gaststube essen, Zum Mitnehmen) direkt nach dem Hero.
-   - Google-Siegel „4,1 von 5 bei Google, 145 Bewertungen“ im Hero und in der Fußzeile, verlinkt auf Google; keine Bewertungstexte, kein `AggregateRating`.
+   - Google-Siegel „4,1 von 5 bei Google, 145 Bewertungen“ in der Fußzeile, verlinkt auf Google; keine Bewertungstexte, kein `AggregateRating`.
    - Richtungsvertrag: `.impeccable/surfaces/src-views-home-astro.md`; Gestaltungssystem: `DESIGN.md`.
 5. **Vorführ-Schalter „so tun, als wäre geöffnet“** auf der Bestellseite der Vorschau. Ohne ihn lässt sich die Demo außerhalb der Öffnungszeiten (z. B. am Dienstag) nicht vorführen. Im Live-Build gibt es ihn nicht.
 6. **Zeitfalle nur mit JavaScript.** Das Ladezeitfeld füllt ein Skript. Ohne JavaScript greifen Honeypot und Ratenbegrenzung, die Zeitfalle nicht.
 7. **Live-Build blendet aus**, was im Live-Modus nicht stimmt: Sektion „Beim Vito“ (bis Inhalte bestätigt sind) und die Schritte „So bestellen Sie online“ sowie die FAQ zur Online-Bestellung, solange `ordering.mode = off`.
+8. **Zweite Runde 10.12.2026: Bewegung und Material nach Apples Prinzipien** (Kunde: „sieht immer noch nach KI aus“). Was sich gegenüber Punkt 4 und dem Standard ändert:
+   - Keine Bogenfenster und keine gewölbten Bandkanten mehr. Ecken richten sich nach der Flächengröße (16 / 22–26 / 28–36 px, wo der Browser es kann als Squircle). Schiefer ist eine eingesetzte Platte mit runden Ecken, nie eine Kante über die volle Breite.
+   - **Kopfzeile klebt oben** (64 px, ab 768 px 76 px) und bekommt erst beim Scrollen ein mattiertes Putz-Material (CSS Scroll-Driven Animation, sonst Intersection Observer; kein Scroll-Listener). Bei reduzierter Transparenz oder erhöhtem Kontrast ist sie massiv.
+   - **Angebotsreihe statt Nischen:** waagerecht scrollbare Fotokacheln mit Einrasten. Am Handy nativ; mit der Maus lässt sich die Reihe zusätzlich 1:1 ziehen und rollt mit Schwung aus. Das ist eine direkte Bedienung wie mit dem Finger, keine zweite Hover-Interaktion (Standard 5: „genau eine Maus-Interaktion“ bleibt das Foto-Zoomen).
+   - **Federn statt fester Animationsdauern** (`src/scripts/spring.ts`, unter 1 KB komprimiert): Menü-Blatt, Warenkorb-Blatt, FAQ und Angebotsreihe folgen dem Finger, übernehmen beim Loslassen dessen Tempo und lassen sich mitten in der Bewegung umkehren. Rückmeldung schon beim Drücken (`scale(0.97)`), keine Tipp-Verzögerung.
+   - **FAQ animiert die Höhe** (Standard 5: nur `transform` und `opacity`). Die Antwort klappt mit einer Feder auf; das ist eine Layout-Eigenschaft, betrifft aber immer nur ein Element und nur auf Antippen. Ohne JavaScript und bei reduzierter Bewegung bleibt es das native `<details>`.
+   - Warenkorb am Handy: die Positionsliste steigt als Blatt aus der Leiste (antippen oder hochziehen).

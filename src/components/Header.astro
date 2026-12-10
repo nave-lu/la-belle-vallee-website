@@ -1,7 +1,8 @@
 ---
 /**
  * Kopf (Briefing D3): Wortmarke mit Zeile „Pizzeria in Fouhren“ links; rechts Karte, Bestellen, Tisch, Sprache, Anrufen.
- * Handy: Menü-Panel auf Putz. Die Zeile unter der Wortmarke sagt sofort, was das ist (Redesign 10.12.2026).
+ * Handy: Menü als Blatt, das aus dem Menü-Knopf wächst (Bewegung in site.ts). Die Zeile unter der Wortmarke sagt
+ * sofort, was das ist (Redesign 10.12.2026). Der Kopf klebt oben und wird beim Scrollen zu Material.
  */
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -45,6 +46,7 @@ const current = (p: PageKey) => (page === p ? 'page' : undefined);
       </button>
     </div>
   </div>
+  <div class="mnav-scrim js-only" data-mnav-scrim aria-hidden="true"></div>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={r.t('nav.label')} data-mnav>
     <div class="mnav__top">
       <a class="wordmark" href={path(lang, 'home')}>
@@ -60,16 +62,17 @@ const current = (p: PageKey) => (page === p ? 'page' : undefined);
         {links.map((l) => <a href={path(lang, l.page)} aria-current={current(l.page)}>{r.t(l.key)}</a>)}
       </div>
     </nav>
-    <p style="margin-top:20px">
+    <p class="mnav__call">
       <a class="btn btn-primary" href={telHref}>
         <Icon name="phone" />
         <span>{r.t('nav.callAria', { phone: phoneDisplay })}</span>
       </a>
     </p>
     <p class="mnav__hours small">
-      <strong>{r.t('nav.hours')}:</strong>
+      <strong>{r.t('nav.hours')}:</strong>{' '}
       {hoursShortLines(lang).map((l, i) => (i ? <><br />{l}</> : l))}
     </p>
     <LangSwitch lang={lang} alternates={alternates} variant="pills" />
+    <span class="mnav__grab" aria-hidden="true" data-mnav-grab></span>
   </div>
 </header>

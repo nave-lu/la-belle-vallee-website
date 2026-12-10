@@ -17,6 +17,8 @@ const lb: Dict = {
   a11y: {
     skip: 'Direkt bei den Inhalt',
     newTab: '(geet an engem neien Tab op)',
+    shelfPrev: 'Zréck',
+    shelfNext: 'Weider',
     required: 'Pflichtfeld',
     optional: 'fakultativ',
     breadcrumb: 'Dir sidd hei',
@@ -299,6 +301,7 @@ const lb: Dict = {
       notOrderable: 'just am Restaurant',
     },
     cart: {
+      view: 'Bestellung ukucken',
       empty: 'Nach näischt ausgewielt.',
       total: 'Total',
       pickup: 'Ofhuelzäit',
@@ -622,6 +625,8 @@ const lb: Dict = {
     missing: 'Foto kënnt nach',
     stock: 'Stockfoto – gëtt duerch en eegent Foto ersat',
     client: 'Foto vum Restaurant (visitluxembourg) – Fräigab nach op',
+    stockShort: 'Stockfoto',
+    clientShort: 'Fräigab nach op',
   },
 };
 

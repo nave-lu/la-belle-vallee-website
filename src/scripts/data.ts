@@ -17,8 +17,22 @@ export interface ClientData {
 
 let cached: ClientData | null = null;
 export function data(): ClientData {
-  if (!cached) cached = JSON.parse(document.getElementById('lbv-data')?.textContent || '{}') as ClientData;
+  if (!cached) {
+    cached = JSON.parse(document.getElementById('lbv-data')?.textContent || '{}') as ClientData;
+    cached.intl = supported(cached.intl);
+  }
   return cached;
+}
+
+/** Kennt der Browser die Sprache nicht (Luxemburgisch fehlt in manchen Browsern), gilt die Nachbarsprache
+ * Deutsch (Luxemburg) – sonst stünde „€18.00“ statt „18,00 €“ (Standard 7, supportedLocalesOf) */
+function supported(intl: string): string {
+  try {
+    if (Intl.NumberFormat.supportedLocalesOf([intl]).length && Intl.DateTimeFormat.supportedLocalesOf([intl]).length) return intl;
+  } catch {
+    /* ungültige Kennung: Nachbarsprache */
+  }
+  return intl.toLowerCase().startsWith('lb') ? 'de-LU' : intl;
 }
 
 export function fill(tpl: string, vars: Record<string, string | number>): string {

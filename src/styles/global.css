@@ -3,7 +3,10 @@
  * Die Seite ist die echte Gaststube bei Tag: Kalkputz, Naturstein, helle Buche und der schiefer­verkleidete
  * Holzofen mit Feuer. Putz und Stein tragen alles, was man liest und bedient. Schiefer gibt es nur für den Ofen
  * (Ofen-Band, Ofenplan) und die Fußzeile. Glut nur für Aktionen und Feuer, nie als leuchtender Kreis.
- * Eine Form: der Bogen der Ofenöffnung und der Wandnische – Fotos sitzen in Bogenfenstern.
+ * Zweite Runde 10.12.2026 (Apple-Grundsätze, „Designing Fluid Interfaces“): keine Bogen-Motive mehr auf Fotos und
+ * Bändern, große Fotos mit weichen Ecken, ein durchscheinender Kopf, der beim Scrollen zu Material wird, und Bewegung
+ * mit Federn: Antwort beim Drücken, jede Bewegung unterbrechbar, Ziehen folgt dem Finger 1:1.
+ * Den Bogen gibt es nur noch dort, wo er wirklich ist: in der Zeichnung der Ofenöffnung.
  * Richtungsvertrag: .impeccable/surfaces/src-views-home-astro.md
  */
 @import 'tailwindcss';
@@ -79,13 +82,33 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Abstand für feste Leisten unten */
   --bar-h: 0px;
-  /* Bogenhöhe der Schiefer-Bänder (Ofenöffnung) */
-  --arch-rise: 44px;
+  /* Höhe des festen Kopfs */
+  --head-h: 64px;
+  /* Ecken: je größer die Fläche, desto weicher (große Fotos, Schiefer, Tafeln, kleine Flächen) */
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  /* Federn als Kurve (Dämpfung 1, Antwort 0,4 s / 0,3 s; Dämpfung 0,8 nur nach Schwung). Ältere Browser: Bezier */
+  --spring: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --spring-d: 590ms;
+  --spring-fast-d: 440ms;
+  --spring-bounce: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --spring-bounce-d: 470ms;
+  /* Druck: sofort, kurz, ohne Feder (Antwort beim Drücken, nicht beim Loslassen) */
+  --press: 90ms ease-out;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, 0.0437, 0.1416, 0.2598, 0.3793, 0.49, 0.5874, 0.6703, 0.7392, 0.7954, 0.8406, 0.8765, 0.9048, 0.927, 0.9442, 0.9575, 0.9677, 0.9756, 0.9815, 0.9861, 0.9895, 0.9921, 0.9941, 0.9956, 0.9967, 0.9975, 0.9982, 0.9986, 1);
+    --spring-bounce: linear(0, 0.0389, 0.1321, 0.2521, 0.3799, 0.5033, 0.6152, 0.7118, 0.7921, 0.8566, 0.9066, 0.9442, 0.9714, 0.9902, 1.0025, 1.0099, 1.0137, 1.0151, 1.0149, 1.0136, 1.0119, 1.01, 1.0081, 1.0063, 1.0048, 1.0035, 1.0024, 1.0016, 1);
+  }
 }
 @media (min-width: 768px) {
   :root {
     --gutter: 40px;
-    --arch-rise: 96px;
+    --head-h: 76px;
+    --r-xl: 36px;
+    --r-lg: 26px;
   }
 }
 
@@ -96,7 +119,7 @@ html {
   background: var(--color-putz);
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 24px;
+  scroll-padding-top: calc(var(--head-h) + 16px);
   scrollbar-color: #bfb19d transparent;
   accent-color: var(--color-glut-dunkel);
 }
@@ -199,7 +222,7 @@ body::after {
   }
 }
 
-/* Schiefer: der Ofen. Oben ein flacher Bogen wie die Ofenöffnung, darin Feuerschein von unten */
+/* Schiefer: der Ofen, mit Feuerschein von unten. Als Band eine große Fläche mit weichen Ecken, nie eine harte Kante über die volle Breite */
 .slate {
   position: relative;
   isolation: isolate;
@@ -207,7 +230,6 @@ body::after {
   background:
     radial-gradient(ellipse 70% 42% at 50% 112%, rgb(232 112 58 / 0.2), transparent 72%),
     linear-gradient(180deg, var(--color-schiefer) 0%, #24211f 100%);
-  border-radius: 50% 50% 0 0 / var(--arch-rise) var(--arch-rise) 0 0;
 }
 .slate::after {
   content: '';
@@ -230,23 +252,23 @@ body::after {
 ------------------------------------------------------------------- */
 .display {
   font-weight: 700;
-  font-size: clamp(2.5rem, 6.4vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.5rem, 6.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
   text-wrap: balance;
 }
 .page-title {
   font-weight: 700;
   font-size: clamp(2.125rem, 5vw, 3.625rem);
-  line-height: 1.04;
-  letter-spacing: -0.028em;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 .h2 {
   font-weight: 700;
-  font-size: clamp(1.75rem, 3.7vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  font-size: clamp(1.75rem, 3.9vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 .h2-board {
@@ -280,8 +302,8 @@ body::after {
 .h3 {
   font-weight: 700;
   font-size: 1.25rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.22;
+  letter-spacing: -0.014em;
 }
 @media (min-width: 768px) {
   .h3 {
@@ -303,6 +325,10 @@ body::after {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.45;
+  letter-spacing: 0.006em;
+}
+p {
+  text-wrap: pretty;
 }
 .tabular {
   font-variant-numeric: tabular-nums;
@@ -412,9 +438,27 @@ html[data-hide-open] mark.open-point {
   transition:
     background-color 180ms var(--ease-out),
     box-shadow 180ms var(--ease-out),
-    color 180ms var(--ease-out);
+    color 180ms var(--ease-out),
+    transform var(--spring-d) var(--spring);
   -webkit-tap-highlight-color: transparent;
   white-space: nowrap;
+}
+/* Antwort beim Drücken, nicht erst beim Loslassen (Apple: Response). Kein 300-ms-Warten auf Doppeltippen. */
+a,
+button,
+summary,
+label,
+select,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active,
+.press:active {
+  transform: scale(0.97);
+  transition:
+    transform var(--press),
+    background-color var(--press);
 }
 .btn:focus-visible {
   outline: 3px solid var(--color-russ);
@@ -434,6 +478,7 @@ html[data-hide-open] mark.open-point {
 }
 .btn-primary:active {
   background: #dc6330;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 3px 8px -6px rgb(122 46 14 / 0.7);
 }
 .btn-primary[disabled],
 .btn-primary[aria-disabled='true'] {
@@ -441,6 +486,7 @@ html[data-hide-open] mark.open-point {
   color: #4b3f36;
   cursor: not-allowed;
   box-shadow: none;
+  transform: none;
 }
 .btn-secondary {
   background: transparent;
@@ -488,7 +534,7 @@ html[data-hide-open] mark.open-point {
   position: relative;
   background: var(--color-weiss);
   color: var(--color-russ);
-  border-radius: 22px;
+  border-radius: var(--r-lg);
   border: 1px solid rgb(27 21 18 / 0.09);
   box-shadow: 0 22px 44px -34px rgb(42 39 36 / 0.45);
   padding: 26px 20px 30px;
@@ -512,13 +558,26 @@ html[data-hide-open] mark.open-point {
 }
 
 /* ------------------------------------------------------------------
-   Fotos mit gemeinsamem Grading (Briefing F) und Bogenfenster
+   Fotos mit gemeinsamem Grading (Briefing F): große Flächen, weiche Ecken, kein Rahmen
 ------------------------------------------------------------------- */
 .foto {
   position: relative;
   overflow: hidden;
   margin: 0;
   background: var(--color-stein-tief);
+  border-radius: var(--r-lg);
+  /* Safari: Ecken auch während der Zoom-Bewegung des Bildes rund halten */
+  isolation: isolate;
+}
+/* Wo der Browser es kann: durchgehende Rundung wie bei Apple (Superellipse statt Kreisbogen) */
+@supports (corner-shape: squircle) {
+  .foto,
+  .panel,
+  .board,
+  .oven-band,
+  .site-foot {
+    corner-shape: squircle;
+  }
 }
 .foto picture,
 .foto img {
@@ -547,46 +606,99 @@ html[data-hide-open] mark.open-point {
   filter: blur(18px);
   transform: scale(1.15);
 }
+/* Vorschau: kleines Material-Schild oben links, der ganze Satz für Screenreader und als Tooltip */
 .foto-badge {
   position: absolute;
-  left: 50%;
-  bottom: 10px;
-  transform: translateX(-50%);
+  left: 12px;
+  top: 12px;
   z-index: 2;
   width: max-content;
-  max-width: calc(100% - 20px);
-  background: rgb(255 253 249 / 0.9);
-  color: var(--color-teig);
-  font: 500 0.6875rem/1.35 var(--font-sans);
-  padding: 4px 9px;
+  max-width: calc(100% - 24px);
+  background: rgb(255 253 249 / 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  color: var(--color-russ);
+  font: 600 0.6875rem/1 var(--font-sans);
+  letter-spacing: 0.012em;
+  padding: 6px 9px;
   border-radius: 999px;
-  text-align: center;
+  box-shadow: 0 0 0 0.5px rgb(27 21 18 / 0.12);
 }
 html[data-hide-open] .foto-badge {
   display: none;
-}
-/* Rundbogen: oben ein Halbkreis, unten gerade wie eine Ofenöffnung oder Wandnische */
-.arch {
-  border-radius: 9999px 9999px 0 0;
-}
-/* Flacher Bogen für breite Fotos */
-.arch--wide {
-  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
 }
 
 /* ------------------------------------------------------------------
    Kopf
 ------------------------------------------------------------------- */
+/* Der Kopf schwebt als Material über dem Inhalt: oben durchsichtig, beim Scrollen wird er zu mattem Putz.
+   Unten keine harte Linie, sondern ein weicher Auslauf, wo Inhalt darunter verschwindet (Scroll-Kante). */
 .site-head {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 40;
+}
+.site-head::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -14px;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(245 240 232 / 0.74);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+.site-head[data-scrolled]::before {
+  opacity: 1;
+}
+/* Wo es geht, wächst das Material stufenlos mit dem Scrollen (keine Schaltschwelle) */
+@supports (animation-timeline: scroll()) {
+  .site-head::before {
+    transition: none;
+    animation: head-material linear both;
+  }
+  /* eigene Regel: sonst fasst der CSS-Optimierer die Zeitachse in die Kurzform, die Chrome dort nicht annimmt */
+  html .site-head::before {
+    animation-timeline: scroll(root);
+    animation-range: 0 56px;
+  }
+  @keyframes head-material {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-head::before {
+    background: var(--color-putz);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .site-head::before {
+    background: var(--color-putz);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    inset: 0;
+    border-bottom: 1px solid var(--color-russ);
+  }
 }
 .site-head__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 76px;
+  min-height: var(--head-h);
 }
 .wordmark {
   display: inline-grid;
@@ -647,7 +759,8 @@ html[data-hide-open] .foto-badge {
   .nav-links {
     display: flex;
   }
-  .menu-btn {
+  .menu-btn,
+  .menu-tools {
     display: none !important;
   }
 }
@@ -667,7 +780,19 @@ html[data-hide-open] .foto-badge {
   border-radius: 999px;
   color: var(--color-russ);
   font-weight: 700;
-  box-shadow: inset 0 0 0 1.5px rgb(27 21 18 / 0.3);
+  background: rgb(255 253 249 / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(27 21 18 / 0.14);
+  cursor: pointer;
+  transition:
+    transform var(--spring-d) var(--spring),
+    background-color 180ms var(--ease-out);
+}
+.menu-btn:active {
+  transform: scale(0.94);
+  background: rgb(255 253 249 / 0.95);
+  transition:
+    transform var(--press),
+    background-color var(--press);
 }
 .menu-btn svg {
   width: 22px;
@@ -738,48 +863,108 @@ html[data-hide-open] .foto-badge {
   font-size: 0.875rem;
 }
 
-/* Menü am Handy: Vollbild auf Putz (Briefing D3) */
-.mnav {
+/* Menü am Handy (Briefing D3): ein Blatt, das aus dem Menü-Knopf wächst und dorthin zurückgeht.
+   Dahinter wird die Seite gedämpft. Nach oben ziehen schließt es; die Bewegung macht site.ts mit einer Feder. */
+.mnav-scrim {
   position: fixed;
   inset: 0;
+  z-index: 59;
+  background: rgb(27 21 18 / 0.36);
+  opacity: 0;
+  visibility: hidden;
+}
+.mnav {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  right: 8px;
   z-index: 60;
-  background: var(--color-putz);
   display: none;
   flex-direction: column;
-  padding: 0 var(--gutter) max(24px, env(safe-area-inset-bottom));
+  max-height: calc(100svh - 16px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 14px;
+  border-radius: var(--r-xl);
+  background: rgb(250 247 241 / 0.9);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow:
+    0 0 0 0.5px rgb(27 21 18 / 0.1),
+    0 40px 80px -40px rgb(27 21 18 / 0.6);
+  transform-origin: calc(100% - 44px) 32px;
+  touch-action: pan-y;
 }
-.mnav[data-open] {
+.mnav[data-open],
+.mnav[data-moving] {
   display: flex;
+}
+.mnav[data-moving] {
+  overflow: hidden;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mnav {
+    background: var(--color-putz);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .mnav__top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 76px;
+  min-height: calc(var(--head-h) - 8px);
 }
 .mnav__links {
-  margin-top: 12px;
+  margin-top: 4px;
   display: grid;
 }
 .mnav__links a {
   display: block;
   font-size: 1.75rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.026em;
   line-height: 1.2;
-  padding: 14px 0;
+  padding: 13px 12px;
+  margin-inline: -12px;
+  border-radius: 14px;
   text-decoration: none;
-  border-bottom: 1px solid rgb(27 21 18 / 0.1);
+  transition: background-color 140ms var(--ease-out);
+}
+.mnav__links a:active {
+  background: rgb(27 21 18 / 0.06);
+  transition-duration: 0ms;
+}
+.mnav__links a + a {
+  box-shadow: 0 -1px 0 rgb(27 21 18 / 0.08);
 }
 .mnav__links a[aria-current='page'] {
   color: var(--color-link);
+}
+.mnav__call {
+  margin-top: 18px;
+}
+.mnav__call .btn {
+  width: 100%;
+}
+/* Griff unten: zeigt, dass man das Blatt nach oben wegschieben kann */
+.mnav__grab {
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 5px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: rgb(27 21 18 / 0.18);
+}
+.no-js .mnav__grab {
+  display: none;
 }
 .mnav__langs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 28px;
+  margin-top: 18px;
 }
 .mnav__langs a {
   display: inline-flex;
@@ -796,7 +981,7 @@ html[data-hide-open] .foto-badge {
   color: var(--color-putz);
 }
 .mnav__hours {
-  margin-top: 28px;
+  margin-top: 22px;
   color: var(--color-teig);
 }
 .no-js .menu-btn {
@@ -819,23 +1004,24 @@ html[data-hide-open] .foto-badge {
 }
 
 /* ------------------------------------------------------------------
-   Hero: was, wo, heute, bestellen – rechts das Bogenfenster mit der Pizza vor dem Feuer
+   Hero: was, wo, heute, bestellen. Handy: Foto zuerst, dann der Satz. Desktop: die große Zeile oben,
+   darunter Satz und Aktion nebeneinander, dann das Foto über die ganze Breite.
 ------------------------------------------------------------------- */
 .hero {
   position: relative;
-  padding-bottom: 56px;
+  padding-top: 4px;
+  padding-bottom: 48px;
 }
 .hero__grid {
   display: grid;
-  gap: 24px;
+  gap: 26px;
 }
 .hero__media {
   order: -1;
-  position: relative;
 }
 .hero__photo {
   aspect-ratio: 16 / 11;
-  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+  border-radius: var(--r-xl);
 }
 .hero__lead {
   margin-top: 16px;
@@ -844,53 +1030,95 @@ html[data-hide-open] .foto-badge {
   margin-top: 20px;
 }
 .hero__actions {
-  margin-top: 22px;
+  margin-top: 24px;
+  align-items: center;
+  gap: 8px 22px;
 }
 .hero .wait {
-  margin-top: 16px;
+  margin-top: 14px;
 }
-.hero__seal {
-  margin-top: 18px;
+/* Anrufen als ruhiger Link neben der einen Hauptaktion (statt zweitem großen Knopf) */
+.call-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-russ);
+  border-radius: 999px;
+  transition: transform var(--spring-d) var(--spring);
+}
+.call-link svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.call-link span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: rgb(27 21 18 / 0.28);
+  transition: text-decoration-color 180ms var(--ease-out);
+}
+.call-link:hover span {
+  text-decoration-color: var(--color-glut);
+}
+.call-link:active {
+  transform: scale(0.97);
+  transition: transform var(--press);
+}
+@media (max-width: 479px) {
+  .hero__actions > .call-link {
+    justify-content: center;
+    flex: 1 1 100%;
+  }
 }
 @media (min-width: 1024px) {
   .hero {
-    padding-bottom: 24px;
+    padding-top: 28px;
+    padding-bottom: 8px;
   }
   .hero__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
     gap: 0 24px;
   }
   .hero__text {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+  .hero__text > h1 {
+    grid-column: 1 / span 11;
+  }
+  .hero__lead {
     grid-column: 1 / span 6;
-    padding-block: 24px 40px;
+    grid-row: 2 / span 2;
+    margin-top: 32px;
+    align-self: start;
+  }
+  .hero__status {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    margin-top: 36px;
+  }
+  .hero__actions {
+    grid-column: 8 / span 5;
+    grid-row: 3;
+    margin-top: 18px;
+  }
+  .hero .wait {
+    grid-column: 8 / span 5;
+    grid-row: 4;
   }
   .hero__media {
     order: 0;
-    grid-column: 7 / span 6;
-    display: flex;
-    justify-content: flex-end;
-    align-self: end;
+    grid-column: 1 / -1;
+    margin-top: 44px;
   }
   .hero__photo {
-    width: min(100%, calc(min(80svh, 760px) * 0.8));
-    aspect-ratio: 4 / 5;
-    border-radius: 9999px 9999px 0 0;
-  }
-  /* die Nische im Stein: ein zweiter Bogen dahinter, etwas größer, in Steinfarbe */
-  .hero__media::before {
-    content: '';
-    position: absolute;
-    right: -18px;
-    bottom: 0;
-    width: calc(min(100%, calc(min(80svh, 760px) * 0.8)) + 36px);
-    height: calc(min(100%, calc(min(80svh, 760px) * 0.8)) * 1.25 + 18px);
-    border-radius: 9999px 9999px 0 0;
-    background: var(--color-stein);
-    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.6);
-  }
-  .hero__media .foto {
-    z-index: 1;
+    aspect-ratio: 2.25 / 1;
   }
 }
 
@@ -1003,36 +1231,113 @@ html[data-hide-open] .foto-badge {
 }
 
 /* ------------------------------------------------------------------
-   Angebot: vier Nischen unterschiedlicher Größe, Foto im Bogen, Titel ist der Link
+   Angebot: eine Reihe großer Fotos zum Wischen (am Handy nativ, mit der Maus ziehen mit Schwung).
+   Links bündig mit dem Raster, rechts läuft die Reihe bis an den Rand – man sieht, dass es weitergeht.
 ------------------------------------------------------------------- */
 .offer {
   padding-top: 40px;
 }
-.offer__list {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 14px;
+.offer__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
 }
-.niche {
+.shelf-nav {
+  display: none;
+  gap: 10px;
+}
+.shelf-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(27 21 18 / 0.07);
+  color: var(--color-russ);
+  cursor: pointer;
+  transition:
+    transform var(--spring-d) var(--spring),
+    background-color 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+.shelf-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.shelf-btn[data-dir='prev'] svg {
+  transform: rotate(90deg);
+}
+.shelf-btn[data-dir='next'] svg {
+  transform: rotate(-90deg);
+}
+.shelf-btn:hover {
+  background: rgb(27 21 18 / 0.12);
+}
+.shelf-btn:active {
+  transform: scale(0.9);
+  transition: transform var(--press);
+}
+.shelf-btn[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .js .shelf-nav {
+    display: flex;
+  }
+}
+.shelf {
+  --shelf-pad: max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter)));
+  margin-top: 26px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--shelf-pad);
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+.shelf[data-dragging],
+.shelf[data-gliding] {
+  scroll-snap-type: none;
+}
+.shelf[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+.shelf__track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding-inline: var(--shelf-pad);
+  padding-bottom: 6px;
+}
+.tile {
   position: relative;
+  flex: none;
+  width: min(76vw, 320px);
+  scroll-snap-align: start;
 }
-.niche__photo {
+.tile__photo {
   aspect-ratio: 4 / 5;
 }
-.niche__photo img {
+.tile__photo img {
+  -webkit-user-drag: none;
   transition:
-    transform 900ms var(--ease-out),
+    transform 900ms var(--spring),
     filter 900ms var(--ease-out);
 }
-.niche__title {
-  margin-top: 14px;
+.tile__title {
+  margin-top: 16px;
   font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: 1.1875rem;
+  line-height: 1.22;
+  letter-spacing: -0.016em;
 }
-.niche__title a {
+.tile__title a {
   text-decoration: none;
   background-image: linear-gradient(var(--color-glut), var(--color-glut));
   background-repeat: no-repeat;
@@ -1041,87 +1346,88 @@ html[data-hide-open] .foto-badge {
   padding-bottom: 2px;
   transition: background-size 420ms var(--ease-out);
 }
-/* Die ganze Nische ist klickbar, der Link bleibt der Titel (Standard 8) */
-.niche__title a::after {
+/* Die ganze Kachel ist klickbar, der Link bleibt der Titel (Standard 8) */
+.tile__title a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
-.niche__text {
+.tile__text {
   margin-top: 6px;
   color: var(--color-teig);
-  font-size: 0.9375rem;
+  font-size: 0.9875rem;
   line-height: 1.5;
+  max-width: 34ch;
 }
-.niche:has(a:focus-visible) {
+.tile:has(a:focus-visible) {
   outline: 3px solid var(--color-glut-dunkel);
   outline-offset: 6px;
-  border-radius: 12px;
+  border-radius: calc(var(--r-lg) + 6px);
 }
-.niche a:focus-visible {
+.tile a:focus-visible {
   outline: none;
 }
+/* Die eine Maus-Interaktion der Seite: das Foto rückt näher, die Kachel bleibt stehen */
 @media (hover: hover) {
-  .niche:hover .niche__photo img {
-    transform: scale(1.055);
-    filter: saturate(1.04) contrast(1.06);
+  .shelf:not([data-dragging]) .tile:hover .tile__photo img {
+    transform: scale(1.045);
+    filter: saturate(1.05) contrast(1.06);
   }
-  .niche:hover .niche__title a {
+  .shelf:not([data-dragging]) .tile:hover .tile__title a {
     background-size: 100% 2px;
   }
 }
-.niche:active .niche__photo img {
-  transform: scale(1.03);
+.tile:active .tile__photo {
+  transform: scale(0.985);
+  transition: transform var(--press);
+}
+.tile__photo {
+  transition: transform var(--spring-d) var(--spring);
 }
 @media (min-width: 640px) {
-  .offer__list {
-    gap: 40px 24px;
+  .shelf__track {
+    gap: 20px;
   }
-  .niche__title {
-    font-size: 1.25rem;
-  }
-  .niche__text {
-    font-size: 1rem;
+  .tile {
+    width: min(44vw, 340px);
   }
 }
 @media (min-width: 1024px) {
   .offer {
-    padding-top: 72px;
+    padding-top: 88px;
   }
-  .offer__list {
-    margin-top: 40px;
-    grid-template-columns: 1.3fr 1fr 1fr 1fr;
-    gap: 0 28px;
-    align-items: start;
+  .shelf {
+    margin-top: 34px;
   }
-  /* versetzt wie Nischen in einer Mauer, nicht wie ein Kartenraster */
-  .niche--pasta {
-    margin-top: 72px;
+  .shelf__track {
+    gap: 24px;
   }
-  .niche--room {
-    margin-top: 28px;
+  .tile {
+    width: clamp(280px, 27vw, 380px);
   }
-  .niche--takeaway {
-    margin-top: 104px;
-  }
-  .niche--pizza .niche__photo {
-    aspect-ratio: 3 / 4;
+  .tile__title {
+    font-size: 1.3125rem;
   }
 }
 
 /* ------------------------------------------------------------------
    Am Ofen: Schiefer-Band mit Holzofen und „So bestellen Sie online“
 ------------------------------------------------------------------- */
+/* Ein großer Schieferblock mit weichen Ecken, ein paar Pixel vom Rand: wie die Ofenwand im Raum */
 .oven-band {
-  margin-top: 88px;
-  padding-top: calc(var(--arch-rise) + 48px);
-  padding-bottom: 96px;
+  margin: 88px 8px 0;
+  padding-top: 64px;
+  padding-bottom: 88px;
+  border-radius: var(--r-xl);
+}
+.oven-band::after {
+  border-radius: inherit;
 }
 @media (min-width: 768px) {
   .oven-band {
-    margin-top: 140px;
-    padding-top: calc(var(--arch-rise) + 56px);
-    padding-bottom: 150px;
+    margin: 140px 16px 0;
+    padding-top: 120px;
+    padding-bottom: 140px;
   }
 }
 .oven__text {
@@ -1130,7 +1436,7 @@ html[data-hide-open] .foto-badge {
   color: var(--color-asche);
   font-size: 1.125rem;
 }
-/* Der echte Ofen im Bogenfenster; das Foto ist ein Ausschnitt, deshalb nicht größer als 340 px */
+/* Der echte Ofen; das Foto ist ein Ausschnitt, deshalb nicht größer als 340 px */
 .oven__photo {
   margin-top: 36px;
   width: min(100%, 300px);
@@ -1356,7 +1662,7 @@ svg.arch .ember {
   .menu-ex__head {
     grid-column: 1 / span 4;
     position: sticky;
-    top: 32px;
+    top: calc(var(--head-h) + 32px);
   }
   .menu-ex .dishes {
     grid-column: 6 / span 7;
@@ -1422,7 +1728,7 @@ svg.arch .ember {
   border-radius: 50%;
 }
 .cat {
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--head-h) + 24px);
 }
 .cat + .cat {
   margin-top: 56px;
@@ -1510,6 +1816,7 @@ html[data-hide-open] .example-note {
 }
 .room__photo {
   aspect-ratio: 4 / 3;
+  border-radius: var(--r-xl);
 }
 @media (min-width: 1024px) {
   .room {
@@ -1590,7 +1897,7 @@ html[data-hide-open] .example-note {
   .faq__head {
     grid-column: 1 / span 4;
     position: sticky;
-    top: 32px;
+    top: calc(var(--head-h) + 32px);
   }
   .faq__grid > [data-list] {
     grid-column: 6 / span 7;
@@ -1609,16 +1916,22 @@ html[data-hide-open] .example-note {
   justify-content: space-between;
   gap: 20px;
   align-items: center;
-  min-height: 64px;
-  padding: 16px 0;
+  min-height: 68px;
+  padding: 16px 14px;
+  margin-inline: -14px;
+  border-radius: 16px;
   font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1.35;
-  transition: color 180ms var(--ease-out);
+  letter-spacing: -0.008em;
+  transition:
+    color 180ms var(--ease-out),
+    background-color 220ms var(--ease-out);
 }
 @media (min-width: 768px) {
   .faq summary {
     font-size: 1.1875rem;
+    letter-spacing: -0.012em;
   }
 }
 .faq summary::-webkit-details-marker {
@@ -1627,17 +1940,21 @@ html[data-hide-open] .example-note {
 .faq summary:hover {
   color: var(--color-link);
 }
-/* Plus aus zwei Balken; offen klappt der senkrechte weg */
+/* Antwort beim Drücken: die Zeile tönt sofort ab */
+.faq summary:active {
+  background: rgb(27 21 18 / 0.05);
+  transition-duration: 0ms;
+}
+/* Plus aus zwei Balken, ohne Kreis; beim Öffnen klappt der senkrechte Balken mit der Feder weg (--p 0…1) */
 .pm {
   position: relative;
   flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px rgb(27 21 18 / 0.28);
-  transition:
-    background-color 260ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+  width: 24px;
+  height: 24px;
+  --p: 0;
+}
+.faq details[open] .pm {
+  --p: 1;
 }
 .pm::before,
 .pm::after {
@@ -1645,40 +1962,24 @@ html[data-hide-open] .example-note {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 14px;
+  width: 16px;
   height: 2px;
-  margin: -1px 0 0 -7px;
+  margin: -1px 0 0 -8px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform 380ms var(--ease-out);
 }
 .pm::after {
-  transform: rotate(90deg);
+  transform: rotate(calc(90deg + var(--p) * 90deg)) scaleX(calc(1 - var(--p)));
 }
-.faq summary:hover .pm {
-  box-shadow: inset 0 0 0 1.5px currentColor;
-}
-.faq details[open] .pm {
-  background: var(--color-russ);
-  color: var(--color-weiss);
-  box-shadow: none;
-}
-.faq details[open] .pm::after {
-  transform: rotate(90deg) scaleX(0);
-}
-.faq details[data-anim='close'] .pm {
-  background: transparent;
-  color: inherit;
-  box-shadow: inset 0 0 0 1.5px rgb(27 21 18 / 0.28);
-}
-.faq details[data-anim='close'] .pm::after {
-  transform: rotate(90deg);
+.no-js .pm::after,
+.faq details:not([data-spring]) .pm::after {
+  transition: transform 380ms var(--spring);
 }
 .faq .answer {
   overflow: hidden;
 }
 .faq .answer > :first-child {
-  padding-right: 56px;
+  padding-right: 48px;
 }
 .faq .answer > :last-child {
   padding-bottom: 24px;
@@ -1691,10 +1992,8 @@ html[data-hide-open] .example-note {
   margin-top: 10px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pm,
-  .pm::before,
   .pm::after {
-    transition: none;
+    transition: none !important;
   }
 }
 
@@ -2078,7 +2377,7 @@ html[data-hide-open] .example-note {
 .page-head__grid > .foto {
   order: -1;
   aspect-ratio: 16 / 10;
-  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  border-radius: var(--r-xl);
 }
 @media (min-width: 900px) {
   .page-head__grid.has-photo {
@@ -2095,7 +2394,7 @@ html[data-hide-open] .example-note {
     grid-column: 9 / span 4;
     aspect-ratio: 4 / 5;
     max-height: 460px;
-    border-radius: 9999px 9999px 0 0;
+    justify-self: end; /* bündig mit der Kopfzeile, auch wenn max-height die Breite kürzt */
   }
 }
 /* Speisekarte als Liste direkt auf dem Putz, ohne Kasten */
@@ -2179,21 +2478,27 @@ html[data-hide-open] .example-note {
 ------------------------------------------------------------------- */
 .site-foot {
   margin-top: 120px;
-  padding-top: calc(var(--arch-rise) + 56px);
+  padding-top: 64px;
   padding-bottom: calc(36px + var(--bar-h));
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+.site-foot::after {
+  border-radius: inherit;
 }
 @media (min-width: 768px) {
   .site-foot {
     margin-top: 160px;
-    padding-top: calc(var(--arch-rise) + 64px);
+    padding-top: 88px;
   }
 }
-/* Endet die Seite schon am Ofen (Statusseite, 404), geht der Schiefer ohne neuen Bogen weiter */
+/* Endet die Seite schon am Ofen (Statusseite, 404), liegt der Fuß als zweite Platte dicht darunter */
 main:has(> .status-slate, > .nf-slate) + .site-foot {
-  margin-top: 0;
-  padding-top: 64px;
-  border-radius: 0;
-  box-shadow: inset 0 1px rgb(241 231 218 / 0.09);
+  margin-top: 8px;
+}
+@media (min-width: 768px) {
+  main:has(> .status-slate, > .nf-slate) + .site-foot {
+    margin-top: 16px;
+  }
 }
 .site-foot__top {
   display: grid;
@@ -2314,10 +2619,12 @@ main:has(> .status-slate, > .nf-slate) + .site-foot {
   gap: 8px;
   padding: 8px;
   border-radius: 999px;
-  background: var(--color-schiefer);
+  background: rgb(42 39 36 / 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
   box-shadow: 0 18px 36px -18px rgb(42 39 36 / 0.8);
   transform: translateY(140%);
-  transition: transform 360ms var(--ease-out);
+  transition: transform var(--spring-d) var(--spring);
 }
 .mbar[data-show] {
   transform: none;
@@ -2366,6 +2673,11 @@ main:has(> .status-slate, > .nf-slate) + .site-foot {
 .preview-pill:hover {
   opacity: 1;
 }
+/* tritt zurück, solange ein Blatt (Menü, Warenkorb) offen ist */
+html:has(.mnav[data-open], .obar[data-raised]) .preview-pill {
+  opacity: 0;
+  pointer-events: none;
+}
 html[data-hide-open] .preview-pill {
   background: var(--color-stein);
   color: var(--color-teig);
@@ -2410,7 +2722,7 @@ body.has-demo-bar .preview-pill {
   .preview-pill,
   body.has-demo-bar .preview-pill {
     bottom: auto;
-    top: 76px;
+    top: calc(var(--head-h) + 10px);
     left: auto;
     right: 8px;
     width: 44px;
@@ -2830,7 +3142,11 @@ body.has-demo-bar .preview-pill {
   z-index: 25;
   padding: 10px 0 max(10px, env(safe-area-inset-bottom));
 }
+.obar[data-raised] {
+  z-index: 46;
+}
 .obar__inner {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2839,8 +3155,83 @@ body.has-demo-bar .preview-pill {
   max-width: 980px;
   padding: 10px 10px 10px 22px;
   border-radius: 28px;
-  background: var(--color-schiefer);
+  background: rgb(42 39 36 / 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
   box-shadow: 0 18px 36px -18px rgb(42 39 36 / 0.8);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .obar__inner {
+    background: var(--color-schiefer);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* Blatt mit der Liste (am Handy): wächst nach oben aus der Leiste */
+.obar__sheet {
+  width: 100%;
+  order: -2;
+}
+.js .obar__sheet {
+  height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.obar__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.js .obar[data-has-items] .obar__head {
+  touch-action: none;
+}
+.obar__toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--color-mehl);
+  background: rgb(241 231 218 / 0.1);
+  cursor: pointer;
+  --p: 0;
+}
+/* die ganze Summe ist die Tippfläche */
+.obar__toggle::after {
+  content: '';
+  position: absolute;
+  inset: -10px -6px;
+}
+.obar__toggle svg {
+  width: 18px;
+  height: 18px;
+  transform: rotate(calc((1 - var(--p)) * 180deg));
+}
+.obar__toggle:focus-visible {
+  outline-color: var(--color-mehl);
+}
+/* Griff oben in der Leiste, sobald es etwas zum Hochziehen gibt */
+.js .obar[data-has-items] .obar__inner::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 34px;
+  height: 4px;
+  margin-left: -17px;
+  border-radius: 999px;
+  background: rgb(241 231 218 / 0.28);
+}
+.obar-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgb(27 21 18 / 0.34);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 .obar__sum {
   font-weight: 700;
@@ -2881,11 +3272,12 @@ body.has-demo-bar .preview-pill {
 }
 @media (max-width: 559px) {
   .obar__inner {
-    padding: 10px;
+    padding: 12px 10px 10px;
     border-radius: 24px;
   }
-  .obar__sum {
+  .obar__head {
     width: 100%;
+    justify-content: space-between;
     padding-left: 10px;
   }
   .obar__btns .btn-primary {
@@ -2895,9 +3287,25 @@ body.has-demo-bar .preview-pill {
     padding-inline: 18px;
   }
 }
-.obar__list,
 .obar__wait {
   display: none;
+}
+.obar__list:not([hidden]) {
+  display: grid;
+  gap: 8px;
+  padding: 10px 10px 14px;
+  border-bottom: 1px solid rgb(241 231 218 / 0.14);
+  color: var(--color-asche);
+  font-size: 0.9375rem;
+}
+.obar__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.obar__list li span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: lining-nums proportional-nums;
 }
 .no-js .obar {
   position: static;
@@ -2906,7 +3314,7 @@ body.has-demo-bar .preview-pill {
   .order-form {
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 24px 40px;
-    max-width: 1180px;
+    max-width: none;
     align-items: start;
   }
   .order-form > :not(.obar) {
@@ -2916,7 +3324,7 @@ body.has-demo-bar .preview-pill {
     grid-column: 2;
     grid-row: 1 / span 5;
     position: sticky;
-    top: 24px;
+    top: calc(var(--head-h) + 20px);
     bottom: auto;
     padding: 0;
   }
@@ -2926,24 +3334,23 @@ body.has-demo-bar .preview-pill {
     gap: 18px;
     padding: 26px 24px 24px;
     border-radius: 24px;
+    /* steht fest neben dem Inhalt, nichts scrollt darunter: massiv statt Material */
+    background: var(--color-schiefer);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: 0 24px 48px -30px rgb(42 39 36 / 0.9);
   }
+  .js .obar__sheet {
+    height: auto !important;
+    overflow: visible !important;
+  }
   .obar__list:not([hidden]) {
-    display: grid;
-    gap: 8px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgb(241 231 218 / 0.14);
-    color: var(--color-asche);
-    font-size: 0.9375rem;
+    padding: 0 0 16px;
   }
-  .obar__list li {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .obar__list li span:last-child {
-    white-space: nowrap;
-    font-variant-numeric: lining-nums proportional-nums;
+  .obar__toggle,
+  .obar-scrim,
+  .js .obar[data-has-items] .obar__inner::before {
+    display: none;
   }
   .obar__sum {
     font-size: 1.25rem;
@@ -2979,10 +3386,25 @@ body.has-demo-bar .preview-pill {
 /* ------------------------------------------------------------------
    Statusseite „Ihr Platz am Ofen“ (Briefing C9.3): am Ofen, also auf Schiefer, zentriert
 ------------------------------------------------------------------- */
+/* eingesetzte Platte wie der Ofenblock der Startseite: nie eine Kante über die volle Breite */
+.status-slate,
+.nf-slate {
+  margin: 8px 8px 0;
+  border-radius: var(--r-xl);
+}
 .status-slate {
-  margin-top: 8px;
-  padding-top: calc(var(--arch-rise) + 24px);
+  padding-top: 28px;
   padding-bottom: 72px;
+}
+@media (min-width: 768px) {
+  .status-slate,
+  .nf-slate {
+    margin: 16px 16px 0;
+  }
+  .status-slate {
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
 }
 .status-page {
   padding-bottom: 24px;
@@ -3215,9 +3637,14 @@ body.has-demo-bar {
    404: leerer Pizzaschieber am Ofen
 ------------------------------------------------------------------- */
 .nf-slate {
-  margin-top: 8px;
-  padding-top: calc(var(--arch-rise) + 40px);
+  padding-top: 48px;
   padding-bottom: 96px;
+}
+@media (min-width: 768px) {
+  .nf-slate {
+    padding-top: 96px;
+    padding-bottom: 128px;
+  }
 }
 .nf svg {
   width: min(320px, 70vw);

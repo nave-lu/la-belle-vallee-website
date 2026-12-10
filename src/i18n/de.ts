@@ -41,6 +41,8 @@ const de = {
   a11y: {
     skip: 'Zum Inhalt springen',
     newTab: '(öffnet in neuem Tab)',
+    shelfPrev: 'Zurück',
+    shelfNext: 'Weiter',
     required: 'Pflichtfeld',
     optional: 'optional',
     breadcrumb: 'Sie sind hier',
@@ -323,6 +325,7 @@ const de = {
       notOrderable: 'nur im Restaurant',
     },
     cart: {
+      view: 'Bestellung ansehen',
       empty: 'Noch nichts ausgewählt.',
       total: 'Summe',
       pickup: 'Abholzeit',
@@ -646,6 +649,8 @@ const de = {
     missing: 'Foto folgt',
     stock: 'Stockfoto – wird durch ein eigenes Foto ersetzt',
     client: 'Foto des Restaurants (visitluxembourg) – Freigabe offen',
+    stockShort: 'Stockfoto',
+    clientShort: 'Freigabe offen',
   },
 };
 

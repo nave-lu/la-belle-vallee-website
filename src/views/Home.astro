@@ -2,15 +2,15 @@
 /**
  * Startseite. Redesign 10.12.2026 (Freigabe Nave): hell, Gaststube aus Stein und Holz, echte Fotos.
  * Abweichungen vom Briefing C4/C5, mit Begründung in README.md („Redesign“):
- * - Hero mit Hauptaktion und Anrufknopf (fünf Sekunden: was, wo, wie bestellen), Sektion „Heute“ geht im Hero auf
- * - Angebotsreihe mit Fotos direkt unter dem Hero
+ * - Hero mit einer Hauptaktion und Anrufen als Link (fünf Sekunden: was, wo, wie bestellen), Sektion „Heute“ geht im Hero auf
+ * - Angebot als Reihe großer Fotos zum Wischen direkt unter dem Hero
  * - Holzofen und „So bestellen Sie online“ teilen sich ein Schiefer-Band (der Ofen)
+ * Zweite Runde (Apple-Grundsätze): keine Bogenfenster, Desktop-Hero mit Foto über die ganze Breite, Google-Siegel nur in der Fußzeile.
  */
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
 import StatusLine from '@/components/StatusLine.astro';
 import WaitDisplay from '@/components/WaitDisplay.astro';
-import GoogleSeal from '@/components/GoogleSeal.astro';
 import DishItem from '@/components/DishItem.astro';
 import OvenArch from '@/components/OvenArch.astro';
 import Faq from '@/components/Faq.astro';
@@ -40,7 +40,7 @@ const r = renderer(lang);
 const online = orderingMode !== 'off';
 const advent = adventActive(buildDay);
 const b = business;
-const HERO_SIZES = '(min-width: 1024px) 56vw, 100vw';
+const HERO_SIZES = '(min-width: 1280px) 1200px, (min-width: 1024px) 94vw, 100vw';
 
 // Beim Vito: ohne bestätigte Inhalte nur in der Vorschau (mit Markierung), live ausgeblendet
 const familyText = t(lang, 'home.family.text');
@@ -92,39 +92,50 @@ const offer = [
           }
           {
             online ? (
-              <a class="btn btn-secondary" href={telHref}>
+              <a class="call-link" href={telHref}>
                 <Icon name="phone" />
                 <span data-k="home.today.call">{r.t('home.today.call', { phone: phoneDisplay })}</span>
               </a>
             ) : (
-              <a class="btn btn-secondary" href={path(lang, 'menu')} data-k="home.today.menuLink">{r.t('home.today.menuLink')}</a>
+              <a class="call-link" href={path(lang, 'menu')}>
+                <span data-k="home.today.menuLink">{r.t('home.today.menuLink')}</span>
+              </a>
             )
           }
         </div>
         <WaitDisplay lang={lang} />
-        <GoogleSeal lang={lang} class="hero__seal" />
       </div>
       <div class="hero__media">
-        <Photo slot="hero.ofen" lang={lang} class="arch hero__photo" sizes={HERO_SIZES} priority position="50% 62%" />
+        <Photo slot="hero.ofen" lang={lang} class="hero__photo" sizes={HERO_SIZES} priority position="50% 64%" />
       </div>
     </div>
   </section>
 
-  <!-- Angebot: in fünf Sekunden sehen, was es gibt -->
+  <!-- Angebot: in fünf Sekunden sehen, was es gibt – eine Reihe großer Fotos zum Wischen -->
   <section class="offer" aria-labelledby="offer-h">
-    <div class="wrap">
+    <div class="wrap offer__head">
       <h2 id="offer-h" class="h2" data-k="home.offer.h2">{r.t('home.offer.h2')}</h2>
-      <ul class="offer__list">
+      <div class="shelf-nav" data-shelf-nav>
+        <button type="button" class="shelf-btn" data-dir="prev" aria-controls="offer-list" aria-label={r.t('a11y.shelfPrev')} aria-disabled="true">
+          <Icon name="chevron" />
+        </button>
+        <button type="button" class="shelf-btn" data-dir="next" aria-controls="offer-list" aria-label={r.t('a11y.shelfNext')}>
+          <Icon name="chevron" />
+        </button>
+      </div>
+    </div>
+    <div class="shelf" data-shelf>
+      <ul class="shelf__track" id="offer-list">
         {
           offer.map((o) => (
-            <li class:list={['niche', `niche--${o.key}`]}>
-              <Photo slot={o.slot} lang={lang} class="arch niche__photo" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 46vw, 92vw" />
-              <h3 class="niche__title">
-                <a href={o.href} data-k={`home.offer.${o.key}.title`}>
+            <li class="tile">
+              <Photo slot={o.slot} lang={lang} class="tile__photo" sizes="(min-width: 1024px) 380px, (min-width: 640px) 340px, 76vw" />
+              <h3 class="tile__title">
+                <a href={o.href} data-k={`home.offer.${o.key}.title`} draggable="false">
                   {r.t(`home.offer.${o.key}.title` as 'home.offer.pizza.title')}
                 </a>
               </h3>
-              <p class="niche__text" data-k={'textKey' in o ? o.textKey : `home.offer.${o.key}.text`}>{o.text}</p>
+              <p class="tile__text" data-k={'textKey' in o ? o.textKey : `home.offer.${o.key}.text`}>{o.text}</p>
             </li>
           ))
         }
@@ -137,7 +148,7 @@ const offer = [
     <section class="wrap oven" aria-labelledby="oven-h">
       <h2 id="oven-h" class="h2-slate" data-k="home.oven.h2" set:html={r.h('home.oven.h2')} />
       <p class="oven__text" data-k="home.oven.text" set:html={r.h('home.oven.text')} />
-      {ovenPhoto && <Photo slot="ofen.feuer" lang={lang} class="arch oven__photo" sizes="(min-width: 1024px) 40vw, 100vw" />}
+      {ovenPhoto && <Photo slot="ofen.feuer" lang={lang} class="oven__photo" sizes="(min-width: 1024px) 40vw, 100vw" />}
     </section>
     {
       online && (
@@ -198,7 +209,7 @@ const offer = [
           <a class="link" href={path(lang, 'table')} data-k="home.faq.linkTable">{r.t('home.faq.linkTable')}</a>
         </p>
       </div>
-      {hasRoom && <Photo slot={roomSlot} lang={lang} class="arch arch--wide room__photo" sizes="(min-width: 1024px) 60vw, 100vw" />}
+      {hasRoom && <Photo slot={roomSlot} lang={lang} class="room__photo" sizes="(min-width: 1024px) 60vw, 100vw" />}
     </div>
   </section>
 
@@ -215,7 +226,7 @@ const offer = [
             </ul>
             {!familyPhoto && isPreview && <p class="small muted" set:html={r.h('home.family.photoMissing')} />}
           </div>
-          {familyPhoto && <Photo slot="familie" lang={lang} class="arch" sizes="(min-width: 900px) 40vw, 100vw" />}
+          {familyPhoto && <Photo slot="familie" lang={lang} sizes="(min-width: 900px) 40vw, 100vw" />}
         </div>
       </section>
     )

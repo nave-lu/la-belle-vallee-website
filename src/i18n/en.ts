@@ -14,6 +14,8 @@ const en: Dict = {
   a11y: {
     skip: 'Skip to content',
     newTab: '(opens in a new tab)',
+    shelfPrev: 'Previous',
+    shelfNext: 'Next',
     required: 'required',
     optional: 'optional',
     breadcrumb: 'You are here',
@@ -296,6 +298,7 @@ const en: Dict = {
       notOrderable: 'in the restaurant only',
     },
     cart: {
+      view: 'View order',
       empty: 'Nothing selected yet.',
       total: 'Total',
       pickup: 'Pickup time',
@@ -619,6 +622,8 @@ const en: Dict = {
     missing: 'Photo coming',
     stock: 'Stock photo – to be replaced by the restaurant’s own',
     client: 'Restaurant photo (visitluxembourg) – approval pending',
+    stockShort: 'Stock photo',
+    clientShort: 'Approval pending',
   },
 };
 
