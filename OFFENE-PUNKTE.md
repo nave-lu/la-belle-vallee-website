@@ -97,8 +97,9 @@ In der Vorschau trägt jedes Foto eine kleine Zeile „Stockfoto – wird durch 
 | `karte.pizza` | Angebot „Pizza“, Kopf der Speisekarte | Stock: Pizza auf Holzbrett | echtes Foto einer Pizza von oben | Kunde |
 | `angebot.pasta` | Angebot „Pasta“ | Stock: Lasagne | echtes Foto der Lasagne | Kunde |
 | `bestellen.tuete` | Angebot „Zum Mitnehmen“, Kopf der Bestellseite | Stock: Margherita mit Pizzaschneider | Foto mit Karton (keine Alufolie), sobald Kartons feststehen | Kunde, Nave (Punkt 31) |
-| `stuff.innen` | Angebot „In der Gaststube essen“ | **echtes Foto** (visitluxembourg) | **Freigabe des Kunden** und Original in voller Auflösung | Kunde |
-| `bar.wein` | Gaststube und Terrasse | **echtes Foto** (visitluxembourg, Bar mit Weinflaschen) | Freigabe des Kunden | Kunde |
+| `stuff.innen` | Gaststube und Terrasse | **echtes Foto** (visitluxembourg) | **Freigabe des Kunden** und Original in voller Auflösung | Kunde |
+| `angebot.gaststube` | Angebot „In der Gaststube essen“ | **Ausschnitt** aus dem Gaststuben-Foto (Tische und Theke, 600 × 700 px) | Foto der gedeckten Tische am Abend (Fotoshooting) | Kunde |
+| `bar.wein` | zurzeit auf keiner Seite | **echtes Foto** (visitluxembourg, Bar mit Weinflaschen) | Freigabe des Kunden; wird erst gezeigt, wenn ein Text dazu passt | Kunde |
 | `ofen.feuer` | Holzofen | **Ausschnitt** aus dem Gaststuben-Foto (360 × 450 px, am Desktop leicht weich) | Nahaufnahme von Ofen und Glut in voller Auflösung (Fotoshooting) | Kunde |
 | `familie` | Beim Vito | keins (Sektion ohne Bild) | **nur echtes Foto** | Kunde |
 | `terrass` | Gaststube | keins | Foto der Terrasse, kein Stock | Kunde |
@@ -132,43 +133,43 @@ Stand: automatisch bei jedem `npm run check`. 81 Vermerke (confirmed: false: 10,
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/de.ts:169` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/de.ts:170` | 1 |
 | FEHLT | – | `src/i18n/de.ts:172` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/de.ts:260` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/de.ts:262` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:263` | 1 |
-| FEHLT | Phase 2 | `src/i18n/de.ts:346` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:612` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:613` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:614` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/de.ts:261` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/de.ts:263` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/de.ts:264` | 1 |
+| FEHLT | Phase 2 | `src/i18n/de.ts:347` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/de.ts:613` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/de.ts:614` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/de.ts:615` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/en.ts:142` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/en.ts:143` | 1 |
 | FEHLT | – | `src/i18n/en.ts:145` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/en.ts:233` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/en.ts:235` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:236` | 1 |
-| FEHLT | Phase 2 | `src/i18n/en.ts:319` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:585` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:586` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:587` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/en.ts:234` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/en.ts:236` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/en.ts:237` | 1 |
+| FEHLT | Phase 2 | `src/i18n/en.ts:320` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/en.ts:586` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/en.ts:587` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/en.ts:588` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/fr.ts:143` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/fr.ts:144` | 1 |
 | FEHLT | – | `src/i18n/fr.ts:146` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/fr.ts:234` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/fr.ts:236` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:237` | 1 |
-| FEHLT | Phase 2 | `src/i18n/fr.ts:320` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:586` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:587` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:588` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/fr.ts:235` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/fr.ts:237` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/fr.ts:238` | 1 |
+| FEHLT | Phase 2 | `src/i18n/fr.ts:321` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/fr.ts:587` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/fr.ts:588` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/fr.ts:589` | 1 |
 | FEHLT | wer ist wer, seit wann, nicht erfinden | `src/i18n/lb.ts:145` | 1 |
 | FEHLT | Namen mit Rolle | `src/i18n/lb.ts:146` | 1 |
 | FEHLT | – | `src/i18n/lb.ts:148` | 1 |
-| FEHLT | Belag laut Karte | `src/i18n/lb.ts:236` | 1 |
-| FEHLT | Allergene laut Karte | `src/i18n/lb.ts:238` | 1 |
-| FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:239` | 1 |
-| FEHLT | Phase 2 | `src/i18n/lb.ts:322` | 4 |
-| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:588` | 1 |
-| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:589` | 1 |
-| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:590` | 1 |
+| FEHLT | Belag laut Karte | `src/i18n/lb.ts:237` | 1 |
+| FEHLT | Allergene laut Karte | `src/i18n/lb.ts:239` | 1 |
+| FEHLT | Belag und Allergene laut Karte | `src/i18n/lb.ts:240` | 1 |
+| FEHLT | Phase 2 | `src/i18n/lb.ts:323` | 4 |
+| FEHLT | Nave nennt den Mailversand-Dienst | `src/i18n/lb.ts:589` | 1 |
+| FEHLT | Nave nennt den Übersetzungsdienst | `src/i18n/lb.ts:590` | 1 |
+| FEHLT | E-Mail-Adresse | `src/i18n/lb.ts:591` | 1 |
 | FEHLT | – | `src/views/Imprint.astro:25` | 1 |
 | FEHLT | Phase 2 | `src/views/Privacy.astro:2` | 1 |
 | UNBESTÄTIGT | Schreibweise | `src/components/Footer.astro:42` | 1 |

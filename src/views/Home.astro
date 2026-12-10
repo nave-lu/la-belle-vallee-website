@@ -49,7 +49,7 @@ const showFamily = isPreview || (!hasOpenPoint(familyText) && !people.some(hasOp
 const familyPhoto = photo('familie', lang);
 
 // Gaststube: im Advent das Adventsfoto, sonst das echte Foto der Stube; ohne Foto nur Text
-const roomSlot = advent && photo('advent', lang) ? 'advent' : 'bar.wein';
+const roomSlot = advent && photo('advent', lang) ? 'advent' : 'stuff.innen';
 const hasRoom = !!photo(roomSlot, lang);
 const ovenPhoto = photo('ofen.feuer', lang);
 
@@ -61,7 +61,7 @@ const faqItems = list(lang, 'home.faq.items')
 const offer = [
   { key: 'pizza', slot: 'karte.pizza', href: `${path(lang, 'menu')}#pizza`, text: r.t('home.offer.pizza.text') },
   { key: 'pasta', slot: 'angebot.pasta', href: `${path(lang, 'menu')}#pasta`, text: r.t('home.offer.pasta.text') },
-  { key: 'room', slot: 'stuff.innen', href: path(lang, 'table'), text: r.t('home.offer.room.text'), position: '42% 60%' },
+  { key: 'room', slot: 'angebot.gaststube', href: path(lang, 'table'), text: r.t('home.offer.room.text') },
   {
     key: 'takeaway',
     slot: 'bestellen.tuete',
@@ -118,7 +118,7 @@ const offer = [
         {
           offer.map((o) => (
             <li class:list={['niche', `niche--${o.key}`]}>
-              <Photo slot={o.slot} lang={lang} class="arch niche__photo" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 46vw, 92vw" position={"position" in o ? o.position : undefined} />
+              <Photo slot={o.slot} lang={lang} class="arch niche__photo" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 46vw, 92vw" />
               <h3 class="niche__title">
                 <a href={o.href} data-k={`home.offer.${o.key}.title`}>
                   {r.t(`home.offer.${o.key}.title` as 'home.offer.pizza.title')}

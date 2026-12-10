@@ -117,7 +117,7 @@ const lb: Dict = {
       pasta: { title: 'Pasta a Lasagne', text: 'Lasagne an aner Pasta – all Platen mat hiren Allergener op der Kaart.' },
       pastaAlt: 'En Teller Lasagne mat Basilikum, hannendrun d’Form',
       room: { title: 'Iessen an der Stuff', text: 'Mam Holzuewen an der Mëtt vun der Stuff an enger klenger Terrass fir de Summer. Hunn däerfe mat eran.' },
-      roomAlt: 'Primitivo-Fläschen a kleng Trulli-Haischen aus Apulien am Regal vun der Bar',
+      roomAlt: 'Hell Holzdëscher an -still an der Stuff, hannendrun d’Theek mat de Wäifläschen',
       takeaway: { title: 'Zum Matuhuelen', text: 'Online bestellen a gesinn, wéini Är Pizza prett ass – oder uruffen: {phone}.', textOff: 'Bestellt um Telefon um {phone} an huelt Är Pizza bei eis of.' },
     },
     oven: {
@@ -155,6 +155,7 @@ const lb: Dict = {
       insideAlt: 'D’Stuff vu La Belle Vallée: Natursteemauer, hell Holzstill an hannen den Holzuewen mat Feier',
       terraceAlt: 'Déi kleng Terrass virum Restaurant',
       adventAlt: 'D’Stuff, fir Chrëschtdag geschmaacht',
+      barAlt: 'Primitivo-Fläschen a kleng Trulli-Haischen aus Apulien am Regal vun der Bar',
     },
     faq: {
       h2: 'Dacks gestallte Froen',

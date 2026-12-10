@@ -141,7 +141,7 @@ const de = {
       pasta: { title: 'Pasta und Lasagne', text: 'Lasagne und weitere Pasta – alle Gerichte mit ihren Allergenen auf der Speisekarte.' },
       pastaAlt: 'Ein Teller Lasagne mit Basilikum, dahinter die Auflaufform',
       room: { title: 'Essen in der Gaststube', text: 'Mit dem Holzofen mitten im Raum und einer kleinen Terrasse für den Sommer. Hunde dürfen mit rein.' },
-      roomAlt: 'Primitivo-Flaschen und kleine Trulli-Häuschen aus Apulien im Regal der Bar',
+      roomAlt: 'Helle Holztische und -stühle in der Gaststube, hinten die Theke mit den Weinflaschen',
       takeaway: { title: 'Zum Mitnehmen', text: 'Online bestellen und sehen, wann Ihre Pizza fertig ist – oder anrufen: {phone}.', textOff: 'Bestellen Sie telefonisch unter {phone} und holen Sie Ihre Pizza bei uns ab.' },
     },
     oven: {
@@ -179,6 +179,7 @@ const de = {
       insideAlt: 'Die Gaststube von La Belle Vallée: Natursteinwand, helle Holzstühle und hinten der Holzofen mit Feuer',
       terraceAlt: 'Die kleine Terrasse vor dem Restaurant',
       adventAlt: 'Die weihnachtlich geschmückte Gaststube',
+      barAlt: 'Primitivo-Flaschen und kleine Trulli-Häuschen aus Apulien im Regal der Bar',
     },
     faq: {
       h2: 'Häufige Fragen',

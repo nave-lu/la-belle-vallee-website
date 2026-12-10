@@ -115,7 +115,7 @@ const fr: Dict = {
       pasta: { title: 'Pâtes et lasagnes', text: 'Lasagnes et autres pâtes – tous les plats avec leurs allergènes sur la carte.' },
       pastaAlt: 'Une assiette de lasagnes au basilic, le plat à gratin derrière',
       room: { title: 'Manger en salle', text: 'Avec le four à bois au milieu de la salle et une petite terrasse pour l’été. Les chiens sont les bienvenus.' },
-      roomAlt: 'Bouteilles de primitivo et petits trulli des Pouilles sur l’étagère du bar',
+      roomAlt: 'Tables et chaises en bois clair dans la salle, au fond le comptoir et ses bouteilles de vin',
       takeaway: { title: 'À emporter', text: 'Commandez en ligne et voyez quand votre pizza sera prête – ou appelez le {phone}.', textOff: 'Commandez par téléphone au {phone} et venez chercher votre pizza chez nous.' },
     },
     oven: {
@@ -153,6 +153,7 @@ const fr: Dict = {
       insideAlt: 'La salle de La Belle Vallée : mur en pierre, chaises en bois clair et, au fond, le four à bois allumé',
       terraceAlt: 'La petite terrasse devant le restaurant',
       adventAlt: 'La salle décorée pour Noël',
+      barAlt: 'Bouteilles de primitivo et petits trulli des Pouilles sur l’étagère du bar',
     },
     faq: {
       h2: 'Questions fréquentes',

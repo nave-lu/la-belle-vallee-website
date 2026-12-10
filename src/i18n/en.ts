@@ -114,7 +114,7 @@ const en: Dict = {
       pasta: { title: 'Pasta and lasagne', text: 'Lasagne and more pasta – every dish with its allergens on the menu.' },
       pastaAlt: 'A plate of lasagne with basil, the baking dish behind it',
       room: { title: 'Eat in our dining room', text: 'With the wood-fired oven in the middle of the room and a small terrace for summer. Dogs are welcome.' },
-      roomAlt: 'Bottles of Primitivo and little trulli houses from Apulia on the bar shelf',
+      roomAlt: 'Light wooden tables and chairs in the dining room, with the bar and its wine bottles behind',
       takeaway: { title: 'Takeaway', text: 'Order online and see when your pizza will be ready – or call {phone}.', textOff: 'Order by phone on {phone} and pick up your pizza from us.' },
     },
     oven: {
@@ -152,6 +152,7 @@ const en: Dict = {
       insideAlt: 'The dining room at La Belle Vallée: stone wall, light wooden chairs and the lit wood-fired oven at the back',
       terraceAlt: 'The small terrace in front of the restaurant',
       adventAlt: 'The dining room decorated for Christmas',
+      barAlt: 'Bottles of Primitivo and little trulli houses from Apulia on the bar shelf',
     },
     faq: {
       h2: 'Frequently asked questions',

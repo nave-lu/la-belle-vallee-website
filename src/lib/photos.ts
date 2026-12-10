@@ -66,12 +66,20 @@ export const PHOTO_SLOTS = {
     stockAllowed: true,
     where: 'Startseite, Angebot Pasta',
   },
-  'bar.wein': {
-    file: 'bar-weinregal-primitivo.jpg',
+  'angebot.gaststube': {
+    // Ausschnitt (Tische und Theke) aus dem Gaststuben-Foto des Kunden, bis zum Fotoshooting
+    file: 'gaststube-tische-holzstuehle.jpg',
     altKey: 'home.offer.roomAlt',
     source: 'client',
     stockAllowed: false,
-    where: 'Startseite, Gaststube',
+    where: 'Startseite, Angebot „In der Gaststube essen“',
+  },
+  'bar.wein': {
+    file: 'bar-weinregal-primitivo.jpg',
+    altKey: 'home.room.barAlt',
+    source: 'client',
+    stockAllowed: false,
+    where: 'zurzeit auf keiner Seite (kein Text, zu dem es passt)',
   },
   familie: { file: null, altKey: 'home.family.photoAlt', source: null, stockAllowed: false, where: 'Startseite, Beim Vito' },
   'stuff.innen': {
@@ -79,7 +87,7 @@ export const PHOTO_SLOTS = {
     altKey: 'home.room.insideAlt',
     source: 'client',
     stockAllowed: false,
-    where: 'Startseite, Angebot Gaststube',
+    where: 'Startseite, Gaststube',
   },
   terrass: { file: null, altKey: 'home.room.terraceAlt', source: null, stockAllowed: false, where: 'Startseite, Gaststube' },
   advent: { file: null, altKey: 'home.room.adventAlt', source: null, stockAllowed: false, where: 'Startseite, Gaststube (Advent)' },
