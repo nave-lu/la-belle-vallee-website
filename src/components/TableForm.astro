@@ -4,7 +4,7 @@
  * Mit JavaScript: Prüfung am Feld, Uhrzeiten nur für den gewählten Tag, Versand per fetch,
  * bei Fehlern bleiben die Eingaben stehen und Telefon steht als Ausweg da.
  */
-import { path, type Lang } from '@/i18n/config';
+import { path, withBase, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { phoneDisplay } from '@/lib/format';
 import { buildDay } from '@/lib/build';
@@ -44,7 +44,7 @@ const strings = {
   class="table-form"
   id={id}
   method="post"
-  action="/api/contact"
+  action={withBase('/api/contact')}
   novalidate
   data-table-form
   data-strings={JSON.stringify(strings)}

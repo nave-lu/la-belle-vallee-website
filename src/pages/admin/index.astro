@@ -4,7 +4,7 @@
  * „Am Opbau · En construction · Im Aufbau“ mit Wortmarke, Fortschrittsbalken und Link zurück.
  * Der Admin selbst kommt in Etappe 6. Besucher laden keinen Admin-Code.
  */
-import { DEFAULT_LANG, path } from '@/i18n/config';
+import { DEFAULT_LANG, path, withBase } from '@/i18n/config';
 ---
 <!doctype html>
 <html lang="lb">
@@ -13,7 +13,7 @@ import { DEFAULT_LANG, path } from '@/i18n/config';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Am Opbau · En construction · Im Aufbau – La Belle Vallée</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <style>
       @font-face { font-family: 'Bodoni Moda'; src: url('/fonts/bodoni-moda.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
       :root { --accent: #d9541e; }

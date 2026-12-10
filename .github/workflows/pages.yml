@@ -1,0 +1,67 @@
+# Vorschau auf GitHub Pages: derselbe Vorschau-Build wie auf dem Worker (SITE_ENV=preview: noindex,
+# offene Punkte markiert, Ofenplan-Demo), aber als reine Dateien unter
+# https://nave-lu.github.io/la-belle-vallee-website/ – zum Anschauen, solange der Cloudflare-Worker
+# noch nicht eingerichtet ist.
+#
+# Unterschiede zum Worker (kein Server):
+#   - Die Tischanfrage geht in der Demo direkt zur Danke-Seite (es wird ohnehin nichts verschickt).
+#   - Die Abläufe ohne JavaScript (Bestellung und Tischanfrage per POST) brauchen den Worker.
+#   - Sicherheits-Header aus _headers gelten hier nicht; noindex steht als <meta> in jeder Seite.
+#
+# Einmalig in GitHub (Nave): Settings → Pages → Build and deployment → Source „GitHub Actions“.
+# Läuft der Workflow von einem anderen Branch als main: Settings → Environments → github-pages →
+# Deployment branches and tags → diesen Branch hinzufügen. Danach den letzten Lauf neu starten.
+# Ohne diese Einstellung scheitert der Schritt „Pages-Einstellungen lesen“ – das ist erwartet.
+name: Vorschau auf GitHub Pages
+
+on:
+  push:
+    branches: [main, claude/new-session-xsu9tb]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Vorschau bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Build-Kennung und lastmod kommen aus Git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pages-Einstellungen lesen
+        id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Vorschau-Build unter dem Unterpfad
+        run: npx astro build
+        env:
+          SITE_ENV: preview
+          SITE_HOST: static
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Veröffentlichen
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}lb/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

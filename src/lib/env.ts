@@ -5,6 +5,7 @@
  * Ohne Angabe: preview (lokale Entwicklung).
  */
 import config from '@/data/config.json';
+import { stripBase } from '@/i18n/config';
 
 export type SiteEnv = 'preview' | 'live';
 
@@ -25,5 +26,13 @@ export const credit = config.credit;
 
 /** Absolute URL auf der Live-Domain (Canonical, hreflang, Sitemap, JSON-LD, Open Graph) */
 export function abs(p: string): string {
-  return new URL(p, SITE_ORIGIN + '/').toString();
+  return new URL(stripBase(p), SITE_ORIGIN + '/').toString();
 }
+
+/**
+ * Wo die Website läuft: „worker“ (Cloudflare Workers mit API-Routen) oder „static“ (reiner Dateihoster,
+ * z. B. die GitHub-Pages-Vorschau). Ohne Worker gibt es keine /api/-Routen: Die Tischanfrage geht in der
+ * Demo direkt zur Danke-Seite, die Abläufe ohne JavaScript brauchen den Worker.
+ */
+export const SITE_HOST: 'worker' | 'static' = import.meta.env?.SITE_HOST === 'static' ? 'static' : 'worker';
+export const staticHost = SITE_HOST === 'static';

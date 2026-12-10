@@ -11,7 +11,7 @@ import DishItem from '@/components/DishItem.astro';
 import AllergenLegend from '@/components/AllergenLegend.astro';
 import Icon from '@/components/Icon.astro';
 import OrderClient from '@/components/OrderClient.astro';
-import { path, type Lang } from '@/i18n/config';
+import { path, withBase, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { demoEnabled, isPreview, orderingMode } from '@/lib/env';
 import { categories, description, hasExampleData, isOvenLoad, name, priceOf, soldOutOn } from '@/lib/menu';
@@ -121,7 +121,7 @@ const strings = {
         <AllergenLegend lang={lang} />
       </div>
     ) : (
-      <form class="order-form" method="post" action="/api/order" novalidate data-order-form data-strings={JSON.stringify(strings)}>
+      <form class="order-form" method="post" action={withBase('/api/order')} novalidate data-order-form data-strings={JSON.stringify(strings)}>
         <input type="hidden" name="lang" value={lang} />
         <input type="hidden" name="ts" value="" data-ts />
         <div class="form-summary order-summary-err" role="alert" tabindex="-1" data-order-errors hidden />

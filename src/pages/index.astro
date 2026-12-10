@@ -3,9 +3,9 @@
  * / leitet per 301 auf /lb/ (dist/_redirects, Standard 7). Diese Seite ist nur der Notfall,
  * falls die Weiterleitung nicht greift (z. B. lokale Vorschau): sofort weiter, nicht indexierbar.
  */
-import { DEFAULT_LANG } from '@/i18n/config';
+import { DEFAULT_LANG, withBase } from '@/i18n/config';
 import { abs } from '@/lib/env';
-const target = `/${DEFAULT_LANG}/`;
+const target = withBase(`/${DEFAULT_LANG}/`);
 ---
 <!doctype html>
 <html lang="lb">

@@ -4,6 +4,7 @@
 //  - Content-Security-Policy mit den Hashes aller Inline-Skripte (eine statische Seite hat keine Nonce)
 //  - public/_headers-Ersatz dist/_headers, dazu dist/_app/headers.json für Antworten des Workers
 //  - dist/_redirects: / → /lb/ (301) und die Liste aus src/data/redirects.json
+//  - SITE_HOST=static (GitHub-Pages-Vorschau): nur 404 und .nojekyll, keine Worker-Dateien
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -67,7 +68,7 @@ export function securityHeaders(scriptHashes, siteEnv) {
   return headers;
 }
 
-export default function postbuild({ siteEnv }) {
+export default function postbuild({ siteEnv, siteHost = 'worker', base = '/' }) {
   return {
     name: 'bellevallee-postbuild',
     hooks: {
@@ -86,9 +87,18 @@ export default function postbuild({ siteEnv }) {
           writeFileSync(join(dist, '404.html'), readFileSync(join(dist, DEFAULT_LANG, '404.html')));
         }
 
+        const htmlFiles = walk(dist).filter((f) => f.endsWith('.html'));
+
+        // Reiner Dateihoster (GitHub-Pages-Vorschau): keine Header- und Weiterleitungsdateien, die dort
+        // niemand liest; .nojekyll, damit /_astro/ ausgeliefert wird. / → /lb/ macht dist/index.html.
+        if (siteHost === 'static') {
+          writeFileSync(join(dist, '.nojekyll'), '');
+          logger.info(`${htmlFiles.length} HTML-Dateien, SITE_ENV=${siteEnv}, statischer Host unter ${base}`);
+          return;
+        }
+
         // 2. CSP-Hashes aus allen HTML-Dateien
         const hashes = new Set();
-        const htmlFiles = walk(dist).filter((f) => f.endsWith('.html'));
         for (const f of htmlFiles) for (const h of inlineScriptHashes(readFileSync(f, 'utf8'))) hashes.add(h);
         const headers = securityHeaders(hashes, siteEnv);
 

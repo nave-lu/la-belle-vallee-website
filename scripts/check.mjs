@@ -5,7 +5,7 @@
  *   1. astro check (TypeScript strict, 0 Fehler, 0 Warnungen) und tsc für den Worker (Workers-Typen)
  *   2. Unit-Tests (vitest): Ofenplan-Formel, Öffnungszeiten, Sprachdateien
  *   3. Live-Build: muss abbrechen, solange Impressum oder Domain unbestätigt sind (erwartet, nur Bericht)
- *   4. Vorschau-Build ohne Warnungen
+ *   4. Vorschau-Build ohne Warnungen; GitHub-Pages-Variante (Unterpfad) ohne Pfade an ihm vorbei
  *   5. Gebaute Seiten: Titel/Description (Länge, Doppelung), eine h1, Überschriftenfolge, lang,
  *      Canonical, hreflang (gegenseitig, x-default), noindex, Links und Anker, Linktexte, Alt-Texte,
  *      JSON-LD, Sitemap, robots.txt, Weiterleitungen, kein meta keywords
@@ -15,8 +15,9 @@
  *
  * Lighthouse läuft separat (npm run lighthouse), weil es Chrome mit Drosselung braucht.
  */
-import { execSync, spawn, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { execSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import * as cheerio from 'cheerio';
@@ -81,6 +82,32 @@ step('Live-Build (SITE_ENV=live) bricht bei Lücken im Impressum ab', () => {
   const msg = r.out.match(/Live-Build abgebrochen[^]*?(?=\n\s*Stack trace|\n\s*at |$)/)?.[0];
   if (!msg) throw new Error(`Live-Build scheitert aus anderem Grund:\n${r.out.slice(-3000)}`);
   return ['erwartet blockiert – offen für den Livegang:', ...msg.split('\n').slice(0, 14).map((l) => `  ${l.trim()}`)];
+});
+
+step('GitHub-Pages-Vorschau (Unterpfad): kein Pfad geht am Unterpfad vorbei', () => {
+  const base = '/la-belle-vallee-website/';
+  const out = mkdtempSync(join(tmpdir(), 'bellevallee-pages-'));
+  try {
+    const r = run(`npx astro build --outDir ${out}`, { SITE_ENV: 'preview', SITE_HOST: 'static', SITE_BASE: base });
+    if (r.code !== 0) throw new Error(r.out.slice(-4000));
+    const bad = [];
+    const files = walk(out, (p) => /\.(html|css|js)$/.test(p));
+    for (const f of files) {
+      const txt = readFileSync(f, 'utf8');
+      const urls = [
+        ...[...txt.matchAll(/\s(?:href|src|action|poster)="(\/[^"]*)"/g)].map((m) => m[1]),
+        ...[...txt.matchAll(/\s(?:srcset|imagesrcset)="([^"]*)"/g)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(/\s+/)[0])),
+        ...[...txt.matchAll(/url\(['"]?(\/[^'")]+)/g)].map((m) => m[1]),
+        ...[...txt.matchAll(/&quot;(\/(?:lb|de|fr|en|api|admin|_astro|fonts)\/[^&]*)&quot;/g)].map((m) => m[1]),
+      ];
+      for (const u of urls) if (u.startsWith('/') && !u.startsWith('//') && !u.startsWith(base)) bad.push(`${relative(out, f)}: ${u}`);
+    }
+    if (!existsSync(join(out, 'index.html')) || !readFileSync(join(out, 'index.html'), 'utf8').includes(`url=${base}lb/`)) bad.push('index.html leitet nicht auf den Unterpfad /lb/ weiter');
+    if (bad.length) throw new Error(`Pfade ohne Unterpfad:\n${[...new Set(bad)].slice(0, 30).join('\n')}`);
+    return `${files.length} Dateien unter ${base} geprüft`;
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
 
 step('Vorschau-Build (SITE_ENV=preview) ohne Warnungen', () => {

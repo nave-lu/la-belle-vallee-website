@@ -1,6 +1,7 @@
 /**
  * Tischanfrage (Briefing G1, Standard 10): Prüfung am Feld, Uhrzeiten des gewählten Tages,
  * Versand per fetch an /api/contact. Scheitert der Versand, bleiben die Eingaben stehen und das Telefon steht da.
+ * Auf einem reinen Dateihoster (SITE_HOST=static, GitHub-Pages-Vorschau) entfällt der Versand: Demo.
  */
 import { addDays, slots, windowsOn, zoned, type HoursData } from '@/lib/hours-core';
 
@@ -119,14 +120,17 @@ function init(form: HTMLFormElement) {
     submit.setAttribute('aria-disabled', 'true');
     submit.textContent = S.sending;
     try {
-      const body = Object.fromEntries(new FormData(form).entries());
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const out = (await res.json().catch(() => ({}))) as { ok?: boolean };
-      if (!res.ok || !out.ok) throw new Error(String(res.status));
+      // Reiner Dateihoster (GitHub-Pages-Vorschau) hat keine /api/-Routen: Demo geht direkt zur Danke-Seite
+      if (import.meta.env.SITE_HOST !== 'static') {
+        const body = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (!res.ok || !out.ok) throw new Error(String(res.status));
+      }
       try {
         sessionStorage.setItem('lbv-table-phone', phone.value.trim());
       } catch {

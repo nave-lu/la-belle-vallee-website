@@ -2,7 +2,7 @@
 /** Fußzeile (Briefing D2.10): Wortmarke, Adresse, Telefon, Kurzform der Öffnungszeiten aus derselben Quelle. */
 import LangSwitch from './LangSwitch.astro';
 import { business } from '@/data/business';
-import { path, type Lang } from '@/i18n/config';
+import { path, withBase, type Lang } from '@/i18n/config';
 import { renderer } from '@/lib/render';
 import { phoneDisplay, telHref } from '@/lib/format';
 import { hoursShort } from '@/lib/hours';
@@ -49,7 +49,7 @@ const showCredit = credit.show && (isPreview || credit.confirmed);
     </div>
     <div class="site-foot__base">
       <span>© {new Date().getFullYear()} La Belle Vallée</span>
-      <a href="/admin/" rel="nofollow" data-login data-k="footer.login">{r.t('footer.login')}</a>
+      <a href={withBase('/admin/')} rel="nofollow" data-login data-k="footer.login">{r.t('footer.login')}</a>
       {
         showCredit && (
           <span>

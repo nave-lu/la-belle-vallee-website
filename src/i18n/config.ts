@@ -102,10 +102,27 @@ export const PAGE_RULES: Record<PageKey, PageRule> = {
   privacy: { indexable: true },
 };
 
-/** Pfad einer Seite ab Wurzel, immer mit Schrägstrich am Ende */
+/**
+ * Unterpfad, unter dem die Website ausgeliefert wird. Normal „/“; für die GitHub-Pages-Vorschau
+ * baut SITE_BASE=/la-belle-vallee-website/ alles darunter. Canonical, hreflang, Sitemap und JSON-LD
+ * zeigen trotzdem auf die Live-Domain ohne Unterpfad (abs() in src/lib/env.ts nimmt ihn wieder ab).
+ */
+export const BASE: string = ((b: string) => (b.endsWith('/') ? b : `${b}/`))(import.meta.env?.BASE_URL || '/');
+
+/** Pfad ab Wurzel mit Unterpfad davor: withBase('/fonts/x.woff2') */
+export function withBase(p: string): string {
+  return BASE === '/' ? p : BASE + p.replace(/^\//, '');
+}
+
+/** Gegenstück zu withBase: Pfad ohne Unterpfad */
+export function stripBase(p: string): string {
+  return BASE !== '/' && p.startsWith(BASE) ? `/${p.slice(BASE.length)}` : p;
+}
+
+/** Pfad einer Seite ab Wurzel (mit Unterpfad, falls einer gesetzt ist), immer mit Schrägstrich am Ende */
 export function path(lang: Lang, page: PageKey): string {
   const slug = PAGE_SLUGS[page][lang];
-  return slug ? `/${lang}/${slug}/` : `/${lang}/`;
+  return withBase(slug ? `/${lang}/${slug}/` : `/${lang}/`);
 }
 
 export function alternates(page: PageKey): { lang: Lang; href: string }[] {
@@ -114,7 +131,7 @@ export function alternates(page: PageKey): { lang: Lang; href: string }[] {
 
 /** Löst einen Pfad (z. B. /de/speisekarte/) in Sprache und Seite auf */
 export function parsePath(p: string): { lang: Lang; page: PageKey } | null {
-  const parts = p.split('/').filter(Boolean);
+  const parts = stripBase(p).split('/').filter(Boolean);
   const lang = parts[0];
   if (!isLang(lang)) return null;
   const rest = parts.slice(1).join('/');

@@ -6,7 +6,7 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { DEFAULT_LANG, LANGS, LANG_META, PAGE_RULES, intlLocale, path, type Lang, type PageKey } from '@/i18n/config';
+import { DEFAULT_LANG, LANGS, LANG_META, PAGE_RULES, intlLocale, path, withBase, type Lang, type PageKey } from '@/i18n/config';
 import { abs, demoEnabled, isPreview, orderingMode, SITE_ENV } from '@/lib/env';
 import { hoursData, dayName } from '@/lib/hours';
 import { WEEK_ORDER } from '@/lib/hours-core';
@@ -117,12 +117,12 @@ const clientData = {
     {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANG_META[l].og} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1B1512" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon-48.png')} sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {lcpImg && preload && <link rel="preload" as="image" type="image/avif" imagesrcset={lcpImg.srcSet.attribute} imagesizes={preload.sizes} fetchpriority="high" />}
-    <link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/bodoni-moda.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/schibsted-grotesk.woff2')} as="font" type="font/woff2" crossorigin />
     <meta name="bellevallee-build" content={buildTime} />
     <meta name="bellevallee-commit" content={buildCommit} />
     {refresh && <noscript><meta http-equiv="refresh" content={String(refresh)} /></noscript>}

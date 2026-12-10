@@ -51,7 +51,7 @@ npm run open-points         # OFFENE-PUNKTE.md aktualisieren
 
 - `astro check` (TypeScript strict) und die Unit-Tests
 - **Live-Build:** muss abbrechen, solange Domain oder Impressum unbestätigt sind (erwartet)
-- **Vorschau-Build** ohne Warnungen
+- **Vorschau-Build** ohne Warnungen; die GitHub-Pages-Variante unter dem Unterpfad ohne Pfade, die an ihm vorbeigehen
 - **SEO:** Title und Description (Länge, Doppelung), eine `h1`, Überschriftenfolge, Canonical, `hreflang` (gegenseitig, `x-default`), `noindex` der Vorschau
 - **Links:** tote Links und Anker, nichtssagende Linktexte, Alt-Texte
 - **Technik:** JSON-LD, Sitemap, `robots.txt`, Weiterleitungen, Sicherheits-Header
@@ -72,6 +72,24 @@ Von Hand:
 npm run build:preview && npx wrangler deploy
 npm run build:live    && npx wrangler deploy --env live
 ```
+
+### Vorschau auf GitHub Pages (Zwischenlösung)
+
+Solange der Cloudflare-Worker nicht eingerichtet ist, gibt es denselben Vorschau-Build zusätzlich als reine Dateien auf GitHub Pages: **https://nave-lu.github.io/la-belle-vallee-website/lb/**. Den Workflow `.github/workflows/pages.yml` startet jeder Push auf `main` oder `claude/new-session-xsu9tb`; liegt er auf `main`, auch „Run workflow“.
+
+Einmalig in GitHub einzurichten (Nave):
+
+1. **Settings → Pages → Build and deployment → Source: „GitHub Actions“.** Pages für ein privates Repo setzt einen bezahlten GitHub-Plan der Organisation voraus (Team oder Enterprise). Mit Team ist die Seite **öffentlich erreichbar** für jeden, der den Link kennt (mit Enterprise Cloud lässt sie sich auf Mitglieder beschränken); Suchmaschinen sperrt `noindex` in jeder Seite aus.
+2. Läuft der Workflow von einem anderen Branch als `main`: **Settings → Environments → github-pages → Deployment branches and tags** → den Branch hinzufügen.
+3. Den letzten Lauf unter **Actions → „Vorschau auf GitHub Pages“** öffnen und **„Re-run all jobs“** klicken (oder neu pushen). Der erste Lauf vor diesen Einstellungen scheitert erwartungsgemäß beim Schritt „Pages-Einstellungen lesen“.
+
+Gebaut wird mit `SITE_HOST=static` und `SITE_BASE=/la-belle-vallee-website/`: Alle Links, Bilder und Schriften liegen unter dem Unterpfad; Canonical, `hreflang`, Sitemap und JSON-LD zeigen weiter auf die Live-Domain. Weil es dort keinen Worker gibt:
+
+- Die Tischanfrage geht in der Demo direkt zur Danke-Seite (verschickt wird in der Vorschau ohnehin nichts).
+- Die Abläufe **ohne JavaScript** (Bestellung und Tischanfrage per POST, Statusseite vom Worker) funktionieren nur auf dem Worker.
+- Die Sicherheits-Header aus `_headers` gelten nicht.
+
+`npm run check` baut die Pages-Variante mit und meldet jeden Pfad, der am Unterpfad vorbeigeht. Lokal ansehen: `SITE_HOST=static SITE_BASE=la-belle-vallee-website npx astro build` und `dist/` unter `/la-belle-vallee-website/` ausliefern.
 
 | Build | Schalter |
 |---|---|
